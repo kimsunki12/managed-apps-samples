@@ -1,0 +1,175 @@
+{
+  "version": "contoso-storage-v1",
+  "siteUrl": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+  "expectedUser": "admin@contoso.onmicrosoft.com",
+  "library": {
+    "title": "CONTOSO_Files",
+    "template": 101,
+    "description": "Contoso 원본·운영 기준·정규화 파일. 회차/실행별 원본 보존.",
+    "fields": [
+      {"name": "BatchKey", "type": "Text", "indexed": true},
+      {"name": "RunId", "type": "Text", "indexed": true},
+      {"name": "SourceType", "type": "Text"},
+      {"name": "InputSha256", "type": "Text"},
+      {"name": "ArtifactKind", "type": "Choice", "choices": ["Raw", "Normalized", "Evidence", "Criteria"]}
+    ]
+  },
+  "lists": [
+    {
+      "title": "CONTOSO_Batches",
+      "template": 100,
+      "description": "연도·회차와 현재 검수 결과의 실행 버전 포인터",
+      "fields": [
+        {"name": "Year", "type": "Number", "decimals": 0},
+        {"name": "Round", "type": "Number", "decimals": 0},
+        {"name": "ExamDate", "type": "DateTime"},
+        {"name": "ActiveRunId", "type": "Text"},
+        {"name": "PendingRunId", "type": "Text"},
+        {"name": "Status", "type": "Choice", "choices": ["Empty", "Uploaded", "Processing", "Review", "Confirmed", "Failed", "Cancelled"]},
+        {"name": "CriteriaVersion", "type": "Text"}
+      ]
+    },
+    {
+      "title": "CONTOSO_Runs",
+      "template": 100,
+      "description": "업로드 후 요청되는 실제 Workflow 실행·진행 단계·원본 명세",
+      "fields": [
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "Status", "type": "Choice", "choices": ["Uploaded", "Queued", "Running", "CancelRequested", "Cancelled", "AwaitingReview", "Completed", "Failed"]},
+        {"name": "WorkflowRunId", "type": "Text"},
+        {"name": "ResultStorageVersion", "type": "Text"},
+        {"name": "Step", "type": "Number", "decimals": 0},
+        {"name": "InputHash", "type": "Text"},
+        {"name": "SourceManifest", "type": "Note"},
+        {"name": "CriteriaVersion", "type": "Text"},
+        {"name": "RunError", "type": "Note"},
+        {"name": "StartedAt", "type": "DateTime"},
+        {"name": "FinishedAt", "type": "DateTime"},
+        {"name": "ResultCount", "type": "Number", "decimals": 0},
+        {"name": "RunMode", "type": "Choice", "choices": ["Parent", "Child"]},
+        {"name": "ParentRunId", "type": "Text"},
+        {"name": "ChunkNo", "type": "Number", "decimals": 0},
+        {"name": "ChunkCount", "type": "Number", "decimals": 0},
+        {"name": "ChunkRange", "type": "Text"},
+        {"name": "Attempt", "type": "Number", "decimals": 0},
+        {"name": "ChunkParams", "type": "Note"},
+        {"name": "ChunkMeta", "type": "Note"},
+        {"name": "MetaBytes", "type": "Number", "decimals": 0},
+        {"name": "MetaSha256", "type": "Text"}
+      ]
+    },
+    {
+      "title": "CONTOSO_Candidates",
+      "template": 100,
+      "description": "실행별 응시자·인사·신청정보 결합",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "EmployeeId", "type": "Text", "indexed": true},
+        {"name": "Name", "type": "Text"},
+        {"name": "Email", "type": "Text"},
+        {"name": "Track", "type": "Text"},
+        {"name": "Department", "type": "Text"},
+        {"name": "Rank", "type": "Text"}
+      ]
+    },
+    {
+      "title": "CONTOSO_QuestionBank",
+      "template": 100,
+      "description": "Word에서 추출한 직무·제목·스킬·배점·정답·해설과 출처",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "QuestionKey", "type": "Text"},
+        {"name": "Track", "type": "Text"},
+        {"name": "QuestionTitle", "type": "Note"},
+        {"name": "Skill", "type": "Text"},
+        {"name": "MaxPoints", "type": "Number"},
+        {"name": "Explanation", "type": "Note"},
+        {"name": "Answer", "type": "Note"},
+        {"name": "SourceFile", "type": "Text"},
+        {"name": "SourceTable", "type": "Number", "decimals": 0}
+      ]
+    },
+    {
+      "title": "CONTOSO_Responses",
+      "template": 100,
+      "description": "실행·식별 키·문항별 실제 점수·정오답",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "EmployeeId", "type": "Text", "indexed": true},
+        {"name": "QuestionKey", "type": "Text"},
+        {"name": "Earned", "type": "Number"},
+        {"name": "Correct", "type": "Boolean"}
+      ]
+    },
+    {
+      "title": "CONTOSO_Results",
+      "template": 100,
+      "description": "AI가 변경하지 않는 확정 계산값과 개인 성적표 데이터",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "EmployeeId", "type": "Text", "indexed": true},
+        {"name": "Track", "type": "Text"},
+        {"name": "FinalScore", "type": "Number"},
+        {"name": "Grade", "type": "Text"},
+        {"name": "EffectiveGrade", "type": "Text"},
+        {"name": "CandidateJSON", "type": "Note"}
+      ]
+    },
+    {
+      "title": "CONTOSO_SkillResults",
+      "template": 100,
+      "description": "핵심스킬별 점수·정답률·실제 정오답 문항",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "EmployeeId", "type": "Text", "indexed": true},
+        {"name": "Skill", "type": "Text"},
+        {"name": "Rate", "type": "Number"},
+        {"name": "SkillJSON", "type": "Note"}
+      ]
+    },
+    {
+      "title": "CONTOSO_Diagnostics",
+      "template": 100,
+      "description": "실제 Agent 진단 초안·문항 근거·사람의 검수 이력", "uniqueTitle": "RunId:EmployeeId",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "EmployeeId", "type": "Text", "indexed": true},
+        {"name": "Status", "type": "Choice", "choices": ["Draft", "Confirmed"]},
+        {"name": "DiagnosticJSON", "type": "Note"},
+        {"name": "EvidenceJSON", "type": "Note"},
+        {"name": "ReviewedBy", "type": "Text"},
+        {"name": "ReviewedAt", "type": "DateTime"}
+      ]
+    },
+    {
+      "title": "CONTOSO_ValidationLogs",
+      "template": 100,
+      "description": "행 수·총점·식별 키·문항 제목 검증 결과 및 실제 오류",
+      "fields": [
+        {"name": "RunId", "type": "Text", "indexed": true},
+        {"name": "BatchKey", "type": "Text", "indexed": true},
+        {"name": "Stage", "type": "Number", "decimals": 0},
+        {"name": "Severity", "type": "Choice", "choices": ["Info", "Warning", "Error"]},
+        {"name": "Code", "type": "Text"},
+        {"name": "Detail", "type": "Note"}
+      ]
+    },
+    {
+      "title": "CONTOSO_ChatRequests",
+      "template": 100,
+      "description": "대시보드 AI 질문(PoC, 결정기록 J40): 질문 + 집계 JSON 요청과 Agent 답변. 이름·이메일은 쓰지 않는다. Title = 요청 ID(고유)",
+      "fields": [
+        {"name": "Question", "type": "Note"},
+        {"name": "FactsJSON", "type": "Note"},
+        {"name": "Status", "type": "Choice", "choices": ["Queued", "Running", "Answered", "Failed"]},
+        {"name": "Answer", "type": "Note"},
+        {"name": "ChatError", "type": "Note"},
+        {"name": "AnsweredAt", "type": "DateTime"}
+      ]
+    }
+  ]
+}

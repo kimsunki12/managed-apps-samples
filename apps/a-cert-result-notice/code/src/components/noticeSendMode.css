@@ -1,0 +1,33 @@
+/* 발송 목록에 쓰기 패널의 「발송 범위」 · 「발송 방식」 선택 (NoticeListPanel). noticeMail.css의 .nm-* 옆에 둔다 */
+.nm-send { margin:10px 0 6px; padding:8px 10px 10px; border:1px solid #d9dde7; border-radius:8px; }
+.nm-send legend { padding:0 4px; font-size:13px; font-weight:600; }
+.nm-send label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0; font-size:13px; cursor:pointer; }
+.nm-send label:has(input:disabled) { cursor:default; color:#8a8f99; }
+.nm-send input[type="datetime-local"] { font-size:13px; padding:2px 4px; }
+.nm-scope select { font-size:13px; padding:2px 4px; max-width:100%; }
+.nm-bundle { display:flex; flex-wrap:wrap; gap:2px 14px; margin:0 0 4px 22px; }
+.nm-bundle label { margin:2px 0; }
+.nm-send-state { margin:6px 0 2px; font-size:12px; color:#52514e; }
+.nm-send-state button { margin:0 0 0 6px; padding:2px 8px; font-size:12px; }
+.nm-send-notes { margin:6px 0 0; font-size:12px; }
+.nm-send-notes summary { cursor:pointer; color:#667085; }
+.nm-send-notes ul { margin:4px 0 0; padding-left:16px; color:#52514e; }
+.nm-send-notes li { margin:2px 0; }
+.nm-problems { margin:6px 0 0; font-size:12px; }
+.nm-problems p { margin:2px 0; }
+
+/* 맨 위 한 줄 상태 · 주 버튼 · 버튼 옆 이유 (표시만) */
+.nm-side > .nm-lists .nm-status { margin:0 0 10px; padding:10px 12px; border-radius:8px; border:1px solid; font-size:15px; font-weight:700; line-height:1.4; color:#111827; }
+.nm-side > .nm-lists .nm-status-ok { background:#e8f6ee; border-color:#1e8e4f; }
+.nm-side > .nm-lists .nm-status-warn { background:#fff4e0; border-color:#c77700; }
+.nm-side > .nm-lists .nm-status-err { background:#fdece4; border-color:#c2410c; }
+.nm-side > .nm-lists .nm-status-info { background:#eef2f7; border-color:#98a2b3; }
+.nm-main { display:flex; flex-direction:column; align-items:stretch; gap:6px; margin:0 0 10px; }
+.nm-lists .nm-main button { margin:0; }
+.nm-lists .nm-main-btn { height:auto; min-height:48px; padding:10px 14px; font-size:15px; white-space:normal; text-align:center; background:var(--contoso-orange,#FF9700); color:#111827; border:2px solid #111827; }
+.nm-lists .nm-main-btn:hover:not(:disabled) { background:#FFAB2E; }
+.nm-lists .nm-main-btn:disabled { background:#e5e7eb; color:#4b5563; border-color:#9ca3af; opacity:1; }
+.nm-why { font-size:13px; font-weight:600; color:#7a2e0c; line-height:1.4; }
+.nm-tech { margin-top:14px; padding-top:10px; border-top:1px solid #e6e8ee; }
+.nm-tech > summary { cursor:pointer; font-size:13px; font-weight:600; color:#344054; }
+.nm-tech h3 { margin:10px 0 6px; }

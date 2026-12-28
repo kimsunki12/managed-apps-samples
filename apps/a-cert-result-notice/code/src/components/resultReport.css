@@ -1,0 +1,285 @@
+/* 개인 결과지 (최종_표준명반영 PDF 배치) */
+/* Brand Sans은 600 한 굵기뿐이라 굵은 글씨와 보통 글씨가 같은 굵기로 보인다. 위계는 크기·색으로 나눈다 (Regular/Bold 서체를 받으면 @font-face를 굵기별로 추가) */
+@font-face { font-family:"Brand Sans"; src:url("../assets/fonts/BrandSans_600.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap; }
+.rr-sheet { --navy:#1f3f8f; --navy-2:#2b56c4; --ink:#1d2433; --mute:#667085; --line:#d9dee8; --soft:#f4f6fb; --ok:#1e8e4f; --ok-soft:#e6f5ec; --warn:#c07a12; --warn-soft:#fdf2df; --bad:#c2410c; --bad-soft:#fdeee6; --gold:#f5c542;
+  width: 794px; margin: 0 auto; background:#fff; color:var(--ink); font-family:"Brand Sans", "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; font-size:12px; line-height:1.5; padding:12px 0 16px; word-break:keep-all; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+/* 4-1 최종 시안(1029)의 헤더: 상자 폭에 맞춰 안쪽으로 들어간 둥근 배너, 가로 그라데이션, 아래쪽 호박색 띠. 위쪽 12px 여백은 시트 안쪽 여백(.rr-sheet padding-top)이 맡아 배너 여백이 시트 밖으로 새지 않는다 */
+.rr-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 24px; padding:12px 21px 12px 19px; background:linear-gradient(90deg,#123a8e,#1e55bb); color:#fff; border-bottom:3px solid #f3aa10; border-radius:8px; }
+/* 로고 PNG는 사방에 투명 여백(높이의 11.5%)이 있어 음수 여백으로 보이는 글자 가장자리를 시안 위치(배너 왼쪽에서 17px)에 맞춘다 */
+.rr-brand { margin:-5px 0 0 -6px; line-height:0; }
+.rr-logo { display:block; height:38.5px; width:auto; }
+.rr-head h1 { margin:-.85px 0 0; font-size:22.5px; letter-spacing:.016em; }
+.rr-sub { margin-top:1px; font-size:10.5px; opacity:.9; }
+/* 이름 | 직급 · 기술분야 / 응시차수. 시안의 흰 카드: 높이 42.6px, 이름과 정보 사이 가는 세로줄. 이름 글자는 줄 상자보다 위로 앉아 padding-top으로 시안 높이에 맞춘다 */
+.rr-person { flex:none; display:flex; align-items:center; gap:12px; height:42.6px; padding:0 10.5px 0 11.2px; background:#fff; color:var(--ink); border-radius:9px; box-shadow:0 1px 4px rgba(0,0,0,.28); }
+.rr-person-name { display:flex; align-items:baseline; gap:4px; padding:2.4px 12.3px 0 0; border-right:1px solid #e5e5e5; font-size:16.2px; font-weight:700; line-height:24px; white-space:nowrap; }
+.rr-person-name small { font-size:10.3px; font-weight:400; }
+.rr-person-info { display:grid; grid-template-columns:auto auto auto auto; column-gap:7px; margin:0; }
+.rr-person-info dt, .rr-person-info dd { margin:0; line-height:14.7px; white-space:nowrap; }
+.rr-person-info dt { color:var(--mute); font-size:8.8px; }
+.rr-person-info dd { font-size:9px; }
+.rr-sec { display:flex; align-items:center; gap:8px; margin:10px 24px 6px; font-size:15px; }
+.rr-sec small { margin-left:auto; font-size:10px; font-weight:400; color:var(--mute); }
+.rr-sec span { background:var(--navy); color:#fff; border-radius:4px; padding:1px 7px; font-size:12px; }
+.rr-box { border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin:0 24px 8px; background:#fff; }
+.rr-box h3 { margin:0 0 6px; font-size:13px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.rr-box h3 b { background:var(--navy); color:#fff; border-radius:50%; width:18px; height:18px; display:inline-grid; place-items:center; font-size:11px; }
+.rr-box h3 small { color:var(--mute); font-weight:400; font-size:10px; }
+.rr-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 24px 8px; }
+.rr-grid2 > .rr-box { margin:0; }
+.rr-grid-comp { display:grid; grid-template-columns:1.1fr auto 3fr; gap:6px 10px; margin:0 24px 8px; align-items:stretch; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--soft); }
+.rr-comp-arrow { align-self:center; width:22px; height:22px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:9px; padding-left:2px; }
+/* 역량평가 미대상자: ④ 전체를 회색 빗금으로 덮는다 (Contoso 2026-11-03 샘플). PDF(html-to-image)도 같은 요소를 그린다 */
+.rr-comp-hatched { position:relative; overflow:hidden; border:1px dashed #9aa3b2; }
+.rr-comp-veil { position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:repeating-linear-gradient(135deg, rgba(120,128,142,.42) 0 2px, rgba(196,202,212,.55) 2px 9px); }
+/* 각주는 회색 둥근 띠(Contoso 11/9 시트 1-1 · 1-3 이미지). 미대상자(.hatched)는 빗금 막(.rr-comp-veil)을 덮어 글자가 비쳐 보이게 한다 */
+.rr-comp-principle { grid-column:1 / -1; justify-self:start; position:relative; overflow:hidden; margin:0; padding:2px 10px; border-radius:999px; background:#e8ebf1; color:var(--mute); font-size:10px; font-weight:400; }
+.rr-grid-comp > .rr-box { margin:0; }
+.rr-cards { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.rr-card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:5px 8px; text-align:center; }
+.rr-card.ok { background:var(--ok-soft); border-color:#9fd4b4; }
+.rr-card.bad { background:var(--bad-soft); border-color:#f3b89c; }
+.rr-card-label { font-size:11px; color:var(--mute); font-weight:700; }
+.rr-card-grade { font-size:20px; line-height:1.3; font-weight:800; color:var(--navy); }
+.rr-card.ok .rr-card-grade { color:var(--ok); } .rr-card.bad .rr-card-grade { color:var(--bad); }
+.rr-card-sub { font-size:10px; color:var(--mute); }
+/* 01-① Target 카드 아래 줄(J100-B, Contoso 11-19): 「{직급} 기준」과 「Target 등급: {등급}」은 각각 나누지 않는다. 기본은 두 구 사이에서만 두 줄(「·」 숨김),
+   카드에 한 줄로 들어가면 targetBasisFit.ts가 .one을 붙여 「A · B」 한 줄. 잴 때 카드가 글 폭에 밀려 넓어지지 않게 min-width:0 */
+.rr-cards > .rr-card { min-width:0; }
+.rr-card-basis-line { display:block; }
+.rr-card-basis-part { display:block; white-space:nowrap; }
+.rr-card-basis-sep { display:none; }
+.rr-card-basis.one .rr-card-basis-line { display:inline; white-space:nowrap; }
+.rr-card-basis.one .rr-card-basis-part, .rr-card-basis.one .rr-card-basis-sep { display:inline; }
+.rr-bar { --bar-gap:3px; --tip:5px; position:relative; margin-top:22px; }
+/* 폭 0인 기준점(left = 점수 위치)에 ▼(CSS 삼각형, 꼭짓점이 정확히 가운데)를 가운데 맞추고, 점수 글자는 ▼ 오른쪽에 붙인다. .flip은 글자를 ▼ 왼쪽에 둔다 */
+.rr-bar-pointer { position:absolute; top:-19px; width:0; height:15px; z-index:1; }
+.rr-bar-pointer i { position:absolute; left:calc(-1 * var(--tip)); bottom:3px; width:0; height:0; border-left:var(--tip) solid transparent; border-right:var(--tip) solid transparent; border-top:8px solid var(--ink); }
+.rr-bar-pointer span { position:absolute; bottom:0; left:calc(var(--tip) + 2px); font-size:10px; font-weight:700; line-height:15px; white-space:nowrap; }
+.rr-bar-pointer.flip span { left:auto; right:calc(var(--tip) + 2px); }
+.rr-bar-track { display:flex; gap:var(--bar-gap); align-items:flex-start; }
+.rr-bar-seg { flex-basis:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px; font-size:10px; white-space:nowrap; }
+.rr-bar-seg i { display:block; align-self:stretch; box-sizing:border-box; height:6px; margin:7px 0 3px; border-radius:4px; background:#dfe3ea; }
+.rr-bar-seg.g1 i { background:#d3def5; } .rr-bar-seg.g2 i { background:#bfcdee; } .rr-bar-seg.g3 i { background:#aab6d2; }
+.rr-bar-seg.on i { height:20px; margin:0 0 3px; border:2px solid var(--ink); border-radius:8px; background:linear-gradient(90deg,#4f7fe3,var(--navy-2)); }
+.rr-bar-seg.g0.on i { background:linear-gradient(90deg,#c6ccd8,#8f99b0); }
+.rr-bar-seg b { font-size:10px; font-weight:600; color:var(--mute); }
+.rr-bar-seg small { color:var(--mute); font-size:9px; }
+.rr-bar-seg.on b, .rr-bar-seg.on small { color:var(--ink); font-weight:700; }
+.rr-bar-seg em { font-style:normal; background:var(--ok); color:#fff; border-radius:8px; padding:0 5px; font-size:9px; }
+.rr-bar-seg em.bad { background:var(--bad); }
+.rr-formula { --f-label:26px; --f-num:26px; display:flex; align-items:stretch; gap:4px; }
+.rr-formula i { align-self:flex-start; margin-top:calc(5px + var(--f-label)); line-height:var(--f-num); font-style:normal; font-weight:700; color:var(--mute); }
+.rr-f { flex:1; min-width:0; border:1px solid var(--line); border-radius:8px; padding:4px 6px; text-align:center; display:grid; grid-template-rows:var(--f-label) var(--f-num) auto; align-content:start; }
+.rr-f span { align-self:end; font-size:10px; line-height:13px; font-weight:700; } .rr-f b { font-size:20px; line-height:var(--f-num); color:var(--navy); } .rr-f small { align-self:start; font-size:9px; color:var(--mute); }
+.rr-f.total { background:var(--navy); color:#fff; } .rr-f.total b { color:#fff; } .rr-f.total small { color:rgba(255,255,255,.82); }
+.rr-cert { margin-top:6px; }
+.rr-cert-head { display:flex; justify-content:space-between; gap:6px; } .rr-cert-head small { color:var(--mute); font-size:9px; }
+.rr-cert table, .rr-comp-table { width:100%; border-collapse:collapse; margin-top:4px; }
+.rr-cert th, .rr-cert td { border-bottom:1px solid var(--line); padding:2px 6px; text-align:left; font-size:11px; line-height:1.35; }
+/* J98 시안: 머리줄 아래 선은 진하게, 자격증 이름은 굵게 · 줄바꿈(말줄임 없음), 「+5」 병합 칸은 세로 가운데 */
+.rr-cert th { border-bottom-color:#c5cad6; }
+.rr-cert table { table-layout:fixed; }
+.rr-cert td { font-weight:700; white-space:normal; vertical-align:middle; }
+/* J101: 낱말은 두 줄로 자르지 않는다. 72%로 줄여도 칸보다 넓은 낱말만 마지막 수단으로 나눈다(certNameFit.ts) */
+.rr-cert td.rr-cert-name-break, .rr-cert td.rr-cert-name-break * { overflow-wrap:anywhere; white-space:normal; }
+.rr-cert th:last-child, .rr-cert td.rr-cert-pts { text-align:right; }
+.rr-cert th:last-child { width:44px; }
+.rr-cert td.rr-cert-plus { color:var(--navy); font-weight:800; white-space:nowrap; }
+.rr-comp { display:grid; grid-template-columns:1fr 160px; gap:10px; }
+.rr-comp-table th { background:var(--navy); color:#fff; font-size:10px; line-height:1.3; padding:3px 2px; }
+.rr-comp-table th small { display:block; font-weight:400; }
+.rr-comp-table th.hit { background:var(--gold); color:var(--ink); }
+.rr-comp-table td { border:1px solid var(--line); text-align:center; font-size:10px; line-height:1.3; padding:2px; height:18px; }
+.rr-comp-table tr.off td { color:#b6bcc8; background:#f7f8fa; }
+.rr-comp-table tr.on td:first-child { background:var(--gold); font-weight:700; }
+.rr-comp-table td small { display:block; color:var(--mute); white-space:nowrap; }
+.rr-comp-table td.hit { color:var(--navy); font-size:14px; line-height:1; background:#fdefc0; }
+.rr-comp-table td.col, .rr-comp-table tr.off td.col { background:#fdefc0; }
+.rr-comp-group { background:#f7f8fa; color:var(--mute) !important; }
+.rr-comp-rule { border:1px solid var(--line); border-radius:8px; padding:5px 6px; display:grid; gap:3px; align-content:start; line-height:1.35; }
+.rr-comp-rule small { color:var(--mute); font-size:9px; }
+.rr-comp-rule div { display:flex; justify-content:space-between; align-items:center; gap:4px; white-space:nowrap; border:1px solid var(--line); border-radius:6px; padding:2px 6px; font-size:10px; line-height:15px; }
+.rr-comp-rule div { color:var(--mute); }
+.rr-comp-rule div.hit { background:#fff4c9; border-color:var(--gold); font-weight:700; color:var(--ink); }
+/* L-2: 분야명이 길어 줄이 늘면 열이 위로 넘쳐 반영 태그와 겹치지 않도록 높이는 최소값으로 둔다 */
+.rr-trend { display:flex; justify-content:space-around; align-items:stretch; min-height:132px; gap:4px; }
+.rr-trend-col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; font-size:10px; color:var(--mute); border:2px solid transparent; border-radius:8px; padding:9px 1px 3px; line-height:1.3; }
+.rr-trend-col strong { font-size:16px; line-height:1.1; color:#8fa6dc; }
+.rr-trend-col > span { font-weight:600; }
+.rr-trend-track { width:60%; flex:1; min-height:40px; background:#f0f2f6; border-radius:4px; display:flex; align-items:flex-end; overflow:hidden; }
+.rr-trend-bar { width:100%; border-radius:4px 4px 0 0; }
+.rr-trend-col.reflected { position:relative; border-color:var(--gold); background:#fffbea; color:var(--ink); }
+.rr-trend-col.reflected small { font-weight:700; }
+.rr-trend-col.reflected strong { color:var(--navy-2); }
+/* 시안처럼 배지가 반영 열의 윗 테두리(2px) 한가운데에 걸치게 한다 */
+.rr-trend-flag { position:absolute; top:-8px; left:50%; transform:translateX(-50%); font-style:normal; font-size:9px; font-weight:700; line-height:1.4; color:var(--ink); background:var(--gold); border-radius:999px; padding:1px 8px; white-space:nowrap; }
+/* J102(Contoso 고객 담당자 11/20): 알약이 자기 카드보다 넓으면 좌우 여백부터 줄이고, 그래도 넘치면 trendFlagFit.ts가 글자를 줄인다(최소 7px) */
+.rr-trend-flag.tight { padding-left:4px; padding-right:4px; }
+/* 빗금 알약은 회색 테두리(3px)가 여백 노릇을 하므로 글자보다 여백을 먼저 더 줄인다 */
+.rr-trend-flag.hatched.tight { padding-left:2px; padding-right:2px; }
+/* J103 보완(카드 3장 이상): 카드 폭을 똑같이 나눈다. 앱 화면(.app-shell * { min-width:0 })과 결과지만 그린 화면 · PDF가 같은 폭이 되게 최소 폭을 0으로 둔다.
+   7px로도 한 줄에 안 들어가는 알약은 카드를 넓히지 않고 trendFlagFit.ts가 폭을 정해 띄어쓰기 자리에서 줄을 바꾼다(wrap) */
+.rr-trend > .rr-trend-col:first-child:nth-last-child(n+3), .rr-trend > .rr-trend-col:first-child:nth-last-child(n+3) ~ .rr-trend-col { min-width:0; }
+/* 줄을 바꾼 알약은 원이 되지 않게 둥근 네모로 두고, 줄 길이를 고르게 나눠(「2026년 / 역량평가 반영」) 한 낱말만 남는 줄을 만들지 않는다 */
+.rr-trend-flag.wrap { box-sizing:border-box; white-space:normal; text-align:center; text-wrap:balance; border-radius:6px; padding-top:2px; padding-bottom:2px; }
+/* 4장 이상(지금 코드로는 나오지 않는다)은 두 장씩 줄을 바꿔 놓는다 */
+.rr-trend:has(> .rr-trend-col:nth-child(4)) { flex-wrap:wrap; row-gap:12px; }
+.rr-trend > .rr-trend-col:first-child:nth-last-child(n+4), .rr-trend > .rr-trend-col:first-child:nth-last-child(n+4) ~ .rr-trend-col { flex:1 1 calc(50% - 2px); }
+/* 카드 안 글은 낱말 중간에서 자르지 않는다(앱 화면의 overflow-wrap:anywhere를 덮는다). 등급은 한 줄로 두고 넓으면 trendFieldFit.ts가 글자를 줄인다 */
+.rr-sheet .rr-trend-col, .rr-sheet .rr-trend-col * { overflow-wrap:normal; }
+.rr-trend-col > small { white-space:nowrap; }
+/* Contoso 11/9 시트 1-3 Case별 01-③ 카드 (domain/reportCaseView.ts). 막대 색은 시트 2 No.4 trendBarColor가 반영 여부로 고른다.
+   multiskill = 멀티스킬 +1(남색 · 반영), excluded = 멀티스킬 미취득 · 불인정(회색 · 미반영). 분야 줄은 등급 위에 둔다 */
+.rr-trend-field { font-style:normal; font-size:9px; line-height:1.25; text-align:center; color:var(--mute); }
+.rr-trend-field.pair { display:flex; flex-wrap:wrap; justify-content:center; align-content:center; column-gap:3px; min-height:2.5em; }
+/* L-2(Contoso 11/16): 긴 분야명은 열 폭 안에서 괄호 앞(넘치면 「/」 뒤)에서 줄을 바꾼다 (.rr-fb = 괄호 앞 덩어리, 그 안의 span = 「/」 조각) */
+.rr-fb { display:inline-block; max-width:100%; white-space:normal; }
+.rr-fb > span { white-space:nowrap; }
+.rr-trend.loose .rr-fb > span { white-space:normal; }
+/* J100(Contoso 고객 담당자 11/20): 문장이 아닌 한 줄 글은 구(phrase) 덩어리째 줄을 바꾼다. 덩어리가 칸보다 넓을 때만 그 안의 빈칸 · 분야명 자리에서 나눈다 */
+.rr-phrase { display:inline-block; max-width:100%; }
+.rr-nowrap { white-space:nowrap; }
+/* J103(Contoso 고객 담당자 11-23): 막대 위 분야명도 L-2와 같이 괄호 앞, 그래도 넓으면 괄호 안 「/」 뒤에서 줄을 바꾼다(FieldBreak).
+   분야명은 카드 폭을 늘리지 않고(contain:inline-size) 카드 폭에 맞춰 줄을 바꾼다. 가장 긴 조각도 카드보다 넓으면 trendFieldFit.ts가 글자를 줄인다(최소 7px) */
+.rr-trend-field, .rr-trend-fields { contain:inline-size; }
+.rr-trend-col > .rr-trend-field { align-self:stretch; }
+/* 두 열의 분야명이 다르면 서로의 이름을 보이지 않게 겹쳐 두어 분야 줄 높이를 맞춘다 (ReportCaseParts TrendField) */
+.rr-trend-fields { align-self:stretch; display:grid; justify-items:stretch; align-items:center; }
+.rr-trend-fields > .rr-trend-field { grid-area:1 / 1; }
+.rr-trend-field.ghost { visibility:hidden; }
+.rr-trend-col.multiskill { position:relative; border-color:var(--navy); background:#f3f6fd; color:var(--ink); }
+.rr-trend-col.multiskill small { font-weight:700; }
+.rr-trend-col.multiskill strong { color:var(--navy-2); }
+.rr-trend-col.excluded { position:relative; border-color:#c9ced8; background:#f4f5f8; }
+.rr-trend-flag.multiskill { background:var(--navy); color:#fff; }
+.rr-trend-flag.excluded { background:#9aa3b2; color:#fff; }
+/* 역량평가 미대상자(Case C): 반영 태그에도 빗금을 덮고 회색 테두리를 두른다 (시트 1-3 A18 이미지) */
+.rr-trend-flag.hatched { overflow:hidden; box-shadow:0 0 0 3px #d5d9e0; }
+/* 줄을 바꾼 빗금 알약은 회색 테두리를 1.5px로 줄여 금색 알약처럼 두 줄에 들어가게 한다 */
+.rr-trend-flag.hatched.wrap { box-shadow:0 0 0 1.5px #d5d9e0; }
+/* 01-④ 멀티스킬 +1(B1-1): 기본 칸은 연회색 열 · 점선 원과 →, 최종 칸은 금색 열 · ● 옆 남색 「+1」 배지 */
+.rr-comp-table th.base { background:#e4e7ee; color:var(--ink); }
+.rr-comp-table td.base, .rr-comp-table tr.off td.base { background:#f1f3f7; }
+.rr-comp-table tr.on td.base, .rr-comp-table tr.on td.hit { white-space:nowrap; color:var(--navy); }
+.rr-comp-ghost { display:inline-block; box-sizing:border-box; width:9px; height:9px; margin-right:1px; border:1.5px dashed #7d8597; border-radius:50%; vertical-align:-1px; }
+.rr-comp-plus { display:inline-block; margin-left:2px; padding:0 4px; border-radius:999px; background:var(--navy); color:#fff; font-style:normal; font-size:8px; line-height:12px; vertical-align:2px; }
+/* 우측 패널 아래 상자: 남색 = 멀티스킬 가점(노란 글자가 +1 → 최종 점수), 회색 = 가점 없음 · 불인정 */
+.rr-comp-note { margin:2px 0 0; border-radius:6px; padding:4px 6px; font-size:9px; line-height:1.4; }
+.rr-comp-note > span { display:block; }
+.rr-comp-note.multiskill { background:var(--navy); color:#fff; }
+.rr-comp-note.multiskill strong { color:var(--gold); }
+.rr-comp-note.excluded { background:#eef0f4; border:1px solid #d5d9e0; color:var(--ink); }
+.rr-note { color:var(--mute); font-size:9px; display:block; margin-top:4px; }
+.rr-good { color:var(--ok); margin:0 0 4px; } .rr-bad { color:var(--bad); margin:0 0 4px; }
+.rr-box ul { margin:0; padding-left:16px; }
+.rr-summary li { font-size:11.5px; line-height:1.5; }
+/* 차트는 왼쪽에 띄우고 스킬 줄은 차트 아래로 흘러 넓게 쓴다. 결과지를 A4 한 쪽에 담으려고 빈 칸을 줄였다 */
+/* 02 핵심스킬: 원본 시안처럼 왼쪽(약 38%) 태그 → 방사형 → 범례, 오른쪽(약 62%) 카드 전체 세로 한 줄. 카드 수와 관계없이 차트 아래로 내려가지 않는다.
+   방사형 묶음(.rr-skill-left)은 PDF 쪽 나눔에서 쪼개지 않는 덩어리라 카드 높이만큼 늘리지 않고 가운데에만 둔다 */
+.rr-skill-wrap { display:grid; grid-template-columns:minmax(0, 38fr) minmax(0, 62fr); grid-template-rows:auto 1fr; column-gap:14px; }
+.rr-skill-tags { grid-column:1; grid-row:1; justify-self:start; display:grid; gap:4px; width:max-content; min-width:62%; max-width:100%; }
+.rr-skill-left { grid-column:1; grid-row:2; align-self:center; margin-top:8px; }
+.rr-skill-list { grid-column:2; grid-row:1 / span 2; min-width:0; }
+.rr-tag { background:var(--soft); border:1px solid var(--line); border-radius:4px; padding:2px 8px; font-size:11px; color:var(--mute); }
+.rr-tag b { color:var(--navy); font-size:12px; font-weight:700; margin-left:2px; }
+.rr-radar { width:100%; }
+.rr-skill-left .rr-radar { display:block; max-width:290px; margin:0 auto; }
+.rr-radar-grid { fill:none; stroke:#d5dbe7; }
+.rr-radar-axis { stroke:#e4e8f0; }
+.rr-radar-data { fill:rgba(30,142,79,.25); stroke:var(--ok); stroke-width:2; }
+.rr-radar-dot { fill:var(--ok); }
+/* 글자 크기는 chartLayout.ts RADAR_FONT와 같다. 서체가 한 굵기뿐이라 같은 색 테두리로 굵게 보이게 한다 */
+.rr-radar-label { font-size:11.5px; fill:#162141; stroke:#162141; stroke-width:.35px; paint-order:stroke; }
+.rr-radar-legend { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:4px; font-size:11px; color:var(--mute); }
+.rr-radar-legend i { width:18px; height:3px; border-radius:2px; background:var(--ok); }
+.rr-radar-empty { color:var(--mute); font-size:10px; }
+.rr-skill-list { display:block; }
+.rr-skill { display:flow-root; border-left:4px solid var(--line); padding:2px 8px; }
+.rr-skill + .rr-skill { margin-top:4px; }
+.rr-skill.ok { border-color:var(--ok); } .rr-skill.warn { border-color:var(--warn); } .rr-skill.bad { border-color:var(--bad); }
+.rr-skill-head { display:flex; align-items:center; gap:6px; line-height:1.4; }
+.rr-skill-head b { flex:1; min-width:0; }
+.rr-skill-head small, .rr-skill-head span, .rr-skill-head em { white-space:nowrap; flex:none; }
+.rr-skill-head small { color:var(--mute); } .rr-skill-head span { font-weight:700; }
+.rr-skill-head em { font-style:normal; color:#fff; border-radius:8px; padding:0 6px; font-size:10px; }
+.rr-skill.ok em { background:var(--ok); } .rr-skill.warn em { background:var(--warn); } .rr-skill.bad em { background:var(--bad); }
+.rr-skill p { margin:1px 0 0; font-size:11px; line-height:1.45; color:#3c4556; }
+.rr-foot { margin:6px 24px 0; color:var(--mute); font-size:10px; }
+.rr-summary { margin:0; }
+.rr-box h3:not(:has(b)) { border-left:3px solid var(--navy); padding-left:6px; }
+/* 03 ① 등급 계단(막대 높이는 시안 비율) + 화살표로 이어지는 전문가 성장 Track + 성장 가이드 */
+.rr-grow, .rr-rel-box { border-radius:14px; border-color:#e1e4e9; }
+.rr-grow { padding:9px 17px 11px; }
+.rr-grow h3, .rr-rel-box h3 { font-size:14.5px; color:#162141; }
+.rr-grow h3 b, .rr-rel-box h3 b { width:21px; height:16px; border-radius:999px; font-size:10.5px; background:#1c50ba; }
+.rr-grow-row { display:flex; align-items:flex-end; gap:2px; margin-top:26px; }
+.rr-stairs { flex:0 1 335px; display:flex; align-items:flex-end; gap:5px; list-style:none; margin:0; padding:0; }
+.rr-stairs li { position:relative; flex:1 1 0; min-width:0; }
+.rr-stairs li > div { box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:1px; padding-top:7px; border-radius:8px 8px 0 0; text-align:center; white-space:nowrap; }
+.rr-stairs b { font-size:14px; line-height:1.15; }
+.rr-stairs small { font-size:10.5px; line-height:1.3; }
+.rr-stairs .g0 > div { height:36px; background:#e2e8f4; color:#6b7385; }
+.rr-stairs .g1 > div { height:52px; background:#c3d3ef; color:#254c9b; }
+.rr-stairs .g2 > div { height:70px; background:#8eaee6; color:#112c6c; }
+.rr-stairs .g3 > div { height:90px; background:#4c79cd; color:#fff; }
+.rr-stairs .current > div { padding-top:5px; border:2px solid #f2b10e; }
+/* J100-A(Contoso 11/19): 가장 낮은 무등급 상자(36px)는 위 여백 7px로 쌓으면 구간 글자 줄(J109부터 「0점~」, 그전 「~59점」) 밑면이 상자 아래 끝(현재 등급이면 노란 테두리)에 닿는다.
+   이 상자만 두 줄을 상자 안 가운데에서 1px 위에 두어 글자 위아래 여백을 맞춘다(상자 높이 · 글자는 그대로) */
+.rr-stairs .g0 > div { justify-content:center; gap:0; padding:0 0 2px; }
+.rr-stairs em, .rr-track em { font-style:normal; font-size:10.5px; font-weight:700; line-height:1; white-space:nowrap; padding:4px 8px; border-radius:10px; }
+.rr-stairs em { position:absolute; bottom:calc(100% + 5px); left:50%; transform:translateX(-50%); }
+.rr-stairs em.now { background:#fff0c2; border:1px solid #e6cf86; color:#7a5200; }
+.rr-stairs em.goal, .rr-track em.goal { padding:4px 6px; background:#e2e9fc; border:1px solid #c2cde6; color:#214eb3; }
+.rr-track-via { flex:0 0 93px; height:40px; margin-bottom:25px; }
+.rr-track-via span { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding-right:17px; font-size:10px; font-weight:700; white-space:nowrap; color:#fff;
+  background:linear-gradient(90deg,#4b74cb,#314ea9); clip-path:polygon(0 18%, 82% 18%, 82% 0, 100% 50%, 82% 100%, 82% 82%, 0 82%); }
+.rr-track { position:relative; box-sizing:border-box; flex:1 1 0; min-height:90px; display:flex; align-items:stretch; margin-left:1px; padding:7px 9px; border:1.5px solid #2c4f99; border-radius:12px; background:#f1f6fc; }
+/* L-1(Contoso 11/16): 상자 폭은 글자의 가장 긴 조각보다 좁아지지 않는다(min-width auto). 상자마다 다른 상자 글자를 높이 0으로 숨겨 두어(.rr-track-ghost) 상자들이 같은 폭을 유지한다 */
+.rr-track-master, .rr-track-director { flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0 6px; border-radius:10px; color:#fff; text-align:center; }
+.rr-track-ghost { display:flex; flex-direction:column; align-items:center; height:0; margin-top:-3px; overflow:hidden; visibility:hidden; }
+.rr-track-master { background:#2c4fa9; } .rr-track-director { background:#132c6c; }
+.rr-track b { font-size:15px; line-height:1.2; white-space:nowrap; }
+.rr-track small { font-size:10.5px; line-height:1.3; color:#dbe4f7; }
+.rr-track > i { flex:0 0 8px; align-self:center; height:10px; margin:0 10px; background:#98afce; clip-path:polygon(0 0, 100% 50%, 0 100%); }
+.rr-track em.goal { position:absolute; bottom:calc(100% + 5px); left:calc(9px + (100% - 46px) / 4); transform:translateX(-50%); }
+/* J100-A(Contoso 11/19): 「전문가 성장 Track」 글자 밑과 화살표 선 사이를 약 3배로 띄운다(Contoso 캡처 기준 약 1.5px → 약 4.5px). 글자는 제자리, 선부터 아래가 내려간다 */
+.rr-track-label { margin:4px 0 3px; text-align:center; font-size:14.5px; line-height:1.2; font-weight:700; color:#13245c; }
+.rr-track-line { position:relative; height:3px; background:#2c4fa8; }
+.rr-track-line i { position:absolute; right:0; top:50%; width:13px; height:11px; margin-top:-5.5px; background:#2c4fa8; clip-path:polygon(0 0, 100% 50%, 0 100%); }
+.rr-guide-title { margin:4px 0 5px; padding-top:7px; border-top:1px dashed #d5d9e0; font-size:14px; line-height:1.2; color:#042057; }
+.rr-guide-title span { display:inline-block; padding-left:8px; border-left:4px solid #1b3a95; line-height:1.1; }
+.rr-guide { margin:0; font-size:11.5px; line-height:1.6; color:#171b26; }
+.rr-em { font-weight:700; color:#1c50ba; -webkit-text-stroke:.3px currentColor; }
+/* 03 ② 유관 기술분야 카드 2장(카드 문구집 v7.3): 두 카드의 같은 칸(머리·제목·설명·예시·맞닿은 점)이 같은 높이에서 시작하도록 부모 격자 줄을 공유한다.
+   그래서 한 카드만 예시가 3개(v7.3 AI(비전)·AI(MLOps) Path A)면 옆 카드의 예시 칸 아래에 그만큼 빈칸이 남는다.
+   카드가 1장인 분야(J114)는 같은 격자의 왼쪽 칸에 같은 크기로 놓이고 오른쪽 칸은 빈다(따로 고친 규칙 없음).
+   Path A·B 표시와 유형 칩은 없다. 배지는 「같은 기술분야 · 연관 영역」·「참고 기술분야」 모두 같은 회색 머리줄에 쓴다 */
+.rr-rel-box { padding:9px 17px 10px; }
+.rr-related { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:16px; margin-top:6px; }
+.rr-rel { display:grid; grid-row:span 5; grid-template-rows:subgrid; overflow:hidden; border:1.5px solid #e3e7ef; border-radius:10px; background:#fff; }
+.rr-rel-head { display:flex; align-items:center; min-height:24px; padding:0 13px; background:#f0f3fa; border-bottom:1px solid #e6e9f0; }
+.rr-rel-head em { font-style:normal; font-size:11px; font-weight:700; line-height:1.2; color:#5d6475; white-space:nowrap; }
+.rr-rel-title { padding:8px 13px 0; }
+.rr-rel-title h4 { margin:0; font-size:24px; line-height:1.12; letter-spacing:-.02em; color:#162141; }
+/* 조각 사이 빈칸은 마크업의 진짜 빈칸이라 길면 조각 앞에서 줄을 바꾼다 (J100: ::before 빈칸은 nowrap 안이라 줄을 못 바꿔 잘렸다) */
+.rr-rel-title h4 span { white-space:nowrap; }
+.rr-rel-title.mid h4 { font-size:20px; }
+.rr-rel-title.long h4 { font-size:16px; line-height:1.25; }
+.rr-rel-sub { margin-top:2px; font-size:11.5px; line-height:1.4; color:#6b7080; }
+.rr-rel-sect { padding:7px 13px 0; }
+.rr-rel h5 { margin:0 0 2px; font-size:11.5px; line-height:1.3; color:#1c46b0; }
+.rr-rel-sect p, .rr-rel-sect li, .rr-rel-why p { margin:0; font-size:11px; line-height:1.55; color:#38373c; }
+.rr-rel-sect p + p { margin-top:2px; }
+.rr-rel-lead { font-weight:700; color:#162141; }
+.rr-rel-sect .rr-em { color:#162141; }
+.rr-rel-sect ul { margin:0; padding:0; list-style:none; }
+.rr-rel-sect li { position:relative; padding-left:13px; }
+.rr-rel-sect li i { position:absolute; left:2px; top:.72em; width:5px; height:5px; border-radius:50%; background:#2b3242; }
+.rr-rel-why { display:flex; align-items:flex-end; padding:7px 13px 9px; }
+.rr-rel-why > div { flex:1; padding:5px 10px 6px; border-radius:8px; background:#f4f6fa; }
+.rr-rel-why h5 { margin-bottom:3px; color:#4b5263; }
+.rr-rel-note { margin:5px 0 0; font-size:10.5px; color:#6b7080; }
+.rr-edit { width:100%; box-sizing:border-box; font:inherit; font-size:11px; border:1px solid #f0b429; background:#fffbea; border-radius:6px; padding:4px 6px; resize:vertical; }
+.rr-edit:focus { outline:2px solid var(--navy-2); }

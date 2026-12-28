@@ -1,0 +1,22 @@
+.test-mode-banner {
+  position: relative;
+  z-index: 50;
+  padding: 10px 16px;
+  background: #FEF3C7;
+  color: #7C2D12;
+  border-bottom: 3px solid #F59E0B;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.test-mode-banner--error {
+  background: #FEE2E2;
+  color: #7F1D1D;
+  border-bottom-color: #DC2626;
+}
+.test-mode-banner--loading {
+  background: #F3F4F6;
+  color: #374151;
+  border-bottom-color: #9CA3AF;
+  font-weight: 600;
+}

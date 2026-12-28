@@ -1,0 +1,37 @@
+{
+  "name": "viva-engage-mcp-server",
+  "version": "0.1.0",
+  "description": "Remote MCP server exposing Viva Engage (Yammer) to Microsoft 365 Copilot Cowork",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "start:mock": "cross-env MOCK_MODE=true ENABLE_WRITE_TOOLS=true tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "export-tools": "tsx scripts/export-tools.ts",
+    "smoke": "npm run build && tsx scripts/smoke.ts"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-node": "^7.0.1",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "express": "^5.2.1",
+    "jose": "^6.2.12",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.3",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

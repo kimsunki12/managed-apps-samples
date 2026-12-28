@@ -1,0 +1,65 @@
+{
+  "version": "contoso-notice-lists-v1",
+  "note": "발송 흐름(HRResultNotice)과 앱이 함께 쓰는 SharePoint 목록 3개. Tailspin CONTOSO_Lab 사이트의 실제 정의를 2026-10-29에 읽어 옮겼다. ! = 필수, unique = 고유 값. 사이트·목록 위치는 이 파일에 적지 않는다: 흐름은 환경 변수 3개(cto_HRNoticeSite, cto_HRNoticeList, cto_HRRecipientList)로, 앱은 src/data/environment.ts로 가리킨다 (Contoso 인수 시 바꿀 값은 docs/HANDOVER.md 4.2절)",
+  "lists": [
+    {
+      "title": "[HR] Assessment Result Notice",
+      "url": "HRAssessmentNotice",
+      "role": "결과안내. 발표 1건 = 1행",
+      "fields": [
+        { "name": "Title", "type": "Text", "required": true, "display": "안내명" },
+        { "name": "NoticeCode", "type": "Text", "required": true, "unique": true, "display": "안내 코드" },
+        { "name": "MailSubject", "type": "Text", "required": true, "display": "메일 제목 ({{Name}}을 흐름이 성명으로 바꾼다)" },
+        { "name": "BodyHtml", "type": "Note", "display": "공통 본문 HTML (대상자 PersonalBodyHtml이 비었을 때만 쓴다)" },
+        { "name": "Label1", "type": "Text", "required": true }, { "name": "Label2", "type": "Text" }, { "name": "Label3", "type": "Text" },
+        { "name": "Label4", "type": "Text" }, { "name": "Label5", "type": "Text" },
+        { "name": "Format1", "type": "Text" }, { "name": "Format2", "type": "Text" }, { "name": "Format3", "type": "Text" },
+        { "name": "Format4", "type": "Text" }, { "name": "Format5", "type": "Text" },
+        { "name": "SenderMailbox", "type": "Text", "required": true, "display": "발신 사서함. 앱이 src/data/environment.ts의 SENDER_MAILBOX로 채운다" },
+        { "name": "TestRecipient", "type": "Text", "required": true, "display": "흐름이 담당자에게 보내는 알림 메일(검증 요약, 샘플 테스트, 승인 거부·시간 초과·실패, 예약 확인, 예약 미발송, 발송 결과·장애, 반송 확인)을 받는 담당자 본인. 앱이 src/data/environment.ts로 채운다(테스트 모드면 TEST_MAILBOXES 첫 번째, 운영이면 PRODUCTION_TEST_RECIPIENT). 비어 있으면 FL-M01·FL-M02·FL-M03이 멈추고 FL-M05는 알림 없이 실패한다" },
+        { "name": "ApproverEmails", "type": "Text", "required": true, "display": "승인자. 앱이 src/data/environment.ts의 APPROVER로 채운다 (여러 명은 세미콜론)" },
+        { "name": "NoticeStatus", "type": "Choice", "required": true, "choices": ["작성중", "검증완료", "승인요청", "예약됨", "발송중", "발송종료", "중단", "앱쓰기중"] },
+        { "name": "ApprovedBy", "type": "Text" },
+        { "name": "ApprovedAt", "type": "DateTime" },
+        { "name": "ScheduledAt", "type": "DateTime", "display": "예약 발송 시작 시각(UTC로 저장, 날짜·시간). 승인 요청 전에 앱의 「발송 방식」 선택이 쓰거나 비운다(바로 발송은 비움, 예약 발송은 한국 시간 입력을 UTC로 바꿔 씀). 목록에서 직접 적어도 되며 앱은 그 값을 읽어 미리 채우고 덮어쓰지 않는다. 비우면 승인 직후 바로 발송한다. 안내값은 오전 10:00 KST이며 날짜는 Contoso 확정 전이라 비워 둔다. 앱이 쓴 값은 UTC라 사이트 지역 설정과 무관하고, 목록에서 직접 적을 때만 사이트가 (UTC+09:00) 서울이어야 한다" },
+        { "name": "ApprovedSnapshot", "type": "Note", "display": "승인 시점의 본문·대상자·예약 시각을 문자열로 남긴 값(여러 줄 일반 텍스트). 발송 직전에 같은지 비교해 승인 뒤 바뀐 것을 막는다. 흐름만 쓰는 시스템 열이라 손대지 않는다. 앱은 쓰지 않는다" },
+        { "name": "RunRequest", "type": "Choice", "choices": ["검증 요청", "테스트승인 요청"] },
+        { "name": "AppLockId", "type": "Text", "display": "앱 선점 토큰. 흐름은 쓰지 않는다" }
+      ]
+    },
+    {
+      "title": "[HR] Assessment Result Recipients",
+      "url": "HRAssessmentRecipient",
+      "role": "대상자. 1명 = 1행, RecipientKey = 안내 코드|식별 키(EmployeeId 열)",
+      "fields": [
+        { "name": "Title", "type": "Text", "required": true, "display": "성명" },
+        { "name": "RecipientEmail", "type": "Text", "required": true, "indexed": true },
+        { "name": "NoticeCode", "type": "Text", "required": true, "indexed": true },
+        { "name": "Value1", "type": "Text" }, { "name": "Value2", "type": "Text" }, { "name": "Value3", "type": "Text" },
+        { "name": "Value4", "type": "Text" }, { "name": "Value5", "type": "Text" },
+        { "name": "CheckResult", "type": "Text" },
+        { "name": "SendStatus", "type": "Choice", "choices": ["대기", "발송중", "발송완료", "오류", "확인필요", "제외"] },
+        { "name": "SentAt", "type": "DateTime" },
+        { "name": "ErrorMessage", "type": "Note" },
+        { "name": "EmployeeId", "type": "Text" },
+        { "name": "PersonalBodyHtml", "type": "Note", "display": "대상자별 본문 (앱이 만든다)" },
+        { "name": "AttachmentPath", "type": "Text" },
+        { "name": "RecipientKey", "type": "Text", "unique": true },
+        { "name": "ExplanationUrl", "type": "Note" },
+        { "name": "ResultPdfUrl", "type": "Note" },
+        { "name": "MonitoUrl", "type": "Note" }
+      ]
+    },
+    {
+      "title": "[HR] Explanation Links",
+      "url": "HRExplanationLink",
+      "role": "차수·기술분야별 해설지 링크. 앱 규칙 관리 화면에서 편집",
+      "fields": [
+        { "name": "Title", "type": "Text", "required": true, "unique": true, "display": "차수 키|표준 기술분야명" },
+        { "name": "RoundKey", "type": "Text", "required": true },
+        { "name": "StdField", "type": "Text", "required": true },
+        { "name": "ExplanationUrl", "type": "Note", "required": true }
+      ]
+    }
+  ]
+}

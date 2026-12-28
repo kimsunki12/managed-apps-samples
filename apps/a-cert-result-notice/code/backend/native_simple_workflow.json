@@ -1,0 +1,3048 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline-1": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_1b473664"
+        },
+        "runtimeSource": "embedded",
+        "connectionName": "<CONNECTION_ID_1>"
+      },
+      "shared_agentnode": {
+        "api": {
+          "name": "shared_agentnode"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedagentnode_2f65beea"
+        },
+        "runtimeSource": "embedded",
+        "connectionName": "<CONNECTION_ID_2>"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "trigger_start_78194c38_8983_4f2d_8a9a_1fdaf2c8d209": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+              "table": "<LIST_ID_CONTOSO_Runs>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetOnChangedItems",
+              "connectionName": "shared_sharepointonline-1"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 1
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "conditions": [
+            {
+              "expression": "@equals(triggerOutputs()?['body/Status/Value'], 'Queued')"
+            }
+          ],
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Contoso Certification Steps 1-4",
+                "nodes": [
+                  {
+                    "id": "start-78194c38-8983-4f2d-8a9a-1fdaf2c8d209",
+                    "name": "항목 또는 파일이 수정될 때",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 80
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "shared_sharepointonline",
+                          "operationName": "GetOnChangedItems",
+                          "connectionName": "shared_sharepointonline-1",
+                          "inputs": {
+                            "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                            "table": "<LIST_ID_CONTOSO_Runs>"
+                          },
+                          "displayName": "항목 또는 파일이 수정될 때",
+                          "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+                          "brandColor": "#036C70",
+                          "operationType": "OpenApiConnection",
+                          "parametersSchema": {
+                            "type": "object",
+                            "properties": {
+                              "dataset": {
+                                "type": "string",
+                                "title": "사이트 주소",
+                                "x-ms-dynamic-list": {
+                                  "operationId": "GetDataSets",
+                                  "parameters": {},
+                                  "itemsPath": "value",
+                                  "itemValuePath": "Name",
+                                  "itemTitlePath": "DisplayName"
+                                },
+                                "description": "예: https://contoso.sharepoint.com/sites/sitename",
+                                "minLength": 1,
+                                "x-ms-property-name-alias": "dataset"
+                              },
+                              "table": {
+                                "type": "string",
+                                "title": "목록 또는 라이브러리 이름",
+                                "x-ms-dynamic-list": {
+                                  "operationId": "GetTablesForListsAndLibraries",
+                                  "parameters": {
+                                    "dataset": {
+                                      "parameterReference": "dataset",
+                                      "required": true
+                                    }
+                                  },
+                                  "itemsPath": "value",
+                                  "itemValuePath": "Name",
+                                  "itemTitlePath": "DisplayName"
+                                },
+                                "description": "SharePoint 목록 이름",
+                                "minLength": 1,
+                                "x-ms-property-name-alias": "table"
+                              },
+                              "folderPath": {
+                                "type": "string",
+                                "title": "폴더",
+                                "x-ms-dynamic-tree": {
+                                  "settings": {
+                                    "canSelectParentNodes": true,
+                                    "canSelectLeafNodes": false
+                                  },
+                                  "open": {
+                                    "operationId": "ListAllRootFolders",
+                                    "parameters": {
+                                      "dataset": {
+                                        "parameterReference": "dataset",
+                                        "required": true
+                                      }
+                                    },
+                                    "itemValuePath": "Path",
+                                    "itemTitlePath": "DisplayName",
+                                    "itemFullTitlePath": "Path",
+                                    "itemIsParent": "(IsFolder eq true)"
+                                  },
+                                  "browse": {
+                                    "operationId": "ListFolder",
+                                    "parameters": {
+                                      "dataset": {
+                                        "parameterReference": "dataset",
+                                        "required": true
+                                      },
+                                      "id": {
+                                        "selectedItemValuePath": "Id"
+                                      }
+                                    },
+                                    "itemValuePath": "Path",
+                                    "itemTitlePath": "DisplayName",
+                                    "itemFullTitlePath": "Path",
+                                    "itemIsParent": "(IsFolder eq true)"
+                                  }
+                                },
+                                "description": "폴더를 선택하거나, 비워 두고 전체 라이브러리 사용",
+                                "x-ms-property-name-alias": "folderPath"
+                              },
+                              "view": {
+                                "type": "string",
+                                "title": "뷰별 열 제한",
+                                "x-ms-dynamic-list": {
+                                  "operationId": "GetTableViews",
+                                  "parameters": {
+                                    "dataset": {
+                                      "parameterReference": "dataset",
+                                      "required": true
+                                    },
+                                    "table": {
+                                      "parameterReference": "table",
+                                      "required": true
+                                    }
+                                  },
+                                  "itemValuePath": "Name",
+                                  "itemTitlePath": "DisplayName"
+                                },
+                                "description": "뷰에 정의된 열만 사용하여 열 임계값 문제를 방지합니다.",
+                                "x-ms-visibility": "advanced",
+                                "x-ms-property-name-alias": "view"
+                              }
+                            },
+                            "required": [
+                              "dataset",
+                              "table"
+                            ]
+                          },
+                          "triggerBatchMode": "Batch",
+                          "outputSchema": {
+                            "200": {
+                              "type": "object",
+                              "properties": {
+                                "body": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "x-ms-dynamic-properties": {
+                                          "operationId": "GetTable",
+                                          "parameters": {
+                                            "dataset": {
+                                              "parameterReference": "dataset",
+                                              "required": true
+                                            },
+                                            "view": {
+                                              "parameterReference": "view",
+                                              "required": false
+                                            },
+                                            "table": {
+                                              "parameterReference": "table",
+                                              "required": true
+                                            }
+                                          },
+                                          "itemValuePath": "Schema/Items"
+                                        },
+                                        "description": "테이블 항목 엔터티"
+                                      },
+                                      "description": "항목 목록",
+                                      "x-ms-property-name-alias": "body/value"
+                                    }
+                                  },
+                                  "required": [],
+                                  "description": "항목 목록",
+                                  "x-ms-property-name-alias": "body"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "ID": {
+                                "type": "integer",
+                                "title": "ID",
+                                "readOnly": true,
+                                "format": "int64",
+                                "description": "List item id. Use this value for specifying the item to act on in other list related actions.",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/ID"
+                              },
+                              "Title": {
+                                "type": "string",
+                                "title": "Title",
+                                "readOnly": false,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Title"
+                              },
+                              "OData__ColorTag": {
+                                "type": "string",
+                                "title": "Color Tag",
+                                "readOnly": true,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/OData__ColorTag"
+                              },
+                              "ComplianceAssetId": {
+                                "type": "string",
+                                "title": "Compliance Asset Id",
+                                "readOnly": true,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/ComplianceAssetId"
+                              },
+                              "BatchKey": {
+                                "type": "string",
+                                "title": "BatchKey",
+                                "readOnly": false,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/BatchKey"
+                              },
+                              "Status": {
+                                "type": "object",
+                                "title": "Status",
+                                "properties": {
+                                  "Value": {
+                                    "type": "string",
+                                    "title": "Value",
+                                    "x-ms-dynamic-list": {
+                                      "operationId": "GetEntityValues",
+                                      "parameters": {
+                                        "dataset": {
+                                          "parameterReference": "dataset",
+                                          "required": true
+                                        },
+                                        "table": {
+                                          "parameterReference": "table",
+                                          "required": true
+                                        },
+                                        "id": {
+                                          "value": "6acda73d-ecf7-4732-8e0f-b5f15b4e3f34"
+                                        }
+                                      },
+                                      "itemsPath": "value",
+                                      "itemValuePath": "Value",
+                                      "itemTitlePath": "Value"
+                                    },
+                                    "x-ms-property-name-alias": "body/Status/Value"
+                                  }
+                                },
+                                "required": [],
+                                "readOnly": false,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Status"
+                              },
+                              "Step": {
+                                "type": "number",
+                                "title": "Step",
+                                "readOnly": false,
+                                "format": "double",
+                                "maximum": 1.7976931348623157e+308,
+                                "minimum": -1.7976931348623157e+308,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Step"
+                              },
+                              "InputHash": {
+                                "type": "string",
+                                "title": "InputHash",
+                                "readOnly": false,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/InputHash"
+                              },
+                              "SourceManifest": {
+                                "type": "string",
+                                "title": "SourceManifest",
+                                "readOnly": false,
+                                "x-ms-property-name-alias": "body/SourceManifest"
+                              },
+                              "CriteriaVersion": {
+                                "type": "string",
+                                "title": "CriteriaVersion",
+                                "readOnly": false,
+                                "maxLength": 255,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "startswith"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/CriteriaVersion"
+                              },
+                              "RunError": {
+                                "type": "string",
+                                "title": "RunError",
+                                "readOnly": false,
+                                "x-ms-property-name-alias": "body/RunError"
+                              },
+                              "StartedAt": {
+                                "type": "string",
+                                "title": "StartedAt",
+                                "readOnly": false,
+                                "format": "date-time",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/StartedAt"
+                              },
+                              "FinishedAt": {
+                                "type": "string",
+                                "title": "FinishedAt",
+                                "readOnly": false,
+                                "format": "date-time",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/FinishedAt"
+                              },
+                              "ResultCount": {
+                                "type": "number",
+                                "title": "ResultCount",
+                                "readOnly": false,
+                                "format": "double",
+                                "maximum": 1.7976931348623157e+308,
+                                "minimum": -1.7976931348623157e+308,
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/ResultCount"
+                              },
+                              "Modified": {
+                                "type": "string",
+                                "title": "Modified",
+                                "readOnly": true,
+                                "format": "date-time",
+                                "description": "When this item was last changed.",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Modified"
+                              },
+                              "Created": {
+                                "type": "string",
+                                "title": "Created",
+                                "readOnly": true,
+                                "format": "date-time",
+                                "description": "When this item was created.",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq",
+                                    "gt",
+                                    "ge",
+                                    "lt",
+                                    "le",
+                                    "ne"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Created"
+                              },
+                              "Author": {
+                                "type": "object",
+                                "title": "Created By",
+                                "properties": {
+                                  "Claims": {
+                                    "type": "string",
+                                    "title": "Claims",
+                                    "readOnly": true,
+                                    "x-ms-dynamic-list": {
+                                      "operationId": "GetEntityValues",
+                                      "parameters": {
+                                        "dataset": {
+                                          "parameterReference": "dataset",
+                                          "required": true
+                                        },
+                                        "table": {
+                                          "parameterReference": "table",
+                                          "required": true
+                                        },
+                                        "id": {
+                                          "value": "1df5e554-ec7e-46a6-901d-d85a3881cb18"
+                                        }
+                                      },
+                                      "itemsPath": "value",
+                                      "itemValuePath": "Claims",
+                                      "itemTitlePath": "DisplayName"
+                                    },
+                                    "description": "Internal identifier for the user who created this item.",
+                                    "x-ms-property-name-alias": "body/Author/Claims"
+                                  },
+                                  "DisplayName": {
+                                    "type": "string",
+                                    "title": "DisplayName",
+                                    "readOnly": true,
+                                    "description": "The name of the user who created this item.",
+                                    "x-ms-capabilities": {
+                                      "filterFunctions": [
+                                        "eq",
+                                        "startswith"
+                                      ]
+                                    },
+                                    "x-ms-property-name-alias": "body/Author/DisplayName"
+                                  },
+                                  "Email": {
+                                    "type": "string",
+                                    "title": "Email",
+                                    "readOnly": true,
+                                    "format": "email",
+                                    "description": "Email address of the user who created this item.",
+                                    "x-ms-capabilities": {
+                                      "filterFunctions": [
+                                        "eq",
+                                        "startswith"
+                                      ]
+                                    },
+                                    "x-ms-property-name-alias": "body/Author/Email"
+                                  },
+                                  "Picture": {
+                                    "type": "string",
+                                    "title": "Picture",
+                                    "readOnly": true,
+                                    "format": "uri",
+                                    "description": "Link to a picture of the user who created this item.",
+                                    "x-ms-property-name-alias": "body/Author/Picture"
+                                  },
+                                  "Department": {
+                                    "type": "string",
+                                    "title": "Department",
+                                    "readOnly": true,
+                                    "description": "Department name of the user who created this item.",
+                                    "x-ms-property-name-alias": "body/Author/Department"
+                                  },
+                                  "JobTitle": {
+                                    "type": "string",
+                                    "title": "JobTitle",
+                                    "readOnly": true,
+                                    "description": "Job title of the user who created this item.",
+                                    "x-ms-property-name-alias": "body/Author/JobTitle"
+                                  }
+                                },
+                                "required": [],
+                                "readOnly": true,
+                                "description": "The user who created this item.",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Author"
+                              },
+                              "Editor": {
+                                "type": "object",
+                                "title": "Modified By",
+                                "properties": {
+                                  "Claims": {
+                                    "type": "string",
+                                    "title": "Claims",
+                                    "readOnly": true,
+                                    "x-ms-dynamic-list": {
+                                      "operationId": "GetEntityValues",
+                                      "parameters": {
+                                        "dataset": {
+                                          "parameterReference": "dataset",
+                                          "required": true
+                                        },
+                                        "table": {
+                                          "parameterReference": "table",
+                                          "required": true
+                                        },
+                                        "id": {
+                                          "value": "d31655d1-1d5b-4511-95a1-7a09e9b75bf2"
+                                        }
+                                      },
+                                      "itemsPath": "value",
+                                      "itemValuePath": "Claims",
+                                      "itemTitlePath": "DisplayName"
+                                    },
+                                    "description": "Internal identifier for the user who last changed this item.",
+                                    "x-ms-property-name-alias": "body/Editor/Claims"
+                                  },
+                                  "DisplayName": {
+                                    "type": "string",
+                                    "title": "DisplayName",
+                                    "readOnly": true,
+                                    "description": "The name of the user who last changed this item.",
+                                    "x-ms-capabilities": {
+                                      "filterFunctions": [
+                                        "eq",
+                                        "startswith"
+                                      ]
+                                    },
+                                    "x-ms-property-name-alias": "body/Editor/DisplayName"
+                                  },
+                                  "Email": {
+                                    "type": "string",
+                                    "title": "Email",
+                                    "readOnly": true,
+                                    "format": "email",
+                                    "description": "Email address of the user who last changed this item.",
+                                    "x-ms-capabilities": {
+                                      "filterFunctions": [
+                                        "eq",
+                                        "startswith"
+                                      ]
+                                    },
+                                    "x-ms-property-name-alias": "body/Editor/Email"
+                                  },
+                                  "Picture": {
+                                    "type": "string",
+                                    "title": "Picture",
+                                    "readOnly": true,
+                                    "format": "uri",
+                                    "description": "Link to a picture of the user who last changed this item.",
+                                    "x-ms-property-name-alias": "body/Editor/Picture"
+                                  },
+                                  "Department": {
+                                    "type": "string",
+                                    "title": "Department",
+                                    "readOnly": true,
+                                    "description": "Department name of the user who last changed this item.",
+                                    "x-ms-property-name-alias": "body/Editor/Department"
+                                  },
+                                  "JobTitle": {
+                                    "type": "string",
+                                    "title": "JobTitle",
+                                    "readOnly": true,
+                                    "description": "Job title of the user who last changed this item.",
+                                    "x-ms-property-name-alias": "body/Editor/JobTitle"
+                                  }
+                                },
+                                "required": [],
+                                "readOnly": true,
+                                "description": "The user who last changed this item.",
+                                "x-ms-capabilities": {
+                                  "filterFunctions": [
+                                    "eq"
+                                  ]
+                                },
+                                "x-ms-property-name-alias": "body/Editor"
+                              },
+                              "{Identifier}": {
+                                "type": "string",
+                                "title": "Identifier",
+                                "readOnly": true,
+                                "description": "Value that can be used in file related actions for selecting a file.",
+                                "x-ms-property-name-alias": "body/{Identifier}"
+                              },
+                              "{IsFolder}": {
+                                "type": "boolean",
+                                "title": "Is folder",
+                                "readOnly": true,
+                                "description": "True when the item is a folder, false otherwise.",
+                                "x-ms-property-name-alias": "body/{IsFolder}"
+                              },
+                              "{Link}": {
+                                "type": "string",
+                                "title": "Link to item",
+                                "readOnly": true,
+                                "description": "Link that can be used to get to the file or list item. Only people with permissions to the item will be able to open the link.",
+                                "x-ms-property-name-alias": "body/{Link}"
+                              },
+                              "{Name}": {
+                                "type": "string",
+                                "title": "Name",
+                                "readOnly": true,
+                                "description": "File name of the item in document libraries, display name of the item in lists.",
+                                "x-ms-property-name-alias": "body/{Name}"
+                              },
+                              "{FilenameWithExtension}": {
+                                "type": "string",
+                                "title": "File name with extension",
+                                "readOnly": true,
+                                "description": "For libraries, returns file name including extension. For lists, returns the title property.",
+                                "x-ms-property-name-alias": "body/{FilenameWithExtension}"
+                              },
+                              "{Path}": {
+                                "type": "string",
+                                "title": "Folder path",
+                                "readOnly": true,
+                                "description": "Path to the folder the item is in, relative to the site address.",
+                                "x-ms-property-name-alias": "body/{Path}"
+                              },
+                              "{FullPath}": {
+                                "type": "string",
+                                "title": "Full Path",
+                                "readOnly": true,
+                                "description": "Full path of an item or a folder or a file",
+                                "x-ms-property-name-alias": "body/{FullPath}"
+                              },
+                              "{ModerationStatus}": {
+                                "type": "string",
+                                "title": "Content approval status",
+                                "readOnly": true,
+                                "description": "The content approval status. It can be one of the following: Draft, Pending, Approved, or Rejected",
+                                "x-ms-property-name-alias": "body/{ModerationStatus}"
+                              },
+                              "{ModerationComment}": {
+                                "type": "string",
+                                "title": "Comments associated with the content approval of this list item",
+                                "readOnly": true,
+                                "description": "The comments associated with moderation of the list item.",
+                                "x-ms-property-name-alias": "body/{ModerationComment}"
+                              },
+                              "{ContentType}": {
+                                "type": "object",
+                                "title": "Content type",
+                                "properties": {
+                                  "Id": {
+                                    "type": "string",
+                                    "title": "Id",
+                                    "x-ms-dynamic-list": {
+                                      "operationId": "GetEntityValues",
+                                      "parameters": {
+                                        "dataset": {
+                                          "parameterReference": "dataset",
+                                          "required": true
+                                        },
+                                        "table": {
+                                          "parameterReference": "table",
+                                          "required": true
+                                        },
+                                        "id": {
+                                          "value": "4651e8f2-38c9-4ad0-8def-41f743f76f30"
+                                        }
+                                      },
+                                      "itemsPath": "value",
+                                      "itemValuePath": "Id",
+                                      "itemTitlePath": "Name"
+                                    },
+                                    "x-ms-property-name-alias": "body/{ContentType}/Id"
+                                  },
+                                  "Name": {
+                                    "type": "string",
+                                    "title": "Name",
+                                    "readOnly": true,
+                                    "x-ms-property-name-alias": "body/{ContentType}/Name"
+                                  }
+                                },
+                                "required": [],
+                                "readOnly": false,
+                                "description": "Name of the Content type of the item.",
+                                "x-ms-property-name-alias": "body/{ContentType}"
+                              },
+                              "{HasAttachments}": {
+                                "type": "boolean",
+                                "title": "Has attachments",
+                                "readOnly": true,
+                                "description": "Indicates the presence of attachments in the item.",
+                                "x-ms-property-name-alias": "body/{HasAttachments}"
+                              },
+                              "{VersionNumber}": {
+                                "type": "string",
+                                "title": "Version number",
+                                "readOnly": true,
+                                "description": "The version number of the file or the list item.",
+                                "x-ms-property-name-alias": "body/{VersionNumber}"
+                              },
+                              "{TriggerWindowStartToken}": {
+                                "type": "string",
+                                "title": "Trigger Window Start Token",
+                                "readOnly": true,
+                                "description": "A token expressing the time of the last flow check. Use this if you want to check if one or more columns were modified since the last flow check.",
+                                "x-ms-property-name-alias": "body/{TriggerWindowStartToken}"
+                              },
+                              "{TriggerWindowEndToken}": {
+                                "type": "string",
+                                "title": "Trigger Window End Token",
+                                "readOnly": true,
+                                "description": "A token expressing the time of the current flow check. Use this if you want to check if one or more columns were modified since the last flow check.",
+                                "x-ms-property-name-alias": "body/{TriggerWindowEndToken}"
+                              }
+                            },
+                            "required": [
+                              "Title"
+                            ]
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "concurrency": {
+                          "isSupported": true,
+                          "value": {
+                            "enabled": true,
+                            "value": 1,
+                            "maximumWaitingRuns": 100
+                          }
+                        },
+                        "triggerConditions": {
+                          "isSupported": true,
+                          "value": [
+                            "@equals(triggerOutputs()?['body/Status/Value'], 'Queued')"
+                          ]
+                        },
+                        "splitOn": {
+                          "isSupported": true,
+                          "value": "@triggerOutputs()?['body/value']"
+                        }
+                      }
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "ifElse-8353807e-8635-4a41-8112-93a533336b02",
+                    "name": "If/Else",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 216
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "ec365f33-f771-492d-95bb-05f7352815b5",
+                            "name": "If",
+                            "expression": "{\n  \"or\": [\n    {\n      \"equals\": [\n        \"@triggerOutputs()?['body/Status/Value']\",\n        \"Queued\"\n      ]\n    }\n  ]\n}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:ec365f33-f771-492d-95bb-05f7352815b5",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 169
+                    }
+                  },
+                  {
+                    "id": "connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd",
+                    "name": "현재_요청_조회",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 352
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d",
+                    "name": "처리_대기_확인",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 488
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "34c56e3a-309e-5598-8ad6-0a29296aa54c",
+                            "name": "If",
+                            "expression": "{\"and\": [{\"equals\": [\"@and(equals(body('현재_요청_조회')?['Status'], 'Queued'), equals(body('현재_요청_조회')?['Title'], triggerOutputs()?['body/Title']), equals(body('현재_요청_조회')?['BatchKey'], triggerOutputs()?['body/BatchKey']))\", true]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:34c56e3a-309e-5598-8ad6-0a29296aa54c",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e",
+                    "name": "요청_접수",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 624
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@body('현재_요청_조회')?['odata.etag']"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Running\"', ',', '\"Step\":', '1', ',', '\"StartedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), ',', '\"RunError\":', 'null', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "agent-1f726806-2430-5e69-b17e-8ec457344aee",
+                    "name": "인증제_처리_Agent",
+                    "type": "agent",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 760
+                    },
+                    "data": {
+                      "config": {
+                        "mode": "invoke",
+                        "instructions": "인증제 실행 한 건을 contoso-processing 스킬로 처리하세요. {\"runId\":\"@{triggerOutputs()?['body/Title']}\",\"workflowClaimed\":true}",
+                        "botSchemaName": "contoso_CertificationOperations",
+                        "isHitlEscalationEnabled": false,
+                        "webSearchEnabled": false,
+                        "inlineInstructions": "",
+                        "outputMode": "text",
+                        "inlineModel": "claude-opus-5",
+                        "connectionName": "shared_agentnode",
+                        "instructionsRich": {
+                          "segments": [
+                            {
+                              "type": "static",
+                              "value": "인증제 실행 한 건을 contoso-processing 스킬로 처리하세요. {\"runId\":\"@{triggerOutputs()?['body/Title']}\",\"workflowClaimed\":true}"
+                            }
+                          ]
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "result": {
+                                "type": "string",
+                                "description": "The agent response text"
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "The completion status (e.g., Completed)"
+                              },
+                              "conversationId": {
+                                "type": "string",
+                                "description": "Unique identifier for the conversation"
+                              }
+                            },
+                            "required": [
+                              "result",
+                              "conversationId"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-a15d6d49-f526-59be-a82f-1fb91cab18d5",
+                    "name": "처리_결과_확인",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 896
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "agent-1f726806-2430-5e69-b17e-8ec457344aee": [
+                            "Succeeded",
+                            "Failed",
+                            "TimedOut"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2",
+                    "name": "결과_파일_준비_완료",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1032
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "97fdb323-073e-5cc8-808d-0c366a895dce",
+                            "name": "If",
+                            "expression": "{\"and\": [{\"equals\": [\"@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Step'], 3), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']), equals(body('처리_결과_확인')?['ResultStorageVersion'], 'files-v1'), greater(body('처리_결과_확인')?['ResultCount'], 0))\", true]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:97fdb323-073e-5cc8-808d-0c366a895dce",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405",
+                    "name": "검수_건수_확인",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1168
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "28ed390e-66a0-59b0-a843-b933c2ddde25",
+                            "name": "If",
+                            "expression": "{\"and\": [{\"equals\": [\"@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Step'], 5), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']), equals(body('처리_결과_확인')?['ResultStorageVersion'], 'files-v1'), greater(body('처리_결과_확인')?['ResultCount'], 0))\", true]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:28ed390e-66a0-59b0-a843-b933c2ddde25",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-455712fa-a289-581b-b938-2cff0c433e7a",
+                    "name": "검수_건수_초과_보류",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1304
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Failed\"', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-a45029d4-77fb-580c-bdfd-82b5051b440e",
+                    "name": "검수_보류_이력",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1440
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':검수_보류_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':검수_보류_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Warning\"', ',', '\"Code\":', '\"REVIEW_LIMIT_EXCEEDED\"', ',', '\"Detail\":', '\"검수 대상이 기준 건수를 넘어 보류했습니다. 입력 파일과 규칙을 먼저 확인하세요.\"', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2",
+                    "name": "준비_실패_확인",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1576
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "7062637e-934d-5b83-803c-cbbe59e1b799",
+                            "name": "If",
+                            "expression": "{\"and\": [{\"equals\": [\"@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']))\", true]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:7062637e-934d-5b83-803c-cbbe59e1b799",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-9150fc2a-5e89-5bd2-94cd-473686740e20",
+                    "name": "미완료_요청_오류",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1712
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Failed\"', ',', '\"RunError\":', '\"처리 Agent가 결과 파일 준비를 완료하지 못했습니다. 실행 이력의 도구·인증 오류를 확인하세요.\"', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-3c32bf91-41b0-52fd-b107-65050ce11124",
+                    "name": "처리_오류_이력",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1848
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':처리_오류_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':처리_오류_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Error\"', ',', '\"Code\":', '\"PROCESSING_NOT_PREPARED\"', ',', '\"Detail\":', '\"처리 Agent가 결과 파일 준비를 완료하지 못했습니다. 실행 이력의 도구·인증 오류를 확인하세요.\"', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-570bf324-fa20-5b85-9f66-5573eb07ebe3",
+                    "name": "회차_확인",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 1984
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Batches')/items?$filter=Title eq '@{triggerOutputs()?['body/BatchKey']}'&$top=2",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a",
+                    "name": "현재_요청만_공개",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 2120
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "d77d6b16-c927-5171-8664-e570b0285841",
+                            "name": "If",
+                            "expression": "{\"and\": [{\"equals\": [\"@and(equals(length(body('회차_확인')?['value']), 1), equals(first(body('회차_확인')?['value'])?['PendingRunId'], triggerOutputs()?['body/Title']), equals(first(body('회차_확인')?['value'])?['Status'], 'Processing'))\", true]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:d77d6b16-c927-5171-8664-e570b0285841",
+                          "label": "If"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-cf85c0eb-0671-5985-9336-2dabda1c1c46",
+                    "name": "실행_검수_대기",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 2256
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Status\":', '\"AwaitingReview\"', ',', '\"Step\":', '4', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), ',', '\"RunError\":', 'null', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87",
+                    "name": "결과_공개",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 2392
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Batches')/items(@{first(body('회차_확인')?['value'])?['Id']})",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata",
+                            "X-HTTP-Method": "MERGE",
+                            "IF-MATCH": "@first(body('회차_확인')?['value'])?['odata.etag']"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"ActiveRunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"PendingRunId\":', 'null', ',', '\"Status\":', '\"Review\"', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "connector-4c90ff9f-2b0a-57d7-95a2-283b711a5332",
+                    "name": "공개_이력",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 60,
+                      "y": 2528
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_sharepointonline",
+                        "displayName": "SharePoint",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+                        "brandColor": "#036C70",
+                        "operationName": "HttpRequest",
+                        "operationType": "OpenApiConnection",
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "POST",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata",
+                            "Content-Type": "application/json;odata=nometadata"
+                          },
+                          "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':공개_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':공개_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Info\"', ',', '\"Code\":', '\"RESULT_FILES_PUBLISHED\"', ',', '\"Detail\":', '\"검증된 결과 파일을 검수 대상으로 공개했습니다. 사람 검수·PDF·메일 발송은 완료하지 않았습니다.\"', '}')))"
+                        },
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "dataset": {
+                              "type": "string",
+                              "title": "사이트 주소",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetDataSets",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "Name",
+                                "itemTitlePath": "DisplayName"
+                              },
+                              "description": "예: https://contoso.sharepoint.com/sites/sitename.",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "dataset"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "title": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "properties": {
+                                "method": {
+                                  "type": "string",
+                                  "title": "메서드",
+                                  "description": "HTTP 메서드",
+                                  "default": "GET",
+                                  "enum": [
+                                    "GET",
+                                    "PUT",
+                                    "POST",
+                                    "PATCH",
+                                    "DELETE"
+                                  ],
+                                  "x-ms-property-name-alias": "parameters/method"
+                                },
+                                "uri": {
+                                  "type": "string",
+                                  "title": "Uri",
+                                  "description": "예: _api/web/lists/getbytitle('Documents')",
+                                  "x-ms-property-name-alias": "parameters/uri"
+                                },
+                                "headers": {
+                                  "type": "object",
+                                  "title": "헤더",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "description": "요청 헤더의 JSON 개체 입력",
+                                  "x-ms-editor": "dictionary",
+                                  "x-ms-property-name-alias": "parameters/headers"
+                                },
+                                "body": {
+                                  "type": "string",
+                                  "title": "본문",
+                                  "description": "JSON에서 요청 콘텐츠 입력",
+                                  "x-ms-property-name-alias": "parameters/body"
+                                }
+                              },
+                              "required": [
+                                "method",
+                                "uri"
+                              ],
+                              "description": "이 작업에 대한 매개 변수가 본문에서 전달되었습니다.",
+                              "x-ms-property-name-alias": "parameters"
+                            }
+                          },
+                          "required": [
+                            "dataset",
+                            "parameters"
+                          ]
+                        },
+                        "connectionName": "shared_sharepointonline-1"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "x-ms-property-name-alias": "body"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-78194c38-8983-4f2d-8a9a-1fdaf2c8d209-default-ifElse-8353807e-8635-4a41-8112-93a533336b02-default",
+                    "source": "start-78194c38-8983-4f2d-8a9a-1fdaf2c8d209",
+                    "target": "ifElse-8353807e-8635-4a41-8112-93a533336b02"
+                  },
+                  {
+                    "id": "edge-connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd-default-ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d-default",
+                    "source": "connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd",
+                    "target": "ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d"
+                  },
+                  {
+                    "id": "edge-ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d-condition:34c56e3a-309e-5598-8ad6-0a29296aa54c-connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e-default",
+                    "source": "ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d",
+                    "target": "connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e",
+                    "sourceHandle": "condition:34c56e3a-309e-5598-8ad6-0a29296aa54c"
+                  },
+                  {
+                    "id": "edge-connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e-default-agent-1f726806-2430-5e69-b17e-8ec457344aee-default",
+                    "source": "connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e",
+                    "target": "agent-1f726806-2430-5e69-b17e-8ec457344aee"
+                  },
+                  {
+                    "id": "edge-agent-1f726806-2430-5e69-b17e-8ec457344aee-default-connector-a15d6d49-f526-59be-a82f-1fb91cab18d5-default",
+                    "source": "agent-1f726806-2430-5e69-b17e-8ec457344aee",
+                    "target": "connector-a15d6d49-f526-59be-a82f-1fb91cab18d5"
+                  },
+                  {
+                    "id": "edge-connector-a15d6d49-f526-59be-a82f-1fb91cab18d5-default-ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2-default",
+                    "source": "connector-a15d6d49-f526-59be-a82f-1fb91cab18d5",
+                    "target": "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2"
+                  },
+                  {
+                    "id": "edge-ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2-else-ifElse-b616717a-0110-5fb8-870b-a21fbfcec405-default",
+                    "source": "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2",
+                    "target": "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405",
+                    "sourceHandle": "else"
+                  },
+                  {
+                    "id": "edge-ifElse-b616717a-0110-5fb8-870b-a21fbfcec405-condition:28ed390e-66a0-59b0-a843-b933c2ddde25-connector-455712fa-a289-581b-b938-2cff0c433e7a-default",
+                    "source": "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405",
+                    "target": "connector-455712fa-a289-581b-b938-2cff0c433e7a",
+                    "sourceHandle": "condition:28ed390e-66a0-59b0-a843-b933c2ddde25"
+                  },
+                  {
+                    "id": "edge-connector-455712fa-a289-581b-b938-2cff0c433e7a-default-connector-a45029d4-77fb-580c-bdfd-82b5051b440e-default",
+                    "source": "connector-455712fa-a289-581b-b938-2cff0c433e7a",
+                    "target": "connector-a45029d4-77fb-580c-bdfd-82b5051b440e"
+                  },
+                  {
+                    "id": "edge-ifElse-b616717a-0110-5fb8-870b-a21fbfcec405-else-ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2-default",
+                    "source": "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405",
+                    "target": "ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2",
+                    "sourceHandle": "else"
+                  },
+                  {
+                    "id": "edge-ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2-condition:7062637e-934d-5b83-803c-cbbe59e1b799-connector-9150fc2a-5e89-5bd2-94cd-473686740e20-default",
+                    "source": "ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2",
+                    "target": "connector-9150fc2a-5e89-5bd2-94cd-473686740e20",
+                    "sourceHandle": "condition:7062637e-934d-5b83-803c-cbbe59e1b799"
+                  },
+                  {
+                    "id": "edge-connector-9150fc2a-5e89-5bd2-94cd-473686740e20-default-connector-3c32bf91-41b0-52fd-b107-65050ce11124-default",
+                    "source": "connector-9150fc2a-5e89-5bd2-94cd-473686740e20",
+                    "target": "connector-3c32bf91-41b0-52fd-b107-65050ce11124"
+                  },
+                  {
+                    "id": "edge-ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2-condition:97fdb323-073e-5cc8-808d-0c366a895dce-connector-570bf324-fa20-5b85-9f66-5573eb07ebe3-default",
+                    "source": "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2",
+                    "target": "connector-570bf324-fa20-5b85-9f66-5573eb07ebe3",
+                    "sourceHandle": "condition:97fdb323-073e-5cc8-808d-0c366a895dce"
+                  },
+                  {
+                    "id": "edge-connector-570bf324-fa20-5b85-9f66-5573eb07ebe3-default-ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a-default",
+                    "source": "connector-570bf324-fa20-5b85-9f66-5573eb07ebe3",
+                    "target": "ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a"
+                  },
+                  {
+                    "id": "edge-ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a-condition:d77d6b16-c927-5171-8664-e570b0285841-connector-cf85c0eb-0671-5985-9336-2dabda1c1c46-default",
+                    "source": "ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a",
+                    "target": "connector-cf85c0eb-0671-5985-9336-2dabda1c1c46",
+                    "sourceHandle": "condition:d77d6b16-c927-5171-8664-e570b0285841"
+                  },
+                  {
+                    "id": "edge-connector-cf85c0eb-0671-5985-9336-2dabda1c1c46-default-connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87-default",
+                    "source": "connector-cf85c0eb-0671-5985-9336-2dabda1c1c46",
+                    "target": "connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87"
+                  },
+                  {
+                    "id": "edge-connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87-default-connector-4c90ff9f-2b0a-57d7-95a2-283b711a5332-default",
+                    "source": "connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87",
+                    "target": "connector-4c90ff9f-2b0a-57d7-95a2-283b711a5332"
+                  },
+                  {
+                    "id": "edge-ifElse-8353807e-8635-4a41-8112-93a533336b02-condition:ec365f33-f771-492d-95bb-05f7352815b5-connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd-default",
+                    "source": "ifElse-8353807e-8635-4a41-8112-93a533336b02",
+                    "target": "connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd",
+                    "sourceHandle": "condition:ec365f33-f771-492d-95bb-05f7352815b5"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_sharepointonline-1": {
+                    "api": {
+                      "name": "shared_sharepointonline"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "new_sharedsharepointonline_1b473664"
+                    },
+                    "runtimeSource": "embedded",
+                    "connectionName": "<CONNECTION_ID_1>"
+                  },
+                  "shared_agentnode": {
+                    "api": {
+                      "name": "shared_agentnode"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "new_sharedagentnode_2f65beea"
+                    },
+                    "runtimeSource": "embedded",
+                    "connectionName": "<CONNECTION_ID_2>"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "ifElse-8353807e-8635-4a41-8112-93a533336b02": [
+                  "If_Else"
+                ],
+                "connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd": [
+                  "현재_요청_조회"
+                ],
+                "ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d": [
+                  "처리_대기_확인"
+                ],
+                "connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e": [
+                  "요청_접수"
+                ],
+                "agent-1f726806-2430-5e69-b17e-8ec457344aee": [
+                  "인증제_처리_Agent"
+                ],
+                "connector-a15d6d49-f526-59be-a82f-1fb91cab18d5": [
+                  "처리_결과_확인"
+                ],
+                "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2": [
+                  "결과_파일_준비_완료"
+                ],
+                "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405": [
+                  "검수_건수_확인"
+                ],
+                "connector-455712fa-a289-581b-b938-2cff0c433e7a": [
+                  "검수_건수_초과_보류"
+                ],
+                "connector-a45029d4-77fb-580c-bdfd-82b5051b440e": [
+                  "검수_보류_이력"
+                ],
+                "ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2": [
+                  "준비_실패_확인"
+                ],
+                "connector-9150fc2a-5e89-5bd2-94cd-473686740e20": [
+                  "미완료_요청_오류"
+                ],
+                "connector-3c32bf91-41b0-52fd-b107-65050ce11124": [
+                  "처리_오류_이력"
+                ],
+                "connector-570bf324-fa20-5b85-9f66-5573eb07ebe3": [
+                  "회차_확인"
+                ],
+                "ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a": [
+                  "현재_요청만_공개"
+                ],
+                "connector-cf85c0eb-0671-5985-9336-2dabda1c1c46": [
+                  "실행_검수_대기"
+                ],
+                "connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87": [
+                  "결과_공개"
+                ],
+                "connector-4c90ff9f-2b0a-57d7-95a2-283b711a5332": [
+                  "공개_이력"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "If_Else": {
+          "type": "If",
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/Status/Value']",
+                  "Queued"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "현재_요청_조회": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                  "parameters/method": "GET",
+                  "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=minimalmetadata"
+                  }
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "HttpRequest"
+                }
+              },
+              "metadata": {
+                "description": "현재_요청_조회",
+                "nodeId": "connector-89de9662-2d10-5d8a-9709-773f1b9b8cdd"
+              }
+            },
+            "처리_대기_확인": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@and(equals(body('현재_요청_조회')?['Status'], 'Queued'), equals(body('현재_요청_조회')?['Title'], triggerOutputs()?['body/Title']), equals(body('현재_요청_조회')?['BatchKey'], triggerOutputs()?['body/BatchKey']))",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "요청_접수": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                      "parameters/method": "POST",
+                      "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                      "parameters/headers": {
+                        "Accept": "application/json;odata=minimalmetadata",
+                        "Content-Type": "application/json;odata=nometadata",
+                        "X-HTTP-Method": "MERGE",
+                        "IF-MATCH": "@body('현재_요청_조회')?['odata.etag']"
+                      },
+                      "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Running\"', ',', '\"Step\":', '1', ',', '\"StartedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), ',', '\"RunError\":', 'null', '}')))"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline-1",
+                      "operationId": "HttpRequest"
+                    }
+                  },
+                  "metadata": {
+                    "description": "요청_접수",
+                    "nodeId": "connector-b4b45a13-6b93-5f24-a600-e3a44624ba3e"
+                  }
+                },
+                "인증제_처리_Agent": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "body/prompt": "인증제 실행 한 건을 contoso-processing 스킬로 처리하세요. {\"runId\":\"@{triggerOutputs()?['body/Title']}\",\"workflowClaimed\":true}",
+                      "body/agentId": "contoso_CertificationOperations"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_agentnode",
+                      "connectionName": "shared_agentnode",
+                      "operationId": "InvokeAgent_V2"
+                    }
+                  },
+                  "runAfter": {
+                    "요청_접수": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "description": "인증제_처리_Agent",
+                    "nodeId": "agent-1f726806-2430-5e69-b17e-8ec457344aee"
+                  }
+                },
+                "처리_결과_확인": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                      "parameters/method": "GET",
+                      "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                      "parameters/headers": {
+                        "Accept": "application/json;odata=minimalmetadata"
+                      }
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline-1",
+                      "operationId": "HttpRequest"
+                    }
+                  },
+                  "runAfter": {
+                    "인증제_처리_Agent": [
+                      "Succeeded",
+                      "Failed",
+                      "TimedOut"
+                    ]
+                  },
+                  "metadata": {
+                    "description": "처리_결과_확인",
+                    "nodeId": "connector-a15d6d49-f526-59be-a82f-1fb91cab18d5"
+                  }
+                },
+                "결과_파일_준비_완료": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Step'], 3), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']), equals(body('처리_결과_확인')?['ResultStorageVersion'], 'files-v1'), greater(body('처리_결과_확인')?['ResultCount'], 0))",
+                          true
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "회차_확인": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Batches')/items?$filter=Title eq '@{triggerOutputs()?['body/BatchKey']}'&$top=2",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=minimalmetadata"
+                          }
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline-1",
+                          "operationId": "HttpRequest"
+                        }
+                      },
+                      "metadata": {
+                        "description": "회차_확인",
+                        "nodeId": "connector-570bf324-fa20-5b85-9f66-5573eb07ebe3"
+                      }
+                    },
+                    "현재_요청만_공개": {
+                      "type": "If",
+                      "expression": {
+                        "and": [
+                          {
+                            "equals": [
+                              "@and(equals(length(body('회차_확인')?['value']), 1), equals(first(body('회차_확인')?['value'])?['PendingRunId'], triggerOutputs()?['body/Title']), equals(first(body('회차_확인')?['value'])?['Status'], 'Processing'))",
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "실행_검수_대기": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                              "parameters/method": "POST",
+                              "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                              "parameters/headers": {
+                                "Accept": "application/json;odata=minimalmetadata",
+                                "Content-Type": "application/json;odata=nometadata",
+                                "X-HTTP-Method": "MERGE",
+                                "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                              },
+                              "parameters/body": "@string(json(concat('{', '\"Status\":', '\"AwaitingReview\"', ',', '\"Step\":', '4', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), ',', '\"RunError\":', 'null', '}')))"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline-1",
+                              "operationId": "HttpRequest"
+                            }
+                          },
+                          "metadata": {
+                            "description": "실행_검수_대기",
+                            "nodeId": "connector-cf85c0eb-0671-5985-9336-2dabda1c1c46"
+                          }
+                        },
+                        "결과_공개": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                              "parameters/method": "POST",
+                              "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Batches')/items(@{first(body('회차_확인')?['value'])?['Id']})",
+                              "parameters/headers": {
+                                "Accept": "application/json;odata=minimalmetadata",
+                                "Content-Type": "application/json;odata=nometadata",
+                                "X-HTTP-Method": "MERGE",
+                                "IF-MATCH": "@first(body('회차_확인')?['value'])?['odata.etag']"
+                              },
+                              "parameters/body": "@string(json(concat('{', '\"ActiveRunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"PendingRunId\":', 'null', ',', '\"Status\":', '\"Review\"', '}')))"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline-1",
+                              "operationId": "HttpRequest"
+                            }
+                          },
+                          "runAfter": {
+                            "실행_검수_대기": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "description": "결과_공개",
+                            "nodeId": "connector-7cee6fd7-ab68-5a09-96d8-e88f60cd4a87"
+                          }
+                        },
+                        "공개_이력": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                              "parameters/method": "POST",
+                              "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                              "parameters/headers": {
+                                "Accept": "application/json;odata=minimalmetadata",
+                                "Content-Type": "application/json;odata=nometadata"
+                              },
+                              "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':공개_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':공개_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Info\"', ',', '\"Code\":', '\"RESULT_FILES_PUBLISHED\"', ',', '\"Detail\":', '\"검증된 결과 파일을 검수 대상으로 공개했습니다. 사람 검수·PDF·메일 발송은 완료하지 않았습니다.\"', '}')))"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                              "connectionName": "shared_sharepointonline-1",
+                              "operationId": "HttpRequest"
+                            }
+                          },
+                          "runAfter": {
+                            "결과_공개": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "description": "공개_이력",
+                            "nodeId": "connector-4c90ff9f-2b0a-57d7-95a2-283b711a5332"
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "runAfter": {
+                        "회차_확인": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "description": "현재_요청만_공개",
+                        "nodeId": "ifElse-9d196d2b-e0e9-59b9-847e-3ab9f52a365a"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "검수_건수_확인": {
+                        "type": "If",
+                        "expression": {
+                          "and": [
+                            {
+                              "equals": [
+                                "@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Step'], 5), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']), equals(body('처리_결과_확인')?['ResultStorageVersion'], 'files-v1'), greater(body('처리_결과_확인')?['ResultCount'], 0))",
+                                true
+                              ]
+                            }
+                          ]
+                        },
+                        "actions": {
+                          "검수_건수_초과_보류": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                                "parameters/method": "POST",
+                                "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                                "parameters/headers": {
+                                  "Accept": "application/json;odata=minimalmetadata",
+                                  "Content-Type": "application/json;odata=nometadata",
+                                  "X-HTTP-Method": "MERGE",
+                                  "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                                },
+                                "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Failed\"', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), '}')))"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                "connectionName": "shared_sharepointonline-1",
+                                "operationId": "HttpRequest"
+                              }
+                            },
+                            "metadata": {
+                              "description": "검수_건수_초과_보류",
+                              "nodeId": "connector-455712fa-a289-581b-b938-2cff0c433e7a"
+                            }
+                          },
+                          "검수_보류_이력": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                                "parameters/method": "POST",
+                                "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                                "parameters/headers": {
+                                  "Accept": "application/json;odata=minimalmetadata",
+                                  "Content-Type": "application/json;odata=nometadata"
+                                },
+                                "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':검수_보류_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':검수_보류_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Warning\"', ',', '\"Code\":', '\"REVIEW_LIMIT_EXCEEDED\"', ',', '\"Detail\":', '\"검수 대상이 기준 건수를 넘어 보류했습니다. 입력 파일과 규칙을 먼저 확인하세요.\"', '}')))"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                "connectionName": "shared_sharepointonline-1",
+                                "operationId": "HttpRequest"
+                              }
+                            },
+                            "runAfter": {
+                              "검수_건수_초과_보류": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "description": "검수_보류_이력",
+                              "nodeId": "connector-a45029d4-77fb-580c-bdfd-82b5051b440e"
+                            }
+                          }
+                        },
+                        "else": {
+                          "actions": {
+                            "준비_실패_확인": {
+                              "type": "If",
+                              "expression": {
+                                "and": [
+                                  {
+                                    "equals": [
+                                      "@and(equals(body('처리_결과_확인')?['Status'], 'Running'), equals(body('처리_결과_확인')?['Title'], triggerOutputs()?['body/Title']), equals(body('처리_결과_확인')?['BatchKey'], triggerOutputs()?['body/BatchKey']))",
+                                      true
+                                    ]
+                                  }
+                                ]
+                              },
+                              "actions": {
+                                "미완료_요청_오류": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "parameters": {
+                                      "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                                      "parameters/method": "POST",
+                                      "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_Runs')/items(@{triggerOutputs()?['body/ID']})",
+                                      "parameters/headers": {
+                                        "Accept": "application/json;odata=minimalmetadata",
+                                        "Content-Type": "application/json;odata=nometadata",
+                                        "X-HTTP-Method": "MERGE",
+                                        "IF-MATCH": "@body('처리_결과_확인')?['odata.etag']"
+                                      },
+                                      "parameters/body": "@string(json(concat('{', '\"Status\":', '\"Failed\"', ',', '\"RunError\":', '\"처리 Agent가 결과 파일 준비를 완료하지 못했습니다. 실행 이력의 도구·인증 오류를 확인하세요.\"', ',', '\"FinishedAt\":', substring(string(createArray(utcNow())), 1, sub(length(string(createArray(utcNow()))), 2)), '}')))"
+                                    },
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                      "connectionName": "shared_sharepointonline-1",
+                                      "operationId": "HttpRequest"
+                                    }
+                                  },
+                                  "metadata": {
+                                    "description": "미완료_요청_오류",
+                                    "nodeId": "connector-9150fc2a-5e89-5bd2-94cd-473686740e20"
+                                  }
+                                },
+                                "처리_오류_이력": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "parameters": {
+                                      "dataset": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+                                      "parameters/method": "POST",
+                                      "parameters/uri": "_api/web/lists/getbytitle('CONTOSO_ValidationLogs')/items",
+                                      "parameters/headers": {
+                                        "Accept": "application/json;odata=minimalmetadata",
+                                        "Content-Type": "application/json;odata=nometadata"
+                                      },
+                                      "parameters/body": "@string(json(concat('{', '\"Title\":', substring(string(createArray(concat(triggerOutputs()?['body/Title'], ':처리_오류_이력'))), 1, sub(length(string(createArray(concat(triggerOutputs()?['body/Title'], ':처리_오류_이력')))), 2)), ',', '\"RunId\":', substring(string(createArray(triggerOutputs()?['body/Title'])), 1, sub(length(string(createArray(triggerOutputs()?['body/Title']))), 2)), ',', '\"BatchKey\":', substring(string(createArray(triggerOutputs()?['body/BatchKey'])), 1, sub(length(string(createArray(triggerOutputs()?['body/BatchKey']))), 2)), ',', '\"Stage\":', '4', ',', '\"Severity\":', '\"Error\"', ',', '\"Code\":', '\"PROCESSING_NOT_PREPARED\"', ',', '\"Detail\":', '\"처리 Agent가 결과 파일 준비를 완료하지 못했습니다. 실행 이력의 도구·인증 오류를 확인하세요.\"', '}')))"
+                                    },
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                      "connectionName": "shared_sharepointonline-1",
+                                      "operationId": "HttpRequest"
+                                    }
+                                  },
+                                  "runAfter": {
+                                    "미완료_요청_오류": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "description": "처리_오류_이력",
+                                    "nodeId": "connector-3c32bf91-41b0-52fd-b107-65050ce11124"
+                                  }
+                                }
+                              },
+                              "else": {
+                                "actions": {}
+                              },
+                              "metadata": {
+                                "description": "준비_실패_확인",
+                                "nodeId": "ifElse-f1e6e849-86e3-5520-8e8d-8c3d3ee880c2"
+                              }
+                            }
+                          }
+                        },
+                        "metadata": {
+                          "description": "검수_건수_확인",
+                          "nodeId": "ifElse-b616717a-0110-5fb8-870b-a21fbfcec405"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "처리_결과_확인": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "description": "결과_파일_준비_완료",
+                    "nodeId": "ifElse-858e76f8-e25f-5748-bcfc-c26beb3409f2"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "현재_요청_조회": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "description": "처리_대기_확인",
+                "nodeId": "ifElse-75b8fce4-a80a-53a8-8040-3ed26406149d"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "metadata": {
+            "description": "If/Else",
+            "nodeId": "ifElse-8353807e-8635-4a41-8112-93a533336b02"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "WorkflowDesigner",
+          "modifiedSources": "WorkflowDesigner"
+        }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

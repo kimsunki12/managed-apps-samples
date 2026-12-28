@@ -1,0 +1,488 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-1~S-5, S-7, S-10, S-11을 Python(process_inputs.py)과 앱(src/domain/certRules.ts)이 똑같이 적용하는지 검사하는 공용 사례다. 기대값은 규칙을 손으로 적용해 만들었고 어느 구현의 출력도 복사하지 않았다. 이 파일은 동결이라 고치지 않는다.",
+  "format": {
+    "숫자": "모든 숫자는 소수를 그대로 보존하는 문자열이다. 비교는 숫자로 한다(\"74.90\"과 \"74.9\"는 같은 값).",
+    "id": "B<묶음>-<번호>. 묶음 1 경계 · 2 반올림 없이 판정 · 3 상한 100 · 4 무등급 · 5 다음 등급까지 남은 점수 · 7 바이브 · 8 가점과 부동소수점 잡음. 스킬은 skill_cases.json의 묶음 6이다.",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "input": "track(Cloud는 바이브 비대상이라 본진단 가중치 1, AA는 바이브 대상이라 0.8) · mainRaw(가중 전 본진단 원점수) · vibeStatus(응시완료 · 미진행 · 미확인 · 해당없음) · vibeConverted(앱이 받는 바이브 점수이며 Python이 내보내는 값과 같다. 비대상은 null, 미진행과 미확인은 \"0\") · hasBonusCert(인정 자격증이 1장 이상) · decimalPlaces(Python이 내보내는 소수 자리, 앱은 쓰지 않는다)",
+    "exact": "중간에 반올림이나 버림 없이 규칙만 적용한 정확한 값. 등급 판정은 이 값으로 한다. 다음 등급이 없으면 pointsToNextGrade는 null",
+    "emitted": "Python normalized.json 후보 필드. 소수는 decimalPlaces 자리에서 버리고 pointsToNextGrade만 올린다. vibeConverted와 certBonus는 입력이라 그대로 낸다. 비대상의 vibeConverted는 null",
+    "display": "앱 화면 값(소수 1자리). 점수는 정확한 값을 1자리 버림, pointsToNextGrade는 정확한 값을 1자리 올림이며 decimalPlaces와 상관없다. vibeConverted는 바이브 대상일 때만 있고 아니면 null이라 비교하지 않는다",
+    "python": "Python 전용 기대(앱은 읽지 않는다). vibeRow는 바이브 시트에 같이 넣을 행(status · score), warnings는 그때 내보내는 경고(code · count), vibeStatus는 후보의 vibeStatus"
+  },
+  "cases": [
+    {
+      "id": "B1-01", "title": "59.99점은 60점 바로 아래라 무등급", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "59.99", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "59.99", "combinedScore": "59.99", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "pointsToNextGrade": "0.01"},
+      "emitted": {"mainExamWeighted": "59.99", "vibeConverted": null, "combinedScore": "59.99", "certBonus": "0", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B1-02", "title": "정확히 60점은 Basic이고 다음 등급까지 15점", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "60", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "60", "combinedScore": "60", "rawTotalBeforeCap": "60", "finalScore": "60", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "60.00", "vibeConverted": null, "combinedScore": "60.00", "certBonus": "0", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "60.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B1-03", "title": "74.995점은 75점 미만이라 Basic이다. 내보낸 값은 74.99이고 반올림하면 75.00이 되는 함정", "rules": ["S-1", "S-2", "S-3", "S-11"],
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "74.995", "combinedScore": "74.995", "rawTotalBeforeCap": "74.995", "finalScore": "74.995", "pointsToNextGrade": "0.005"},
+      "emitted": {"mainExamWeighted": "74.99", "vibeConverted": null, "combinedScore": "74.99", "certBonus": "0", "rawTotalBeforeCap": "74.99", "finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "74.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B1-04", "title": "정확히 75점은 Advanced이고 다음 등급까지 15점", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "75", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "75", "combinedScore": "75", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "75.00", "vibeConverted": null, "combinedScore": "75.00", "certBonus": "0", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "75.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B1-05", "title": "89.999점은 90점 미만이라 Advanced이고 남은 점수는 0이 아니라 0.01", "rules": ["S-1", "S-2", "S-3", "S-11"],
+      "input": {"track": "Cloud", "mainRaw": "89.999", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "89.999", "combinedScore": "89.999", "rawTotalBeforeCap": "89.999", "finalScore": "89.999", "pointsToNextGrade": "0.001"},
+      "emitted": {"mainExamWeighted": "89.99", "vibeConverted": null, "combinedScore": "89.99", "certBonus": "0", "rawTotalBeforeCap": "89.99", "finalScore": "89.99", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "89.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "89.9", "finalScore": "89.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B1-06", "title": "정확히 90점은 Expert이고 다음 등급이 없다", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B1-07", "title": "59.995점은 60점 미만이라 무등급이다. 내보낸 값은 59.99이고 반올림하면 60.00이 되어 Basic이 되는 함정", "rules": ["S-1", "S-2", "S-11"],
+      "input": {"track": "Cloud", "mainRaw": "59.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "59.995", "combinedScore": "59.995", "rawTotalBeforeCap": "59.995", "finalScore": "59.995", "pointsToNextGrade": "0.005"},
+      "emitted": {"mainExamWeighted": "59.99", "vibeConverted": null, "combinedScore": "59.99", "certBonus": "0", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B1-08", "title": "89.995점은 90점 미만이라 Advanced이다. 반올림하면 90.00이 되어 Expert가 되는 함정", "rules": ["S-1", "S-2", "S-11"],
+      "input": {"track": "Cloud", "mainRaw": "89.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "89.995", "combinedScore": "89.995", "rawTotalBeforeCap": "89.995", "finalScore": "89.995", "pointsToNextGrade": "0.005"},
+      "emitted": {"mainExamWeighted": "89.99", "vibeConverted": null, "combinedScore": "89.99", "certBonus": "0", "rawTotalBeforeCap": "89.99", "finalScore": "89.99", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "89.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "89.9", "finalScore": "89.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B1-09", "title": "60.001점은 Basic이다. 내보낸 값은 60.00이고 남은 점수는 14.999를 올린 15.00", "rules": ["S-1", "S-2", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "60.001", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "60.001", "combinedScore": "60.001", "rawTotalBeforeCap": "60.001", "finalScore": "60.001", "pointsToNextGrade": "14.999"},
+      "emitted": {"mainExamWeighted": "60.00", "vibeConverted": null, "combinedScore": "60.00", "certBonus": "0", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "60.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B1-10", "title": "75.001점은 Advanced이다. 내보낸 값은 75.00이고 남은 점수는 14.999를 올린 15.00", "rules": ["S-1", "S-2", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "75.001", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "75.001", "combinedScore": "75.001", "rawTotalBeforeCap": "75.001", "finalScore": "75.001", "pointsToNextGrade": "14.999"},
+      "emitted": {"mainExamWeighted": "75.00", "vibeConverted": null, "combinedScore": "75.00", "certBonus": "0", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "75.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B2-01", "title": "74.5점은 반올림하지 않고 Basic이다(A2). 표시도 74.5", "rules": ["S-1", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "74.5", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "74.5", "combinedScore": "74.5", "rawTotalBeforeCap": "74.5", "finalScore": "74.5", "pointsToNextGrade": "0.5"},
+      "emitted": {"mainExamWeighted": "74.50", "vibeConverted": null, "combinedScore": "74.50", "certBonus": "0", "rawTotalBeforeCap": "74.50", "finalScore": "74.50", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.50"},
+      "display": {"mainExamWeighted": "74.5", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.5", "finalScore": "74.5", "pointsToNextGrade": "0.5"}
+    },
+    {
+      "id": "B2-02", "title": "소수 0자리로 내보내도 74.5점은 Basic이다. 내보낸 값은 74, 남은 점수는 0.5를 올린 1. 화면은 자릿수와 상관없이 74.5와 0.5", "rules": ["S-1", "S-2", "S-3", "S-9", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "74.5", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 0},
+      "exact": {"mainExamWeighted": "74.5", "combinedScore": "74.5", "rawTotalBeforeCap": "74.5", "finalScore": "74.5", "pointsToNextGrade": "0.5"},
+      "emitted": {"mainExamWeighted": "74", "vibeConverted": null, "combinedScore": "74", "certBonus": "0", "rawTotalBeforeCap": "74", "finalScore": "74", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "1"},
+      "display": {"mainExamWeighted": "74.5", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.5", "finalScore": "74.5", "pointsToNextGrade": "0.5"}
+    },
+    {
+      "id": "B2-03", "title": "소수 0자리로 내보내도 59.5점은 무등급이다(내보낸 값 59, 남은 점수 1)", "rules": ["S-1", "S-2", "S-3", "S-9"],
+      "input": {"track": "Cloud", "mainRaw": "59.5", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 0},
+      "exact": {"mainExamWeighted": "59.5", "combinedScore": "59.5", "rawTotalBeforeCap": "59.5", "finalScore": "59.5", "pointsToNextGrade": "0.5"},
+      "emitted": {"mainExamWeighted": "59", "vibeConverted": null, "combinedScore": "59", "certBonus": "0", "rawTotalBeforeCap": "59", "finalScore": "59", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "1"},
+      "display": {"mainExamWeighted": "59.5", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.5", "finalScore": "59.5", "pointsToNextGrade": "0.5"}
+    },
+    {
+      "id": "B2-04", "title": "소수 0자리로 내보내도 89.5점은 Advanced이다(내보낸 값 89, 남은 점수 1)", "rules": ["S-1", "S-2", "S-3", "S-9"],
+      "input": {"track": "Cloud", "mainRaw": "89.5", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 0},
+      "exact": {"mainExamWeighted": "89.5", "combinedScore": "89.5", "rawTotalBeforeCap": "89.5", "finalScore": "89.5", "pointsToNextGrade": "0.5"},
+      "emitted": {"mainExamWeighted": "89", "vibeConverted": null, "combinedScore": "89", "certBonus": "0", "rawTotalBeforeCap": "89", "finalScore": "89", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "1"},
+      "display": {"mainExamWeighted": "89.5", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "89.5", "finalScore": "89.5", "pointsToNextGrade": "0.5"}
+    },
+    {
+      "id": "B2-05", "title": "AA 본진단 93.745점은 가중하면 74.996점이라 Basic이다. 가중 점수를 먼저 반올림하면 75.00이 되는 함정", "rules": ["S-1", "S-2", "S-7"],
+      "input": {"track": "AA", "mainRaw": "93.745", "vibeStatus": "미진행", "vibeConverted": "0", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "74.996", "combinedScore": "74.996", "rawTotalBeforeCap": "74.996", "finalScore": "74.996", "pointsToNextGrade": "0.004"},
+      "emitted": {"mainExamWeighted": "74.99", "vibeConverted": "0", "combinedScore": "74.99", "certBonus": "0", "rawTotalBeforeCap": "74.99", "finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "74.9", "vibeConverted": "0.0", "certBonus": "0.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B2-06", "title": "소수 4자리로 내보내면 74.99995점은 74.9999이고 Basic이다. 남은 점수는 0.0001", "rules": ["S-1", "S-2", "S-3", "S-9"],
+      "input": {"track": "Cloud", "mainRaw": "74.99995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 4},
+      "exact": {"mainExamWeighted": "74.99995", "combinedScore": "74.99995", "rawTotalBeforeCap": "74.99995", "finalScore": "74.99995", "pointsToNextGrade": "0.00005"},
+      "emitted": {"mainExamWeighted": "74.9999", "vibeConverted": null, "combinedScore": "74.9999", "certBonus": "0", "rawTotalBeforeCap": "74.9999", "finalScore": "74.9999", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.0001"},
+      "display": {"mainExamWeighted": "74.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B2-07", "title": "본진단 69.995점에 가점 5점이면 74.995점이라 Basic이다. 가중 점수를 먼저 반올림하면 70.00 + 5 = 75.00이 되는 함정", "rules": ["S-1", "S-2", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "69.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "69.995", "combinedScore": "69.995", "rawTotalBeforeCap": "74.995", "finalScore": "74.995", "pointsToNextGrade": "0.005"},
+      "emitted": {"mainExamWeighted": "69.99", "vibeConverted": null, "combinedScore": "69.99", "certBonus": "5", "rawTotalBeforeCap": "74.99", "finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "69.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B3-01", "title": "98점에 가점 5점은 103점이지만 최종 점수는 100점으로 막힌다", "rules": ["S-4", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "98", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "98", "combinedScore": "98", "rawTotalBeforeCap": "103", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "98.00", "vibeConverted": null, "combinedScore": "98.00", "certBonus": "5", "rawTotalBeforeCap": "103.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "98.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "103.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-02", "title": "95점에 가점 5점은 딱 100점이라 상한과 같다", "rules": ["S-4", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "95", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "95", "combinedScore": "95", "rawTotalBeforeCap": "100", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "95.00", "vibeConverted": null, "combinedScore": "95.00", "certBonus": "5", "rawTotalBeforeCap": "100.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "95.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "100.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-03", "title": "가점 없이 100점은 100점", "rules": ["S-5"],
+      "input": {"track": "Cloud", "mainRaw": "100", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "100", "combinedScore": "100", "rawTotalBeforeCap": "100", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "100.00", "vibeConverted": null, "combinedScore": "100.00", "certBonus": "0", "rawTotalBeforeCap": "100.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "100.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "100.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-04", "title": "100점에 가점 5점은 105점이지만 최종 점수는 100점", "rules": ["S-4", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "100", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "100", "combinedScore": "100", "rawTotalBeforeCap": "105", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "100.00", "vibeConverted": null, "combinedScore": "100.00", "certBonus": "5", "rawTotalBeforeCap": "105.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "100.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "105.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-05", "title": "AA 본진단 100점은 80점, 바이브 20점, 가점 5점을 더하면 105점이지만 최종 점수는 100점", "rules": ["S-5", "S-7"],
+      "input": {"track": "AA", "mainRaw": "100", "vibeStatus": "응시완료", "vibeConverted": "20", "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "80", "combinedScore": "100", "rawTotalBeforeCap": "105", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "80.00", "vibeConverted": "20", "combinedScore": "100.00", "certBonus": "5", "rawTotalBeforeCap": "105.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "80.0", "vibeConverted": "20.0", "certBonus": "5.0", "rawTotalBeforeCap": "105.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-06", "title": "97.999점에 가점 5점은 102.999점이다. 가점 후 점수는 버려서 102.99이고 최종 점수는 100점", "rules": ["S-2", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "97.999", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "97.999", "combinedScore": "97.999", "rawTotalBeforeCap": "102.999", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "97.99", "vibeConverted": null, "combinedScore": "97.99", "certBonus": "5", "rawTotalBeforeCap": "102.99", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "97.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "102.9", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-07", "title": "94.999점에 가점 5점은 99.999점으로 상한 아래라 최종 점수는 100이 아니라 버린 99.99", "rules": ["S-2", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "94.999", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "94.999", "combinedScore": "94.999", "rawTotalBeforeCap": "99.999", "finalScore": "99.999", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "94.99", "vibeConverted": null, "combinedScore": "94.99", "certBonus": "5", "rawTotalBeforeCap": "99.99", "finalScore": "99.99", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "94.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "99.9", "finalScore": "99.9", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B3-08", "title": "96점에 가점 5점은 101점이지만 최종 점수는 100점", "rules": ["S-4", "S-5"],
+      "input": {"track": "Cloud", "mainRaw": "96", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "96", "combinedScore": "96", "rawTotalBeforeCap": "101", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "96.00", "vibeConverted": null, "combinedScore": "96.00", "certBonus": "5", "rawTotalBeforeCap": "101.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "96.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "101.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B4-01", "title": "55점은 무등급이고 Basic까지 5점", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "55", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "55", "combinedScore": "55", "rawTotalBeforeCap": "55", "finalScore": "55", "pointsToNextGrade": "5"},
+      "emitted": {"mainExamWeighted": "55.00", "vibeConverted": null, "combinedScore": "55.00", "certBonus": "0", "rawTotalBeforeCap": "55.00", "finalScore": "55.00", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "5.00"},
+      "display": {"mainExamWeighted": "55.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "55.0", "finalScore": "55.0", "pointsToNextGrade": "5.0"}
+    },
+    {
+      "id": "B4-02", "title": "55점에 가점 5점이면 60점이라 Basic(등급은 가점을 포함한 최종 점수로 정한다)", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "55", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "55", "combinedScore": "55", "rawTotalBeforeCap": "60", "finalScore": "60", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "55.00", "vibeConverted": null, "combinedScore": "55.00", "certBonus": "5", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "55.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B4-03", "title": "54.99점에 가점 5점이면 59.99점이라 무등급", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "54.99", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "54.99", "combinedScore": "54.99", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "pointsToNextGrade": "0.01"},
+      "emitted": {"mainExamWeighted": "54.99", "vibeConverted": null, "combinedScore": "54.99", "certBonus": "5", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "54.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B4-04", "title": "0점은 무등급이고 Basic까지 60점", "rules": ["S-1", "S-3"],
+      "input": {"track": "Cloud", "mainRaw": "0", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "0", "combinedScore": "0", "rawTotalBeforeCap": "0", "finalScore": "0", "pointsToNextGrade": "60"},
+      "emitted": {"mainExamWeighted": "0.00", "vibeConverted": null, "combinedScore": "0.00", "certBonus": "0", "rawTotalBeforeCap": "0.00", "finalScore": "0.00", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "60.00"},
+      "display": {"mainExamWeighted": "0.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "0.0", "finalScore": "0.0", "pointsToNextGrade": "60.0"}
+    },
+    {
+      "id": "B4-05", "title": "0점에 가점 5점이면 5점으로 무등급이고 Basic까지 55점", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "0", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "0", "combinedScore": "0", "rawTotalBeforeCap": "5", "finalScore": "5", "pointsToNextGrade": "55"},
+      "emitted": {"mainExamWeighted": "0.00", "vibeConverted": null, "combinedScore": "0.00", "certBonus": "5", "rawTotalBeforeCap": "5.00", "finalScore": "5.00", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "55.00"},
+      "display": {"mainExamWeighted": "0.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "5.0", "finalScore": "5.0", "pointsToNextGrade": "55.0"}
+    },
+    {
+      "id": "B4-06", "title": "54.995점에 가점 5점은 59.995점이라 무등급이다. 가중 점수를 먼저 반올림하면 55.00 + 5 = 60.00이 되어 Basic이 되는 함정", "rules": ["S-1", "S-2", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "54.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "54.995", "combinedScore": "54.995", "rawTotalBeforeCap": "59.995", "finalScore": "59.995", "pointsToNextGrade": "0.005"},
+      "emitted": {"mainExamWeighted": "54.99", "vibeConverted": null, "combinedScore": "54.99", "certBonus": "5", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "54.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-01", "title": "59.91점은 Basic까지 0.09점이고 화면에는 올림해서 0.1", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "59.91", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "59.91", "combinedScore": "59.91", "rawTotalBeforeCap": "59.91", "finalScore": "59.91", "pointsToNextGrade": "0.09"},
+      "emitted": {"mainExamWeighted": "59.91", "vibeConverted": null, "combinedScore": "59.91", "certBonus": "0", "rawTotalBeforeCap": "59.91", "finalScore": "59.91", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.09"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-02", "title": "59.999점은 Basic까지 0.001점이라 내보내는 값은 0.01(0이 되면 안 된다)", "rules": ["S-2", "S-3", "S-11"],
+      "input": {"track": "Cloud", "mainRaw": "59.999", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "59.999", "combinedScore": "59.999", "rawTotalBeforeCap": "59.999", "finalScore": "59.999", "pointsToNextGrade": "0.001"},
+      "emitted": {"mainExamWeighted": "59.99", "vibeConverted": null, "combinedScore": "59.99", "certBonus": "0", "rawTotalBeforeCap": "59.99", "finalScore": "59.99", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-03", "title": "정확히 60점이면 Basic에 닿았으므로 다음 등급(Advanced)까지 15점이다(0이 아니다)", "rules": ["S-3"],
+      "input": {"track": "Cloud", "mainRaw": "60", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "60", "combinedScore": "60", "rawTotalBeforeCap": "60", "finalScore": "60", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "60.00", "vibeConverted": null, "combinedScore": "60.00", "certBonus": "0", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "60.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B5-04", "title": "59.9점은 Basic까지 정확히 0.1점이다. 부동소수점으로 60 - 59.9를 올리면 0.2가 되는 함정", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "59.9", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "59.9", "combinedScore": "59.9", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"},
+      "emitted": {"mainExamWeighted": "59.90", "vibeConverted": null, "combinedScore": "59.90", "certBonus": "0", "rawTotalBeforeCap": "59.90", "finalScore": "59.90", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "0.10"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-05", "title": "74.8점은 Advanced까지 정확히 0.2점이다. 부동소수점으로 75 - 74.8을 올리면 0.3이 되는 함정", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "74.8", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "74.8", "combinedScore": "74.8", "rawTotalBeforeCap": "74.8", "finalScore": "74.8", "pointsToNextGrade": "0.2"},
+      "emitted": {"mainExamWeighted": "74.80", "vibeConverted": null, "combinedScore": "74.80", "certBonus": "0", "rawTotalBeforeCap": "74.80", "finalScore": "74.80", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.20"},
+      "display": {"mainExamWeighted": "74.8", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.8", "finalScore": "74.8", "pointsToNextGrade": "0.2"}
+    },
+    {
+      "id": "B5-06", "title": "74.91점은 Advanced까지 0.09점이고 화면에는 올림해서 0.1", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "74.91", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "74.91", "combinedScore": "74.91", "rawTotalBeforeCap": "74.91", "finalScore": "74.91", "pointsToNextGrade": "0.09"},
+      "emitted": {"mainExamWeighted": "74.91", "vibeConverted": null, "combinedScore": "74.91", "certBonus": "0", "rawTotalBeforeCap": "74.91", "finalScore": "74.91", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.09"},
+      "display": {"mainExamWeighted": "74.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-07", "title": "89.91점은 Expert까지 0.09점이고 화면에는 올림해서 0.1", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "89.91", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "89.91", "combinedScore": "89.91", "rawTotalBeforeCap": "89.91", "finalScore": "89.91", "pointsToNextGrade": "0.09"},
+      "emitted": {"mainExamWeighted": "89.91", "vibeConverted": null, "combinedScore": "89.91", "certBonus": "0", "rawTotalBeforeCap": "89.91", "finalScore": "89.91", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "0.09"},
+      "display": {"mainExamWeighted": "89.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "89.9", "finalScore": "89.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-08", "title": "정확히 75점이면 Advanced에 닿았으므로 Expert까지 15점이다", "rules": ["S-3"],
+      "input": {"track": "Cloud", "mainRaw": "75", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "75", "combinedScore": "75", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "75.00", "vibeConverted": null, "combinedScore": "75.00", "certBonus": "0", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "75.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B5-09", "title": "Expert(90점)는 다음 등급이 없어 남은 점수가 null이다", "rules": ["S-3"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B5-10", "title": "62.55점은 화면에 62.5로 버리고 남은 12.45점은 12.5로 올린다", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "62.55", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "62.55", "combinedScore": "62.55", "rawTotalBeforeCap": "62.55", "finalScore": "62.55", "pointsToNextGrade": "12.45"},
+      "emitted": {"mainExamWeighted": "62.55", "vibeConverted": null, "combinedScore": "62.55", "certBonus": "0", "rawTotalBeforeCap": "62.55", "finalScore": "62.55", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "12.45"},
+      "display": {"mainExamWeighted": "62.5", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "62.5", "finalScore": "62.5", "pointsToNextGrade": "12.5"}
+    },
+    {
+      "id": "B5-11", "title": "80.01점은 Expert까지 9.99점이라 화면에는 올려서 10.0", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "80.01", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "80.01", "combinedScore": "80.01", "rawTotalBeforeCap": "80.01", "finalScore": "80.01", "pointsToNextGrade": "9.99"},
+      "emitted": {"mainExamWeighted": "80.01", "vibeConverted": null, "combinedScore": "80.01", "certBonus": "0", "rawTotalBeforeCap": "80.01", "finalScore": "80.01", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "9.99"},
+      "display": {"mainExamWeighted": "80.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "80.0", "finalScore": "80.0", "pointsToNextGrade": "10.0"}
+    },
+    {
+      "id": "B5-12", "title": "소수 0자리로 내보내면 59.91점은 59, 남은 점수는 0.09를 올린 1. 화면은 59.9와 0.1", "rules": ["S-2", "S-3", "S-9", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "59.91", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 0},
+      "exact": {"mainExamWeighted": "59.91", "combinedScore": "59.91", "rawTotalBeforeCap": "59.91", "finalScore": "59.91", "pointsToNextGrade": "0.09"},
+      "emitted": {"mainExamWeighted": "59", "vibeConverted": null, "combinedScore": "59", "certBonus": "0", "rawTotalBeforeCap": "59", "finalScore": "59", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "1"},
+      "display": {"mainExamWeighted": "59.9", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "59.9", "finalScore": "59.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B5-13", "title": "72.3점은 Advanced까지 정확히 2.7점이다. 부동소수점으로 75 - 72.3을 올리면 2.8이 되는 함정", "rules": ["S-3", "S-10"],
+      "input": {"track": "Cloud", "mainRaw": "72.3", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "72.3", "combinedScore": "72.3", "rawTotalBeforeCap": "72.3", "finalScore": "72.3", "pointsToNextGrade": "2.7"},
+      "emitted": {"mainExamWeighted": "72.30", "vibeConverted": null, "combinedScore": "72.30", "certBonus": "0", "rawTotalBeforeCap": "72.30", "finalScore": "72.30", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "2.70"},
+      "display": {"mainExamWeighted": "72.3", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "72.3", "finalScore": "72.3", "pointsToNextGrade": "2.7"}
+    },
+    {
+      "id": "B7-01", "title": "바이브 대상(AA) 응시완료: 본진단 90점은 72점, 바이브 18점을 더해 90점이라 Expert", "rules": ["S-7"],
+      "input": {"track": "AA", "mainRaw": "90", "vibeStatus": "응시완료", "vibeConverted": "18", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "72", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "72.00", "vibeConverted": "18", "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "72.0", "vibeConverted": "18.0", "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B7-02", "title": "바이브 대상(AA) 미진행: 같은 본진단 90점이라도 바이브 0점이라 72점으로 Basic이고 Advanced까지 3점", "rules": ["S-7"],
+      "input": {"track": "AA", "mainRaw": "90", "vibeStatus": "미진행", "vibeConverted": "0", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "72", "combinedScore": "72", "rawTotalBeforeCap": "72", "finalScore": "72", "pointsToNextGrade": "3"},
+      "emitted": {"mainExamWeighted": "72.00", "vibeConverted": "0", "combinedScore": "72.00", "certBonus": "0", "rawTotalBeforeCap": "72.00", "finalScore": "72.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "3.00"},
+      "display": {"mainExamWeighted": "72.0", "vibeConverted": "0.0", "certBonus": "0.0", "rawTotalBeforeCap": "72.0", "finalScore": "72.0", "pointsToNextGrade": "3.0"}
+    },
+    {
+      "id": "B7-03", "title": "바이브 비대상(Cloud): 본진단 90점은 가중 없이 그대로 90점이라 Expert, 바이브 점수는 null", "rules": ["S-7", "S-12"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B7-04", "title": "바이브 비대상(Cloud)의 바이브 행(응시완료, 20점)은 무시하고 경고만 한다. 점수는 B7-03과 같다", "rules": ["S-7"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null},
+      "python": {"vibeRow": {"status": "응시완료", "score": "20"}, "warnings": [{"code": "VIBE_ROW_IGNORED", "count": 1}], "vibeStatus": "해당없음"}
+    },
+    {
+      "id": "B7-05", "title": "바이브 비대상(Cloud)의 바이브 행(미진행, 점수 없음)도 무시하고 경고만 한다. 점수는 B7-03과 같다", "rules": ["S-7"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null},
+      "python": {"vibeRow": {"status": "미진행", "score": ""}, "warnings": [{"code": "VIBE_ROW_IGNORED", "count": 1}], "vibeStatus": "해당없음"}
+    },
+    {
+      "id": "B7-06", "title": "바이브 대상(AA): 본진단 100점은 80점, 바이브 20점을 더해 100점", "rules": ["S-7", "S-5"],
+      "input": {"track": "AA", "mainRaw": "100", "vibeStatus": "응시완료", "vibeConverted": "20", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "80", "combinedScore": "100", "rawTotalBeforeCap": "100", "finalScore": "100", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "80.00", "vibeConverted": "20", "combinedScore": "100.00", "certBonus": "0", "rawTotalBeforeCap": "100.00", "finalScore": "100.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "80.0", "vibeConverted": "20.0", "certBonus": "0.0", "rawTotalBeforeCap": "100.0", "finalScore": "100.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B7-07", "title": "AA 본진단 85.3점은 68.24점, 바이브 12.5점을 더해 80.74점이다. 화면은 80.7과 9.3(9.26을 올림)", "rules": ["S-7", "S-10"],
+      "input": {"track": "AA", "mainRaw": "85.3", "vibeStatus": "응시완료", "vibeConverted": "12.5", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "68.24", "combinedScore": "80.74", "rawTotalBeforeCap": "80.74", "finalScore": "80.74", "pointsToNextGrade": "9.26"},
+      "emitted": {"mainExamWeighted": "68.24", "vibeConverted": "12.5", "combinedScore": "80.74", "certBonus": "0", "rawTotalBeforeCap": "80.74", "finalScore": "80.74", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "9.26"},
+      "display": {"mainExamWeighted": "68.2", "vibeConverted": "12.5", "certBonus": "0.0", "rawTotalBeforeCap": "80.7", "finalScore": "80.7", "pointsToNextGrade": "9.3"}
+    },
+    {
+      "id": "B7-08", "title": "AA 본진단 0점이라도 바이브 20점이면 20점이고 Basic까지 40점", "rules": ["S-7"],
+      "input": {"track": "AA", "mainRaw": "0", "vibeStatus": "응시완료", "vibeConverted": "20", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "0", "combinedScore": "20", "rawTotalBeforeCap": "20", "finalScore": "20", "pointsToNextGrade": "40"},
+      "emitted": {"mainExamWeighted": "0.00", "vibeConverted": "20", "combinedScore": "20.00", "certBonus": "0", "rawTotalBeforeCap": "20.00", "finalScore": "20.00", "finalGrade": "무등급", "nextGradeName": "Basic", "pointsToNextGrade": "40.00"},
+      "display": {"mainExamWeighted": "0.0", "vibeConverted": "20.0", "certBonus": "0.0", "rawTotalBeforeCap": "20.0", "finalScore": "20.0", "pointsToNextGrade": "40.0"}
+    },
+    {
+      "id": "B7-09", "title": "AA 본진단 100점이라도 바이브 미진행이면 80점이라 Advanced이고 Expert까지 10점", "rules": ["S-7"],
+      "input": {"track": "AA", "mainRaw": "100", "vibeStatus": "미진행", "vibeConverted": "0", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "80", "combinedScore": "80", "rawTotalBeforeCap": "80", "finalScore": "80", "pointsToNextGrade": "10"},
+      "emitted": {"mainExamWeighted": "80.00", "vibeConverted": "0", "combinedScore": "80.00", "certBonus": "0", "rawTotalBeforeCap": "80.00", "finalScore": "80.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "10.00"},
+      "display": {"mainExamWeighted": "80.0", "vibeConverted": "0.0", "certBonus": "0.0", "rawTotalBeforeCap": "80.0", "finalScore": "80.0", "pointsToNextGrade": "10.0"}
+    },
+    {
+      "id": "B7-10", "title": "AA 본진단 92.1점은 73.68점, 바이브 1.32점을 더해 정확히 75.00점이라 Advanced이다. 부동소수점으로 92.1 × 0.8 + 1.32는 74.99999999999999가 되는 함정", "rules": ["S-1", "S-7"],
+      "input": {"track": "AA", "mainRaw": "92.1", "vibeStatus": "응시완료", "vibeConverted": "1.32", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "73.68", "combinedScore": "75", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "73.68", "vibeConverted": "1.32", "combinedScore": "75.00", "certBonus": "0", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "73.6", "vibeConverted": "1.3", "certBonus": "0.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B7-11", "title": "AA 본진단 80점은 64점, 바이브 10점, 가점 5점을 더해 79점이라 Advanced이고 Expert까지 11점", "rules": ["S-4", "S-7"],
+      "input": {"track": "AA", "mainRaw": "80", "vibeStatus": "응시완료", "vibeConverted": "10", "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "64", "combinedScore": "74", "rawTotalBeforeCap": "79", "finalScore": "79", "pointsToNextGrade": "11"},
+      "emitted": {"mainExamWeighted": "64.00", "vibeConverted": "10", "combinedScore": "74.00", "certBonus": "5", "rawTotalBeforeCap": "79.00", "finalScore": "79.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "11.00"},
+      "display": {"mainExamWeighted": "64.0", "vibeConverted": "10.0", "certBonus": "5.0", "rawTotalBeforeCap": "79.0", "finalScore": "79.0", "pointsToNextGrade": "11.0"}
+    },
+    {
+      "id": "B7-12", "title": "AA 본진단 87.5점은 70점, 바이브 5점을 더해 정확히 75점이라 Advanced", "rules": ["S-1", "S-7"],
+      "input": {"track": "AA", "mainRaw": "87.5", "vibeStatus": "응시완료", "vibeConverted": "5", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "70", "combinedScore": "75", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "70.00", "vibeConverted": "5", "combinedScore": "75.00", "certBonus": "0", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "70.0", "vibeConverted": "5.0", "certBonus": "0.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B7-13", "title": "AA 본진단 87.5점에 바이브 4.99점이면 74.99점이라 Basic", "rules": ["S-1", "S-7"],
+      "input": {"track": "AA", "mainRaw": "87.5", "vibeStatus": "응시완료", "vibeConverted": "4.99", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "70", "combinedScore": "74.99", "rawTotalBeforeCap": "74.99", "finalScore": "74.99", "pointsToNextGrade": "0.01"},
+      "emitted": {"mainExamWeighted": "70.00", "vibeConverted": "4.99", "combinedScore": "74.99", "certBonus": "0", "rawTotalBeforeCap": "74.99", "finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "70.0", "vibeConverted": "4.9", "certBonus": "0.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B7-14", "title": "바이브 비대상(Cloud)의 바이브 행이 상태 값이 잘못되고(진행중) 점수도 맞지 않아도(7점) 상태 검사 없이 무시하고 경고만 한다", "rules": ["S-7"],
+      "input": {"track": "Cloud", "mainRaw": "90", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "90", "combinedScore": "90", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "90.00", "vibeConverted": null, "combinedScore": "90.00", "certBonus": "0", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "90.0", "vibeConverted": null, "certBonus": "0.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null},
+      "python": {"vibeRow": {"status": "진행중", "score": "7"}, "warnings": [{"code": "VIBE_ROW_IGNORED", "count": 1}], "vibeStatus": "해당없음"}
+    },
+    {
+      "id": "B7-15", "title": "바이브 대상(AA)인데 바이브 행이 아예 없으면 미확인이고 바이브 0점으로 계산한다(본진단 90점은 72점)", "rules": ["S-7"],
+      "input": {"track": "AA", "mainRaw": "90", "vibeStatus": "미확인", "vibeConverted": "0", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "72", "combinedScore": "72", "rawTotalBeforeCap": "72", "finalScore": "72", "pointsToNextGrade": "3"},
+      "emitted": {"mainExamWeighted": "72.00", "vibeConverted": "0", "combinedScore": "72.00", "certBonus": "0", "rawTotalBeforeCap": "72.00", "finalScore": "72.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "3.00"},
+      "display": {"mainExamWeighted": "72.0", "vibeConverted": "0.0", "certBonus": "0.0", "rawTotalBeforeCap": "72.0", "finalScore": "72.0", "pointsToNextGrade": "3.0"},
+      "python": {"vibeStatus": "미확인"}
+    },
+    {
+      "id": "B7-16", "title": "AA 본진단 66.1점은 52.88점, 바이브 7.12점을 더해 정확히 60.00점이라 Basic이다. 부동소수점으로 66.1 × 0.8 + 7.12는 59.99999999999999가 되어 무등급이 되는 함정", "rules": ["S-1", "S-7"],
+      "input": {"track": "AA", "mainRaw": "66.1", "vibeStatus": "응시완료", "vibeConverted": "7.12", "hasBonusCert": false, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "52.88", "combinedScore": "60", "rawTotalBeforeCap": "60", "finalScore": "60", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "52.88", "vibeConverted": "7.12", "combinedScore": "60.00", "certBonus": "0", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "52.8", "vibeConverted": "7.1", "certBonus": "0.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B7-17", "title": "AA 본진단 84.6점은 67.68점, 바이브 2.32점, 가점 5점을 더해 정확히 75.00점이라 Advanced이다. 부동소수점으로는 74.99999999999999가 되는 함정", "rules": ["S-1", "S-4", "S-7"],
+      "input": {"track": "AA", "mainRaw": "84.6", "vibeStatus": "응시완료", "vibeConverted": "2.32", "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "67.68", "combinedScore": "70", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "67.68", "vibeConverted": "2.32", "combinedScore": "70.00", "certBonus": "5", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "67.6", "vibeConverted": "2.3", "certBonus": "5.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B8-01", "title": "69.9점에 가점 5점은 74.9점이라 Basic이고 Advanced까지 정확히 0.1점", "rules": ["S-3", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "69.9", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "69.9", "combinedScore": "69.9", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"},
+      "emitted": {"mainExamWeighted": "69.90", "vibeConverted": null, "combinedScore": "69.90", "certBonus": "5", "rawTotalBeforeCap": "74.90", "finalScore": "74.90", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.10"},
+      "display": {"mainExamWeighted": "69.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "74.9", "finalScore": "74.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B8-02", "title": "70점에 가점 5점은 정확히 75점이라 Advanced", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "70", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "70", "combinedScore": "70", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "70.00", "vibeConverted": null, "combinedScore": "70.00", "certBonus": "5", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "70.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B8-03", "title": "85점에 가점 5점은 정확히 90점이라 Expert", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "85", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "85", "combinedScore": "85", "rawTotalBeforeCap": "90", "finalScore": "90", "pointsToNextGrade": null},
+      "emitted": {"mainExamWeighted": "85.00", "vibeConverted": null, "combinedScore": "85.00", "certBonus": "5", "rawTotalBeforeCap": "90.00", "finalScore": "90.00", "finalGrade": "Expert", "nextGradeName": null, "pointsToNextGrade": null},
+      "display": {"mainExamWeighted": "85.0", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "90.0", "finalScore": "90.0", "pointsToNextGrade": null}
+    },
+    {
+      "id": "B8-04", "title": "84.99점에 가점 5점은 89.99점이라 Advanced이고 Expert까지 0.01점", "rules": ["S-1", "S-4"],
+      "input": {"track": "Cloud", "mainRaw": "84.99", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "84.99", "combinedScore": "84.99", "rawTotalBeforeCap": "89.99", "finalScore": "89.99", "pointsToNextGrade": "0.01"},
+      "emitted": {"mainExamWeighted": "84.99", "vibeConverted": null, "combinedScore": "84.99", "certBonus": "5", "rawTotalBeforeCap": "89.99", "finalScore": "89.99", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "0.01"},
+      "display": {"mainExamWeighted": "84.9", "vibeConverted": null, "certBonus": "5.0", "rawTotalBeforeCap": "89.9", "finalScore": "89.9", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B8-05", "title": "AA 본진단 68.6점은 54.88점, 바이브 0.12점, 가점 5점을 더해 정확히 60.00점이라 Basic이다. 부동소수점으로는 59.99999999999999가 되는 함정", "rules": ["S-1", "S-4", "S-7"],
+      "input": {"track": "AA", "mainRaw": "68.6", "vibeStatus": "응시완료", "vibeConverted": "0.12", "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "54.88", "combinedScore": "55", "rawTotalBeforeCap": "60", "finalScore": "60", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "54.88", "vibeConverted": "0.12", "combinedScore": "55.00", "certBonus": "5", "rawTotalBeforeCap": "60.00", "finalScore": "60.00", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "54.8", "vibeConverted": "0.1", "certBonus": "5.0", "rawTotalBeforeCap": "60.0", "finalScore": "60.0", "pointsToNextGrade": "15.0"}
+    },
+    {
+      "id": "B8-06", "title": "AA 본진단 87.1점은 69.68점, 바이브 0.32점, 가점 5점을 더해 정확히 75.00점이라 Advanced이다. 부동소수점으로는 74.99999999999999가 되는 함정", "rules": ["S-1", "S-4", "S-7"],
+      "input": {"track": "AA", "mainRaw": "87.1", "vibeStatus": "응시완료", "vibeConverted": "0.32", "hasBonusCert": true, "decimalPlaces": 2},
+      "exact": {"mainExamWeighted": "69.68", "combinedScore": "70", "rawTotalBeforeCap": "75", "finalScore": "75", "pointsToNextGrade": "15"},
+      "emitted": {"mainExamWeighted": "69.68", "vibeConverted": "0.32", "combinedScore": "70.00", "certBonus": "5", "rawTotalBeforeCap": "75.00", "finalScore": "75.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "15.00"},
+      "display": {"mainExamWeighted": "69.6", "vibeConverted": "0.3", "certBonus": "5.0", "rawTotalBeforeCap": "75.0", "finalScore": "75.0", "pointsToNextGrade": "15.0"}
+    }
+  ]
+}

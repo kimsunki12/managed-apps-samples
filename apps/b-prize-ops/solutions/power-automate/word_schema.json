@@ -1,0 +1,127 @@
+{
+ "1001": {
+  "x-ms-summary": "인사_담당자",
+  "type": "string",
+  "description": "[인사_담당자]"
+ },
+ "1002": {
+  "x-ms-summary": "인사_영화",
+  "type": "string",
+  "description": "[인사_영화]"
+ },
+ "1003": {
+  "x-ms-summary": "영화",
+  "type": "string",
+  "description": "[영화]"
+ },
+ "1004": {
+  "x-ms-summary": "경품내용",
+  "type": "string",
+  "description": "[경품내용]"
+ },
+ "1005": {
+  "x-ms-summary": "증정기간",
+  "type": "string",
+  "description": "[증정기간]"
+ },
+ "1006": {
+  "x-ms-summary": "입고일정",
+  "type": "string",
+  "description": "[입고일정]"
+ },
+ "1007": {
+  "x-ms-summary": "증정기준",
+  "type": "string",
+  "description": "[증정기준]"
+ },
+ "1008": {
+  "x-ms-summary": "고객안내",
+  "type": "string",
+  "description": "[고객안내]"
+ },
+ "1009": {
+  "x-ms-summary": "특전이미지",
+  "type": "string",
+  "format": "binary"
+ },
+ "1010": {
+  "x-ms-summary": "회수",
+  "type": "string",
+  "description": "[회수]"
+ },
+ "1011": {
+  "x-ms-summary": "배급사",
+  "type": "string",
+  "description": "[배급사]"
+ },
+ "1012": {
+  "x-ms-summary": "폐기",
+  "type": "string",
+  "description": "[폐기]"
+ },
+ "1013": {
+  "x-ms-summary": "담당자",
+  "type": "string",
+  "description": "[담당자]"
+ },
+ "1014": {
+  "x-ms-summary": "경품명",
+  "type": "string",
+  "description": "[경품명]"
+ },
+ "1019": {
+  "x-ms-summary": "극장목록",
+  "type": "array",
+  "items": {
+   "type": "object",
+   "properties": {
+    "극장": {
+     "x-ms-summary": "극장",
+     "type": "string",
+     "description": "[극장]"
+    },
+    "수량": {
+     "x-ms-summary": "수량",
+     "type": "string",
+     "description": "[수량]"
+    }
+   },
+   "x-ms-summary": "극장목록"
+  }
+ },
+ "1017": {
+  "x-ms-summary": "합계",
+  "type": "string",
+  "description": "[합계]"
+ },
+ "1020": {
+  "x-ms-summary": "키워드_영화",
+  "type": "string",
+  "description": "[키워드_영화]"
+ },
+ "1021": {
+  "x-ms-summary": "키워드_경품",
+  "type": "string",
+  "description": "[키워드_경품]"
+ },
+ "1022": {
+  "x-ms-summary": "키워드_증정",
+  "type": "string",
+  "description": "[키워드_증정]"
+ },
+ "1023": {
+  "x-ms-summary": "키워드_회수",
+  "type": "string",
+  "description": "[키워드_회수]"
+ },
+ "1024": {
+  "x-ms-summary": "키워드_담당자",
+  "type": "string",
+  "description": "[키워드_담당자]"
+ },
+ "1025": {
+  "x-ms-summary": "행랑",
+  "type": "string",
+  "description": "[행랑]"
+ }
+}

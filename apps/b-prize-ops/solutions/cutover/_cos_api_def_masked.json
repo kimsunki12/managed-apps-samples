@@ -1,0 +1,1454 @@
+{
+ "properties": {
+  "connectionReferences": {},
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "Skills",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "Payload",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true,
+         "description": "COS 등록용 이벤트 JSON 문자열"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     },
+     "metadata": {
+      "associatedData": {
+       "graph": {
+        "name": "COS_판촉이벤트_등록",
+        "nodes": [
+         {
+          "id": "start-<ID_096>",
+          "name": "When an agent calls the flow",
+          "type": "start",
+          "version": 1,
+          "position": {
+           "x": 250,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "triggerType": "connector",
+            "connector": {
+             "apiName": "Skills",
+             "operationName": "When_an_agent_calls_the_flow",
+             "displayName": "When an agent calls the flow",
+             "kind": "Skills",
+             "inputs": {
+              "schema": {
+               "type": "object",
+               "properties": {
+                "text": {
+                 "title": "Payload",
+                 "type": "string",
+                 "x-ms-content-hint": "TEXT",
+                 "x-ms-dynamically-added": true,
+                 "description": "COS 등록용 이벤트 JSON 문자열"
+                }
+               },
+               "required": [
+                "text"
+               ]
+              }
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "description": "Trigger output (schema determined by connector)"
+             }
+            }
+           ]
+          },
+          "measured": {
+           "width": 261,
+           "height": 66
+          },
+          "selected": true
+         },
+         {
+          "id": "builtinFunction-<ID_097>",
+          "name": "입력",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 566,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@json(trim(string(triggerBody()?['text'])))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_098>",
+          "name": "기본값",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 882,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "구매인정매출유형": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정매출유형'],outputs('입력')?['prize']?['defaults']?['COS_구매인정매출유형']),'')))",
+              "구매인정일구분": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정일구분'],outputs('입력')?['prize']?['defaults']?['COS_구매인정일구분']),'')))",
+              "공휴일구매인정": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['공휴일구매인정'],outputs('입력')?['prize']?['defaults']?['COS_공휴일구매인정']),'')))",
+              "구매인정요일": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정요일'],outputs('입력')?['prize']?['defaults']?['COS_구매인정요일']),'')))",
+              "동일회차지급제한": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['동일회차지급제한'],outputs('입력')?['prize']?['defaults']?['COS_동일회차지급제한']),'')))",
+              "발권티켓수_최소": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['발권티켓수_최소'],outputs('입력')?['prize']?['defaults']?['COS_발권티켓수_최소']),'')))",
+              "발권티켓수_최대": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['발권티켓수_최대'],outputs('입력')?['prize']?['defaults']?['COS_발권티켓수_최대']),'')))",
+              "무료티켓여부": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['무료티켓여부'],outputs('입력')?['prize']?['defaults']?['COS_무료티켓여부']),'')))",
+              "이벤트지급구분": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['이벤트지급구분'],outputs('입력')?['prize']?['defaults']?['COS_이벤트지급구분']),'')))"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_099>",
+          "name": "코드표",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 1198,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "지급구분": {
+               "판매번호": "04",
+               "회원가입판매번호": "05"
+              },
+              "매출유형": {
+               "발매": "02",
+               "상품": "03",
+               "ALL": "04",
+               "전체": "04"
+              },
+              "인정일": {
+               "상영일": "01",
+               "판매일": "02",
+               "상영+판매일": "03",
+               "상영일+판매일": "03"
+              },
+              "공휴일": {
+               "인정": "1",
+               "불가": "0"
+              },
+              "무료티켓": {
+               "YES": "Y",
+               "Y": "Y",
+               "예": "Y",
+               "포함": "Y",
+               "NO": "N",
+               "N": "N",
+               "아니오": "N",
+               "미포함": "N"
+              },
+              "클럽등급": {
+               "일반": "01",
+               "아티스트": "02"
+              },
+              "잔여": {
+               "자체 폐기": "01",
+               "자체폐기": "01",
+               "폐기": "01",
+               "회수(행랑발송)": "02",
+               "회수(배급사 회수)": "03",
+               "회수(배급사회수)": "03",
+               "회수": "03"
+              }
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_100>",
+          "name": "값",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 1514,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "start": "@replace(take(string(coalesce(outputs('입력')?['event']?['startDate'],'')),10),'-','')",
+              "end": "@replace(take(string(coalesce(outputs('입력')?['event']?['endDate'],'')),10),'-','')",
+              "paydiv": "@coalesce(outputs('코드표')?['지급구분']?[trim(string(coalesce(outputs('기본값')?['이벤트지급구분'],'')))],trim(string(coalesce(outputs('기본값')?['이벤트지급구분'],''))))",
+              "salitm": "@coalesce(outputs('코드표')?['매출유형']?[trim(string(coalesce(outputs('기본값')?['구매인정매출유형'],'')))],trim(string(coalesce(outputs('기본값')?['구매인정매출유형'],''))))",
+              "rcgnDiv": "@coalesce(outputs('코드표')?['인정일']?[trim(string(coalesce(outputs('기본값')?['구매인정일구분'],'')))],trim(string(coalesce(outputs('기본값')?['구매인정일구분'],''))))",
+              "hldy": "@coalesce(outputs('코드표')?['공휴일']?[trim(string(coalesce(outputs('기본값')?['공휴일구매인정'],'')))],trim(string(coalesce(outputs('기본값')?['공휴일구매인정'],''))))",
+              "free": "@coalesce(outputs('코드표')?['무료티켓']?[trim(string(coalesce(toUpper(trim(string(coalesce(outputs('기본값')?['무료티켓여부'],'')))),'')))],trim(string(coalesce(toUpper(trim(string(coalesce(outputs('기본값')?['무료티켓여부'],'')))),''))))",
+              "days": "@if(and(equals(length(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ','')),7),empty(replace(replace(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),'0',''),'1',''))),replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),concat(if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'일'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'월'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'화'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'수'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'목'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'금'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'토'),'1','0')))",
+              "samseq": "@outputs('기본값')?['동일회차지급제한']",
+              "tktMin": "@outputs('기본값')?['발권티켓수_최소']",
+              "tktMax": "@outputs('기본값')?['발권티켓수_최대']",
+              "clubGrade": "@coalesce(outputs('코드표')?['클럽등급']?[trim(string(coalesce(outputs('입력')?['prize']?['certClub'],'')))],trim(string(coalesce(outputs('입력')?['prize']?['certClub'],''))))",
+              "chrgr": "@if(empty(trim(string(coalesce(outputs('입력')?['event']?['assigneeEmpId'],'')))),'ab0000',trim(string(coalesce(outputs('입력')?['event']?['assigneeEmpId'],''))))",
+              "exhs": "@if(contains(createArray('TRUE','Y','YES','예','1'),toUpper(trim(string(coalesce(outputs('입력')?['event']?['untilExhausted'],''))))),'Y','N')",
+              "remn": "@if(empty(trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))),'03',coalesce(outputs('코드표')?['잔여']?[trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))],trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))))"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_101>",
+          "name": "대상극장",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 1830,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "select",
+            "operationName": "select",
+            "displayName": "Select",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "from": "@coalesce(outputs('입력')?['sites'],json('[]'))",
+             "select": {
+              "spmtlSeq": "1",
+              "siteNo": "@trim(string(coalesce(item()?['fabrikamSiteNo'],'')))",
+              "apsrtDt": "@concat(if(empty(replace(take(string(coalesce(item()?['start'],'')),10),'-','')),outputs('값')?['start'],replace(take(string(coalesce(item()?['start'],'')),10),'-','')),'000000')",
+              "apendDt": "@concat(if(empty(replace(take(string(coalesce(item()?['end'],'')),10),'-','')),outputs('값')?['end'],replace(take(string(coalesce(item()?['end'],'')),10),'-','')),'235959')",
+              "basInvntQty": "@string(int(first(split(string(coalesce(item()?['initialQty'],'')),'.'))))",
+              "siteDdMaxpayQty": "@string(int(first(split(string(coalesce(coalesce(item()?['dailyMaxQty'],item()?['initialQty']),'')),'.'))))",
+              "fcfsPayYn": "@if(contains(createArray('Y','YES','TRUE','예','1'),toUpper(trim(string(coalesce(item()?['firstCome'],''))))),'Y','N')"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_102>",
+          "name": "대상영화",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 2146,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "select",
+            "operationName": "select",
+            "displayName": "Select",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "from": "@coalesce(outputs('입력')?['movies'],json('[]'))",
+             "select": {
+              "spmtlSeq": "1",
+              "movProdNo": "@trim(string(coalesce(item()?['movieCode'],'')))"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_103>",
+          "name": "누락",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 2462,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "select",
+            "operationName": "select",
+            "displayName": "Select",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "from": "@coalesce(outputs('입력')?['sites'],json('[]'))",
+             "select": "@if(empty(trim(string(coalesce(item()?['fabrikamSiteNo'],'')))),concat(replace(string(coalesce(coalesce(item()?['name'],item()?['siteCode'],'?'),'')),'|','/'),'|'),'')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_104>",
+          "name": "누락정리",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 2778,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "count": "@sub(length(split(join(body('누락'),''),'|')),1)",
+              "total": "@length(coalesce(outputs('입력')?['sites'],json('[]')))",
+              "names": "@join(take(split(join(body('누락'),''),'|'),min(sub(length(split(join(body('누락'),''),'|')),1),5)),', ')"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_105>",
+          "name": "극장번호 확인",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3094,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@int(if(and(equals(outputs('누락정리')?['count'],0),greater(outputs('누락정리')?['total'],0)),'1','극장번호없음'))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_106>",
+          "name": "상품",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3410,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "spmtlSeq": "1",
+              "spmtlProdNo": "@trim(string(coalesce(outputs('입력')?['prize']?['prizeNo'],'')))",
+              "onlnExpoNm": "@take(trim(string(coalesce(outputs('입력')?['prize']?['name'],''))),200)",
+              "payStartDt": "@concat(outputs('값')?['start'],'000000')",
+              "payEndDt": "@concat(outputs('값')?['end'],'235959')",
+              "salitmClsCd": "@outputs('값')?['salitm']",
+              "pchRcgnStartYmd": "@outputs('값')?['start']",
+              "pchRcgnEndYmd": "@outputs('값')?['end']",
+              "pchRcgnDdDivCd": "@outputs('값')?['rcgnDiv']",
+              "hldyPchaplClsCd": "@outputs('값')?['hldy']",
+              "pchtgtDaywVal": "@outputs('값')?['days']",
+              "samseqPayLmtQty": "@outputs('값')?['samseq']",
+              "tktgMinQty": "@outputs('값')?['tktMin']",
+              "tktgMaxQty": "@outputs('값')?['tktMax']",
+              "fcrgTktInclsYn": "@outputs('값')?['free']",
+              "remnFrgiftProcMthCd": "@outputs('값')?['remn']"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_107>",
+          "name": "상품 완성",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3726,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@if(equals(outputs('값')?['paydiv'],'05'),setProperty(setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],'')))),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),'stfGudocCont',take(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],''))),1000))),'clubCd','00002'),'clubCusgdComCdval',outputs('값')?['clubGrade']),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],'')))),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),'stfGudocCont',take(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],''))),1000))))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_108>",
+          "name": "요청본문",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4042,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "coCd": "A420",
+              "evntPaydivCd": "@outputs('값')?['paydiv']",
+              "saprmEvntNm": "@take(trim(string(coalesce(outputs('입력')?['event']?['name'],''))),300)",
+              "evntOnlnExpoNm": "@take(if(empty(trim(string(coalesce(outputs('입력')?['event']?['onlineName'],'')))),trim(string(coalesce(outputs('입력')?['event']?['name'],''))),trim(string(coalesce(outputs('입력')?['event']?['onlineName'],'')))),300)",
+              "onexpoYn": "N",
+              "evntStartYmd": "@outputs('값')?['start']",
+              "evntEndYmd": "@outputs('값')?['end']",
+              "exhsYn": "@outputs('값')?['exhs']",
+              "evntCont": "@take(if(empty(trim(string(coalesce(outputs('입력')?['event']?['description'],'')))),trim(string(coalesce(outputs('입력')?['event']?['name'],''))),trim(string(coalesce(outputs('입력')?['event']?['description'],'')))),4000)",
+              "evntChrgrID": "@outputs('값')?['chrgr']",
+              "saprmEvntProd": [
+               "@outputs('상품_완성')"
+              ],
+              "saprmEvntTgtsite": "@body('대상극장')",
+              "saprmEvntTgtmov": "@body('대상영화')"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_109>",
+          "name": "COS 등록 API",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4358,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "httpaction",
+            "operationName": "httpaction",
+            "displayName": "HTTP",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/Http",
+            "categoryDisplayName": "HTTP",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/http.svg",
+            "brandColor": "#709727",
+            "description": "Make an HTTP request to any endpoint.",
+            "parametersSchema": {
+             "type": "object",
+             "required": [
+              "method",
+              "uri"
+             ],
+             "properties": {
+              "method": {
+               "type": "string",
+               "title": "Method",
+               "description": "HTTP method",
+               "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "HEAD",
+                "OPTIONS"
+               ],
+               "default": "GET"
+              },
+              "uri": {
+               "type": "string",
+               "title": "URI",
+               "description": "Request URL"
+              },
+              "headers": {
+               "type": "object",
+               "title": "Headers",
+               "description": "Request headers"
+              },
+              "queries": {
+               "type": "object",
+               "title": "Queries",
+               "description": "Query parameters"
+              },
+              "body": {
+               "title": "Body",
+               "description": "Request body"
+              },
+              "authentication": {
+               "type": "object",
+               "title": "Authentication",
+               "description": "Authentication configuration"
+              }
+             }
+            },
+            "parameters": {
+             "method": "POST",
+             "uri": "https://dev-openapi.fabrikam.co.kr/gateway/FabrikamMsCopilotAPI/oap/saprmEvnt/createSaprmEvnt",
+             "headers": {
+              "Fabrikam-APIKey": "***",
+              "Content-Type": "application/json; charset=utf-8"
+             },
+             "body": "@outputs('요청본문')",
+             "retryPolicy": {
+              "type": "none"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "description": "Function output"
+             }
+            }
+           ],
+           "settings": {
+            "secureInputs": {
+             "isSupported": true,
+             "value": true
+            },
+            "secureOutputs": {
+             "isSupported": true,
+             "value": false
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_110>",
+          "name": "응답",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4674,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@json(if(empty(string(coalesce(actions('COS_등록_API')?['outputs']?['body'],''))),'{}',string(coalesce(actions('COS_등록_API')?['outputs']?['body'],''))))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "builtinFunction-<ID_109>": [
+              "Succeeded",
+              "Failed",
+              "TimedOut",
+              "Skipped"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_111>",
+          "name": "판정",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4990,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "ok": "@and(equals(actions('COS_등록_API')?['status'],'Succeeded'),equals(string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'0'),equals(string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),'0'),not(empty(string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],'')))))",
+              "eventNo": "@string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))",
+              "message": "@take(if(not(equals(actions('입력')?['status'],'Succeeded')),'입력(payload) JSON 을 읽지 못했습니다',if(equals(actions('극장번호_확인')?['status'],'Failed'),if(equals(actions('누락정리')?['outputs']?['total'],0),'대상 극장이 없습니다 (COS 는 대상 극장이 필수)',concat('COS 극장번호 없는 극장 ',string(int(coalesce(actions('누락정리')?['outputs']?['count'],0))),'곳: ',string(coalesce(actions('누락정리')?['outputs']?['names'],'')),if(greater(int(coalesce(actions('누락정리')?['outputs']?['count'],0)),5),concat(' 외 ',string(sub(int(coalesce(actions('누락정리')?['outputs']?['count'],0)),5)),'곳'),''),' (극장 목록의 Fabrikam 극장 번호를 채운 뒤 다시 시도)')),if(equals(actions('COS_등록_API')?['status'],'Skipped'),concat('요청 본문을 만들지 못했습니다: ',take(string(coalesce(actions('기본값')?['error']?['message'],actions('코드표')?['error']?['message'],actions('값')?['error']?['message'],actions('대상극장')?['error']?['message'],actions('대상영화')?['error']?['message'],actions('누락')?['error']?['message'],actions('누락정리')?['error']?['message'],actions('상품')?['error']?['message'],actions('상품_완성')?['error']?['message'],actions('요청본문')?['error']?['message'],'날짜·수량 형식 확인')),200)),if(not(equals(actions('COS_등록_API')?['status'],'Succeeded')),concat('COS 호출 실패: ',string(coalesce(actions('COS_등록_API')?['outputs']?['statusCode'],'')),' ',take(trim(concat(string(coalesce(actions('COS_등록_API')?['outputs']?['body'],'')),' ',string(coalesce(actions('COS_등록_API')?['error']?['message'],'')))),200)),if(and(equals(actions('COS_등록_API')?['status'],'Succeeded'),equals(string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'0'),equals(string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),'0'),not(empty(string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))))),concat('COS 등록 완료 #',string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))),concat('COS 응답 오류 ',string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'/',string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),': ',take(string(coalesce(coalesce(actions('응답')?['outputs']?['data']?['resultMsg'],actions('응답')?['outputs']?['statusMessage'],actions('응답')?['outputs']?['message'],actions('COS_등록_API')?['outputs']?['body']),'')),300))))))),500)"
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "builtinFunction-<ID_110>": [
+              "Succeeded",
+              "Failed",
+              "TimedOut",
+              "Skipped"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_112>",
+          "name": "Respond to the agent",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 5306,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "operationId": "response",
+            "operationName": "response",
+            "displayName": "Respond to the agent",
+            "category": "request",
+            "categoryDisplayName": "Request",
+            "iconUri": "",
+            "brandColor": "",
+            "parameters": {
+             "schema": {
+              "type": "object",
+              "properties": {
+               "text": {
+                "title": "ok",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               },
+               "text_1": {
+                "title": "eventno",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               },
+               "text_2": {
+                "title": "message",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               }
+              },
+              "required": [
+               "text",
+               "text_1",
+               "text_2"
+              ]
+             },
+             "body": {
+              "text": "@if(equals(actions('판정')?['outputs']?['ok'],true),'true','false')",
+              "text_1": "@string(coalesce(actions('판정')?['outputs']?['eventNo'],''))",
+              "text_2": "@string(coalesce(actions('판정')?['outputs']?['message'],'COS 워크플로 내부 오류'))"
+             }
+            },
+            "description": "Respond to the calling agent with typed outputs.",
+            "kind": "Skills"
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "description": "Function output"
+             }
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "builtinFunction-<ID_111>": [
+              "Succeeded",
+              "Failed",
+              "TimedOut",
+              "Skipped"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         }
+        ],
+        "edges": [
+         {
+          "id": "edge-start-<ID_096>-builtinFunction-<ID_097>",
+          "source": "start-<ID_096>",
+          "target": "builtinFunction-<ID_097>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_097>-builtinFunction-<ID_098>",
+          "source": "builtinFunction-<ID_097>",
+          "target": "builtinFunction-<ID_098>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_098>-builtinFunction-<ID_099>",
+          "source": "builtinFunction-<ID_098>",
+          "target": "builtinFunction-<ID_099>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_099>-builtinFunction-<ID_100>",
+          "source": "builtinFunction-<ID_099>",
+          "target": "builtinFunction-<ID_100>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_100>-builtinFunction-<ID_101>",
+          "source": "builtinFunction-<ID_100>",
+          "target": "builtinFunction-<ID_101>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_101>-builtinFunction-<ID_102>",
+          "source": "builtinFunction-<ID_101>",
+          "target": "builtinFunction-<ID_102>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_102>-builtinFunction-<ID_103>",
+          "source": "builtinFunction-<ID_102>",
+          "target": "builtinFunction-<ID_103>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_103>-builtinFunction-<ID_104>",
+          "source": "builtinFunction-<ID_103>",
+          "target": "builtinFunction-<ID_104>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_104>-builtinFunction-<ID_105>",
+          "source": "builtinFunction-<ID_104>",
+          "target": "builtinFunction-<ID_105>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_105>-builtinFunction-<ID_106>",
+          "source": "builtinFunction-<ID_105>",
+          "target": "builtinFunction-<ID_106>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_106>-builtinFunction-<ID_107>",
+          "source": "builtinFunction-<ID_106>",
+          "target": "builtinFunction-<ID_107>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_107>-builtinFunction-<ID_108>",
+          "source": "builtinFunction-<ID_107>",
+          "target": "builtinFunction-<ID_108>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_108>-builtinFunction-<ID_109>",
+          "source": "builtinFunction-<ID_108>",
+          "target": "builtinFunction-<ID_109>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_109>-builtinFunction-<ID_110>",
+          "source": "builtinFunction-<ID_109>",
+          "target": "builtinFunction-<ID_110>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_110>-builtinFunction-<ID_111>",
+          "source": "builtinFunction-<ID_110>",
+          "target": "builtinFunction-<ID_111>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_111>-builtinFunction-<ID_112>",
+          "source": "builtinFunction-<ID_111>",
+          "target": "builtinFunction-<ID_112>"
+         }
+        ],
+        "connectionReferences": {}
+       },
+       "nodeActionMapping": {
+        "builtinFunction-<ID_097>": [
+         "입력"
+        ],
+        "builtinFunction-<ID_098>": [
+         "기본값"
+        ],
+        "builtinFunction-<ID_099>": [
+         "코드표"
+        ],
+        "builtinFunction-<ID_100>": [
+         "값"
+        ],
+        "builtinFunction-<ID_101>": [
+         "대상극장"
+        ],
+        "builtinFunction-<ID_102>": [
+         "대상영화"
+        ],
+        "builtinFunction-<ID_103>": [
+         "누락"
+        ],
+        "builtinFunction-<ID_104>": [
+         "누락정리"
+        ],
+        "builtinFunction-<ID_105>": [
+         "극장번호_확인"
+        ],
+        "builtinFunction-<ID_106>": [
+         "상품"
+        ],
+        "builtinFunction-<ID_107>": [
+         "상품_완성"
+        ],
+        "builtinFunction-<ID_108>": [
+         "요청본문"
+        ],
+        "builtinFunction-<ID_109>": [
+         "COS_등록_API"
+        ],
+        "builtinFunction-<ID_110>": [
+         "응답"
+        ],
+        "builtinFunction-<ID_111>": [
+         "판정"
+        ],
+        "builtinFunction-<ID_112>": [
+         "Respond_to_the_agent"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "입력": {
+     "type": "Compose",
+     "inputs": "@json(trim(string(triggerBody()?['text'])))",
+     "runAfter": {},
+     "metadata": {
+      "description": "입력",
+      "nodeId": "builtinFunction-<ID_097>"
+     }
+    },
+    "기본값": {
+     "type": "Compose",
+     "inputs": {
+      "구매인정매출유형": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정매출유형'],outputs('입력')?['prize']?['defaults']?['COS_구매인정매출유형']),'')))",
+      "구매인정일구분": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정일구분'],outputs('입력')?['prize']?['defaults']?['COS_구매인정일구분']),'')))",
+      "공휴일구매인정": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['공휴일구매인정'],outputs('입력')?['prize']?['defaults']?['COS_공휴일구매인정']),'')))",
+      "구매인정요일": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['구매인정요일'],outputs('입력')?['prize']?['defaults']?['COS_구매인정요일']),'')))",
+      "동일회차지급제한": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['동일회차지급제한'],outputs('입력')?['prize']?['defaults']?['COS_동일회차지급제한']),'')))",
+      "발권티켓수_최소": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['발권티켓수_최소'],outputs('입력')?['prize']?['defaults']?['COS_발권티켓수_최소']),'')))",
+      "발권티켓수_최대": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['발권티켓수_최대'],outputs('입력')?['prize']?['defaults']?['COS_발권티켓수_최대']),'')))",
+      "무료티켓여부": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['무료티켓여부'],outputs('입력')?['prize']?['defaults']?['COS_무료티켓여부']),'')))",
+      "이벤트지급구분": "@trim(string(coalesce(coalesce(outputs('입력')?['prize']?['defaults']?['이벤트지급구분'],outputs('입력')?['prize']?['defaults']?['COS_이벤트지급구분']),'')))"
+     },
+     "runAfter": {
+      "입력": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "기본값",
+      "nodeId": "builtinFunction-<ID_098>"
+     }
+    },
+    "코드표": {
+     "type": "Compose",
+     "inputs": {
+      "지급구분": {
+       "판매번호": "04",
+       "회원가입판매번호": "05"
+      },
+      "매출유형": {
+       "발매": "02",
+       "상품": "03",
+       "ALL": "04",
+       "전체": "04"
+      },
+      "인정일": {
+       "상영일": "01",
+       "판매일": "02",
+       "상영+판매일": "03",
+       "상영일+판매일": "03"
+      },
+      "공휴일": {
+       "인정": "1",
+       "불가": "0"
+      },
+      "무료티켓": {
+       "YES": "Y",
+       "Y": "Y",
+       "예": "Y",
+       "포함": "Y",
+       "NO": "N",
+       "N": "N",
+       "아니오": "N",
+       "미포함": "N"
+      },
+      "클럽등급": {
+       "일반": "01",
+       "아티스트": "02"
+      },
+      "잔여": {
+       "자체 폐기": "01",
+       "자체폐기": "01",
+       "폐기": "01",
+       "회수(행랑발송)": "02",
+       "회수(배급사 회수)": "03",
+       "회수(배급사회수)": "03",
+       "회수": "03"
+      }
+     },
+     "runAfter": {
+      "기본값": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "코드표",
+      "nodeId": "builtinFunction-<ID_099>"
+     }
+    },
+    "값": {
+     "type": "Compose",
+     "inputs": {
+      "start": "@replace(take(string(coalesce(outputs('입력')?['event']?['startDate'],'')),10),'-','')",
+      "end": "@replace(take(string(coalesce(outputs('입력')?['event']?['endDate'],'')),10),'-','')",
+      "paydiv": "@coalesce(outputs('코드표')?['지급구분']?[trim(string(coalesce(outputs('기본값')?['이벤트지급구분'],'')))],trim(string(coalesce(outputs('기본값')?['이벤트지급구분'],''))))",
+      "salitm": "@coalesce(outputs('코드표')?['매출유형']?[trim(string(coalesce(outputs('기본값')?['구매인정매출유형'],'')))],trim(string(coalesce(outputs('기본값')?['구매인정매출유형'],''))))",
+      "rcgnDiv": "@coalesce(outputs('코드표')?['인정일']?[trim(string(coalesce(outputs('기본값')?['구매인정일구분'],'')))],trim(string(coalesce(outputs('기본값')?['구매인정일구분'],''))))",
+      "hldy": "@coalesce(outputs('코드표')?['공휴일']?[trim(string(coalesce(outputs('기본값')?['공휴일구매인정'],'')))],trim(string(coalesce(outputs('기본값')?['공휴일구매인정'],''))))",
+      "free": "@coalesce(outputs('코드표')?['무료티켓']?[trim(string(coalesce(toUpper(trim(string(coalesce(outputs('기본값')?['무료티켓여부'],'')))),'')))],trim(string(coalesce(toUpper(trim(string(coalesce(outputs('기본값')?['무료티켓여부'],'')))),''))))",
+      "days": "@if(and(equals(length(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ','')),7),empty(replace(replace(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),'0',''),'1',''))),replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),concat(if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'일'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'월'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'화'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'수'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'목'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'금'),'1','0'),if(contains(split(replace(trim(string(coalesce(outputs('기본값')?['구매인정요일'],''))),' ',''),','),'토'),'1','0')))",
+      "samseq": "@outputs('기본값')?['동일회차지급제한']",
+      "tktMin": "@outputs('기본값')?['발권티켓수_최소']",
+      "tktMax": "@outputs('기본값')?['발권티켓수_최대']",
+      "clubGrade": "@coalesce(outputs('코드표')?['클럽등급']?[trim(string(coalesce(outputs('입력')?['prize']?['certClub'],'')))],trim(string(coalesce(outputs('입력')?['prize']?['certClub'],''))))",
+      "chrgr": "@if(empty(trim(string(coalesce(outputs('입력')?['event']?['assigneeEmpId'],'')))),'ab0000',trim(string(coalesce(outputs('입력')?['event']?['assigneeEmpId'],''))))",
+      "exhs": "@if(contains(createArray('TRUE','Y','YES','예','1'),toUpper(trim(string(coalesce(outputs('입력')?['event']?['untilExhausted'],''))))),'Y','N')",
+      "remn": "@if(empty(trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))),'03',coalesce(outputs('코드표')?['잔여']?[trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))],trim(string(coalesce(outputs('입력')?['prize']?['remainingItem'],'')))))"
+     },
+     "runAfter": {
+      "코드표": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "값",
+      "nodeId": "builtinFunction-<ID_100>"
+     }
+    },
+    "대상극장": {
+     "type": "Select",
+     "inputs": {
+      "from": "@coalesce(outputs('입력')?['sites'],json('[]'))",
+      "select": {
+       "spmtlSeq": "1",
+       "siteNo": "@trim(string(coalesce(item()?['fabrikamSiteNo'],'')))",
+       "apsrtDt": "@concat(if(empty(replace(take(string(coalesce(item()?['start'],'')),10),'-','')),outputs('값')?['start'],replace(take(string(coalesce(item()?['start'],'')),10),'-','')),'000000')",
+       "apendDt": "@concat(if(empty(replace(take(string(coalesce(item()?['end'],'')),10),'-','')),outputs('값')?['end'],replace(take(string(coalesce(item()?['end'],'')),10),'-','')),'235959')",
+       "basInvntQty": "@string(int(first(split(string(coalesce(item()?['initialQty'],'')),'.'))))",
+       "siteDdMaxpayQty": "@string(int(first(split(string(coalesce(coalesce(item()?['dailyMaxQty'],item()?['initialQty']),'')),'.'))))",
+       "fcfsPayYn": "@if(contains(createArray('Y','YES','TRUE','예','1'),toUpper(trim(string(coalesce(item()?['firstCome'],''))))),'Y','N')"
+      }
+     },
+     "runAfter": {
+      "값": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "대상극장",
+      "nodeId": "builtinFunction-<ID_101>"
+     }
+    },
+    "대상영화": {
+     "type": "Select",
+     "inputs": {
+      "from": "@coalesce(outputs('입력')?['movies'],json('[]'))",
+      "select": {
+       "spmtlSeq": "1",
+       "movProdNo": "@trim(string(coalesce(item()?['movieCode'],'')))"
+      }
+     },
+     "runAfter": {
+      "대상극장": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "대상영화",
+      "nodeId": "builtinFunction-<ID_102>"
+     }
+    },
+    "누락": {
+     "type": "Select",
+     "inputs": {
+      "from": "@coalesce(outputs('입력')?['sites'],json('[]'))",
+      "select": "@if(empty(trim(string(coalesce(item()?['fabrikamSiteNo'],'')))),concat(replace(string(coalesce(coalesce(item()?['name'],item()?['siteCode'],'?'),'')),'|','/'),'|'),'')"
+     },
+     "runAfter": {
+      "대상영화": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "누락",
+      "nodeId": "builtinFunction-<ID_103>"
+     }
+    },
+    "누락정리": {
+     "type": "Compose",
+     "inputs": {
+      "count": "@sub(length(split(join(body('누락'),''),'|')),1)",
+      "total": "@length(coalesce(outputs('입력')?['sites'],json('[]')))",
+      "names": "@join(take(split(join(body('누락'),''),'|'),min(sub(length(split(join(body('누락'),''),'|')),1),5)),', ')"
+     },
+     "runAfter": {
+      "누락": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "누락정리",
+      "nodeId": "builtinFunction-<ID_104>"
+     }
+    },
+    "극장번호_확인": {
+     "type": "Compose",
+     "inputs": "@int(if(and(equals(outputs('누락정리')?['count'],0),greater(outputs('누락정리')?['total'],0)),'1','극장번호없음'))",
+     "runAfter": {
+      "누락정리": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "극장번호 확인",
+      "nodeId": "builtinFunction-<ID_105>"
+     }
+    },
+    "상품": {
+     "type": "Compose",
+     "inputs": {
+      "spmtlSeq": "1",
+      "spmtlProdNo": "@trim(string(coalesce(outputs('입력')?['prize']?['prizeNo'],'')))",
+      "onlnExpoNm": "@take(trim(string(coalesce(outputs('입력')?['prize']?['name'],''))),200)",
+      "payStartDt": "@concat(outputs('값')?['start'],'000000')",
+      "payEndDt": "@concat(outputs('값')?['end'],'235959')",
+      "salitmClsCd": "@outputs('값')?['salitm']",
+      "pchRcgnStartYmd": "@outputs('값')?['start']",
+      "pchRcgnEndYmd": "@outputs('값')?['end']",
+      "pchRcgnDdDivCd": "@outputs('값')?['rcgnDiv']",
+      "hldyPchaplClsCd": "@outputs('값')?['hldy']",
+      "pchtgtDaywVal": "@outputs('값')?['days']",
+      "samseqPayLmtQty": "@outputs('값')?['samseq']",
+      "tktgMinQty": "@outputs('값')?['tktMin']",
+      "tktgMaxQty": "@outputs('값')?['tktMax']",
+      "fcrgTktInclsYn": "@outputs('값')?['free']",
+      "remnFrgiftProcMthCd": "@outputs('값')?['remn']"
+     },
+     "runAfter": {
+      "극장번호_확인": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "상품",
+      "nodeId": "builtinFunction-<ID_106>"
+     }
+    },
+    "상품_완성": {
+     "type": "Compose",
+     "inputs": "@if(equals(outputs('값')?['paydiv'],'05'),setProperty(setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],'')))),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),'stfGudocCont',take(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],''))),1000))),'clubCd','00002'),'clubCusgdComCdval',outputs('값')?['clubGrade']),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],'')))),if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),setProperty(if(empty(trim(string(coalesce(outputs('입력')?['prize']?['description'],'')))),outputs('상품'),setProperty(outputs('상품'),'spmtlDsc',take(trim(string(coalesce(outputs('입력')?['prize']?['description'],''))),1000))),'stfGudocCont',take(trim(string(coalesce(outputs('입력')?['prize']?['customerNotice'],''))),1000))))",
+     "runAfter": {
+      "상품": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "상품 완성",
+      "nodeId": "builtinFunction-<ID_107>"
+     }
+    },
+    "요청본문": {
+     "type": "Compose",
+     "inputs": {
+      "coCd": "A420",
+      "evntPaydivCd": "@outputs('값')?['paydiv']",
+      "saprmEvntNm": "@take(trim(string(coalesce(outputs('입력')?['event']?['name'],''))),300)",
+      "evntOnlnExpoNm": "@take(if(empty(trim(string(coalesce(outputs('입력')?['event']?['onlineName'],'')))),trim(string(coalesce(outputs('입력')?['event']?['name'],''))),trim(string(coalesce(outputs('입력')?['event']?['onlineName'],'')))),300)",
+      "onexpoYn": "N",
+      "evntStartYmd": "@outputs('값')?['start']",
+      "evntEndYmd": "@outputs('값')?['end']",
+      "exhsYn": "@outputs('값')?['exhs']",
+      "evntCont": "@take(if(empty(trim(string(coalesce(outputs('입력')?['event']?['description'],'')))),trim(string(coalesce(outputs('입력')?['event']?['name'],''))),trim(string(coalesce(outputs('입력')?['event']?['description'],'')))),4000)",
+      "evntChrgrID": "@outputs('값')?['chrgr']",
+      "saprmEvntProd": [
+       "@outputs('상품_완성')"
+      ],
+      "saprmEvntTgtsite": "@body('대상극장')",
+      "saprmEvntTgtmov": "@body('대상영화')"
+     },
+     "runAfter": {
+      "상품_완성": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "요청본문",
+      "nodeId": "builtinFunction-<ID_108>"
+     }
+    },
+    "COS_등록_API": {
+     "type": "Http",
+     "inputs": {
+      "method": "POST",
+      "uri": "https://dev-openapi.fabrikam.co.kr/gateway/FabrikamMsCopilotAPI/oap/saprmEvnt/createSaprmEvnt",
+      "headers": {
+       "Fabrikam-APIKey": "***",
+       "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": "@outputs('요청본문')",
+      "retryPolicy": {
+       "type": "none"
+      }
+     },
+     "runtimeConfiguration": {
+      "secureData": {
+       "properties": [
+        "inputs"
+       ]
+      }
+     },
+     "runAfter": {
+      "요청본문": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "COS 등록 API",
+      "nodeId": "builtinFunction-<ID_109>"
+     }
+    },
+    "응답": {
+     "type": "Compose",
+     "inputs": "@json(if(empty(string(coalesce(actions('COS_등록_API')?['outputs']?['body'],''))),'{}',string(coalesce(actions('COS_등록_API')?['outputs']?['body'],''))))",
+     "runAfter": {
+      "COS_등록_API": [
+       "Succeeded",
+       "Failed",
+       "TimedOut",
+       "Skipped"
+      ]
+     },
+     "metadata": {
+      "description": "응답",
+      "nodeId": "builtinFunction-<ID_110>"
+     }
+    },
+    "판정": {
+     "type": "Compose",
+     "inputs": {
+      "ok": "@and(equals(actions('COS_등록_API')?['status'],'Succeeded'),equals(string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'0'),equals(string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),'0'),not(empty(string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],'')))))",
+      "eventNo": "@string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))",
+      "message": "@take(if(not(equals(actions('입력')?['status'],'Succeeded')),'입력(payload) JSON 을 읽지 못했습니다',if(equals(actions('극장번호_확인')?['status'],'Failed'),if(equals(actions('누락정리')?['outputs']?['total'],0),'대상 극장이 없습니다 (COS 는 대상 극장이 필수)',concat('COS 극장번호 없는 극장 ',string(int(coalesce(actions('누락정리')?['outputs']?['count'],0))),'곳: ',string(coalesce(actions('누락정리')?['outputs']?['names'],'')),if(greater(int(coalesce(actions('누락정리')?['outputs']?['count'],0)),5),concat(' 외 ',string(sub(int(coalesce(actions('누락정리')?['outputs']?['count'],0)),5)),'곳'),''),' (극장 목록의 Fabrikam 극장 번호를 채운 뒤 다시 시도)')),if(equals(actions('COS_등록_API')?['status'],'Skipped'),concat('요청 본문을 만들지 못했습니다: ',take(string(coalesce(actions('기본값')?['error']?['message'],actions('코드표')?['error']?['message'],actions('값')?['error']?['message'],actions('대상극장')?['error']?['message'],actions('대상영화')?['error']?['message'],actions('누락')?['error']?['message'],actions('누락정리')?['error']?['message'],actions('상품')?['error']?['message'],actions('상품_완성')?['error']?['message'],actions('요청본문')?['error']?['message'],'날짜·수량 형식 확인')),200)),if(not(equals(actions('COS_등록_API')?['status'],'Succeeded')),concat('COS 호출 실패: ',string(coalesce(actions('COS_등록_API')?['outputs']?['statusCode'],'')),' ',take(trim(concat(string(coalesce(actions('COS_등록_API')?['outputs']?['body'],'')),' ',string(coalesce(actions('COS_등록_API')?['error']?['message'],'')))),200)),if(and(equals(actions('COS_등록_API')?['status'],'Succeeded'),equals(string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'0'),equals(string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),'0'),not(empty(string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))))),concat('COS 등록 완료 #',string(coalesce(actions('응답')?['outputs']?['data']?['saprmEvntNo'],''))),concat('COS 응답 오류 ',string(coalesce(actions('응답')?['outputs']?['statusCode'],'')),'/',string(coalesce(actions('응답')?['outputs']?['data']?['resultCode'],'')),': ',take(string(coalesce(coalesce(actions('응답')?['outputs']?['data']?['resultMsg'],actions('응답')?['outputs']?['statusMessage'],actions('응답')?['outputs']?['message'],actions('COS_등록_API')?['outputs']?['body']),'')),300))))))),500)"
+     },
+     "runAfter": {
+      "응답": [
+       "Succeeded",
+       "Failed",
+       "TimedOut",
+       "Skipped"
+      ]
+     },
+     "metadata": {
+      "description": "판정",
+      "nodeId": "builtinFunction-<ID_111>"
+     }
+    },
+    "Respond_to_the_agent": {
+     "type": "Response",
+     "kind": "Skills",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "ok",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        },
+        "text_1": {
+         "title": "eventno",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        },
+        "text_2": {
+         "title": "message",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        }
+       },
+       "required": [
+        "text",
+        "text_1",
+        "text_2"
+       ]
+      },
+      "statusCode": 200,
+      "body": {
+       "text": "@if(equals(actions('판정')?['outputs']?['ok'],true),'true','false')",
+       "text_1": "@string(coalesce(actions('판정')?['outputs']?['eventNo'],''))",
+       "text_2": "@string(coalesce(actions('판정')?['outputs']?['message'],'COS 워크플로 내부 오류'))"
+      }
+     },
+     "runAfter": {
+      "판정": [
+       "Succeeded",
+       "Failed",
+       "TimedOut",
+       "Skipped"
+      ]
+     },
+     "metadata": {
+      "description": "Respond to the agent",
+      "nodeId": "builtinFunction-<ID_112>"
+     }
+    }
+   },
+   "outputs": {},
+   "metadata": {
+    "telemetryMetadata": {
+     "creationSource": "WorkflowDesigner",
+     "modifiedSources": "WorkflowDesigner"
+    }
+   }
+  }
+ },
+ "schemaVersion": "1.0.0.0"
+}

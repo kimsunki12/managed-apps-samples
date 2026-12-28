@@ -1,0 +1,36 @@
+.ix-wrap { margin-top: 16px; }
+.ix-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.ix-head h2 { margin: 0 0 4px; }
+.ix-help, .ix-source { margin: 0 0 10px; color: var(--text-sub); font-size: 13px; }
+.ix-step-title { margin: 12px 0 4px; font-size: 16px; }
+.ix-file { cursor: pointer; white-space: nowrap; }
+.ix-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.ix-tools input[type="search"] { height: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 7px; min-width: 220px; }
+.ix-check { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.ix-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.ix-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ix-table th { text-align: left; background: var(--surface-sub); padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ix-table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ix-table tr.blocked { background: var(--g-none-bg); }
+.ix-table tr.on { background: var(--g-expert-bg); }
+.ix-key, .ix-mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--text-muted); }
+.ix-ok { color: var(--g-adv); font-weight: 600; }
+.ix-bad { color: var(--g-none); font-weight: 600; }
+.ix-warn { color: var(--g-basic); }
+.ix-note { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+.ix-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 10px; }
+.ix-problems { margin: 6px 0 0; padding-left: 18px; color: var(--g-basic); font-size: 12px; }
+.ix-error { color: #b91c1c; background: var(--g-none-bg); border: 1px solid #FECACA; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+.ix-done { background: var(--g-adv-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; }
+.ix-empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 12px; }
+.ix-inbox { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.ix-inbox h3 { margin: 0 0 4px; }
+.ix-inbox-cell { white-space: nowrap; min-width: 84px; }
+.ix-state { font-weight: 600; font-size: 12px; }
+.ix-state-ok { color: var(--g-adv); }
+.ix-state-bad { color: var(--g-none); }
+.ix-state-muted { color: var(--text-muted); font-weight: 400; }
+.ix-time { color: var(--text-muted); font-size: 11px; }
+.ix-wrap .ix-convert { display: grid; gap: 6px; margin-top: 8px; justify-items: start; }
+.ix-year, .ix-round { min-width: 70px; height: 32px; margin-left: 4px; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: 7px; }
+.ix-common { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 8px; font-size: 13px; }

@@ -1,0 +1,3 @@
+connectionReferences:
+  - connectionReferenceLogicalName: contoso_CertificationOperations.cr.shared_workiqsharepoint.<CONNECTION_ID>
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_workiqsharepoint

@@ -1,0 +1,35 @@
+/* 결과 대시보드 「AI 질문」 패널 (J40 · J55-a · J74). 예전 resultDashboard.css의 .rdc 규칙을 옮겼다.
+   카드 그리드를 밀지 않게 오른쪽 아래에 떠 있다(명단 창 .dsh-modal-back z-index 1000보다 아래) */
+.rdc-tab { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 2px solid #111827; border-radius: 999px; background: var(--contoso-orange, #FF9700); color: #111827; font-weight: 700; font-size: 15px; line-height: 1.2; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.3); cursor: pointer; }
+.rdc-tab:hover { background: #FFAB2E; }
+.rdc-tab:focus-visible { outline: 3px solid #111827; outline-offset: 3px; }
+.rdc { position: fixed; right: 20px; bottom: 20px; z-index: 30; box-sizing: border-box; width: 360px; max-width: calc(100vw - 40px); height: min(600px, calc(100vh - 40px)); display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #e6e8ee; border-radius: 10px; background: #fff; color: #1d2433; font-size: 14px; box-shadow: 0 12px 36px rgba(17, 24, 39, 0.22); }
+.rdc-head { display: flex; align-items: center; gap: 8px; }
+.rdc-head b { font-size: 14px; }
+.rdc-head button { margin-left: auto; }
+.rdc-badge { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eef2f8; color: #52514e; }
+.rdc-note, .rdc-scope { margin: 0; font-size: 11px; color: #5f6673; }
+.rdc-scope { color: #52514e; }
+.rdc-small { padding: 6px 8px; border-radius: 6px; background: #fdf1ec; color: #b4501f; }
+.rdc-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+.rdc-examples button { font-size: 12px; padding: 3px 8px; border: 1px solid #e6e8ee; border-radius: 14px; background: #f6f7fa; cursor: pointer; }
+.rdc-examples button:disabled { opacity: 0.5; cursor: default; }
+.rdc-list { flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.rdc-empty { margin: 0; font-size: 12px; color: #5f6673; }
+.rdc-q { margin: 0 0 4px auto; max-width: 90%; padding: 6px 9px; border-radius: 10px 10px 2px 10px; background: #2a78d6; color: #fff; font-size: 13px; }
+.rdc-a { margin: 0; max-width: 95%; padding: 6px 9px; border-radius: 10px 10px 10px 2px; background: #f2f4f8; font-size: 13px; white-space: pre-wrap; }
+.rdc-a p { margin: 0; }
+.rdc-a p + p { margin-top: 6px; }
+/* 답의 목록(「- 」 줄). 굵게 · 목록 · 줄바꿈만 그린다(domain/chatAnswerText.ts) */
+.rdc-a ul { margin: 0; padding-left: 18px; }
+.rdc-a li + li { margin-top: 2px; }
+.rdc-a p + ul, .rdc-a ul + p, .rdc-a ul + ul { margin-top: 6px; }
+.rdc-turn { display: flex; flex-direction: column; }
+.rdc-pending { color: #52514e; }
+.rdc-refused, .rdc-timeout, .rdc-error { background: #fdf1ec; }
+.rdc-unknown { background: #f6f7fa; color: #52514e; }
+.rdc-warn { font-size: 12px; color: #b4501f; }
+.rdc-form { display: flex; gap: 6px; }
+.rdc-form input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid #e6e8ee; border-radius: 6px; }
+@media print { .rdc, .rdc-tab { display: none; } }
+@media (max-width: 600px) { .rdc { right: 8px; bottom: 8px; width: auto; left: 8px; max-width: none; height: min(600px, calc(100vh - 16px)); } .rdc-tab { right: 12px; bottom: 12px; } }

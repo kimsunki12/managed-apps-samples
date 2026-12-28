@@ -1,0 +1,8 @@
+{
+  "name": "office-scripts-typescript",
+  "private": true,
+  "description": "TypeScript 4.0.3 — Office Scripts (Excel Run script) compiler version. Separate install so its tsc binary never replaces the project's TypeScript.",
+  "dependencies": {
+    "typescript": "4.0.3"
+  }
+}

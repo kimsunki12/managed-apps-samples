@@ -1,0 +1,8 @@
+mcs.metadata:
+  componentName: SharePoint — SharePoint
+  description: "MCP server for Microsoft SharePoint operations. This feature is in preview and is part of the tools, providing shared work intelligence and actions for agents. Availability and capabilities are subject to change. Learn more: https://aka.ms/AboutWorkIQ"
+kind: McpTool
+authMode: Invoker
+connectionReference: contoso_CertificationOperations.cr.shared_workiqsharepoint.<CONNECTION_ID>
+connectorId: /providers/Microsoft.PowerApps/apis/shared_workiqsharepoint
+operationId: mcp_SharePointRemoteServer

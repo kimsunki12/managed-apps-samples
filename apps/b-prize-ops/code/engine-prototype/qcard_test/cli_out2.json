@@ -1,0 +1,227 @@
+{
+ "event": "클레이페이스",
+ "pool_size": 17,
+ "site_count": 13,
+ "total": 2000,
+ "warnings": [
+  "다음 주 미상영 극장 41곳 제외: 영등포타임스퀘어, 홍대, 강남, 울산삼산, 의정부 외 36곳"
+ ],
+ "mode": "실적",
+ "choices": {
+  "Q_PLAN_FILTER": "상영극장만",
+  "Q_FEW_SALES": "운영계획으로",
+  "Q_NEW_RANK": "좌석x비율"
+ },
+ "plan_found": true,
+ "plan_sites": 17,
+ "with_sales": 58,
+ "sites": [
+  {
+   "Title": "용산아이파크몰",
+   "SiteCode": "138",
+   "SalesTeam": "서울경기1",
+   "Rank": 1,
+   "DraftQty": 430,
+   "Reason": "서울경기1 우선배정 (전체 1위)",
+   "Tickets": 4252.0,
+   "Occupancy": 27.98,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "왕십리",
+   "SiteCode": "137",
+   "SalesTeam": "서울경기2",
+   "Rank": 2,
+   "DraftQty": 180,
+   "Reason": "서울경기2 우선배정 (전체 2위)",
+   "Tickets": 1109.0,
+   "Occupancy": 11.89,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "센텀시티",
+   "SiteCode": "49",
+   "SalesTeam": "영남",
+   "Rank": 3,
+   "DraftQty": 160,
+   "Reason": "영남 우선배정 (전체 3위)",
+   "Tickets": 947.0,
+   "Occupancy": 14.32,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "인천",
+   "SiteCode": "144",
+   "SalesTeam": "서울경기1",
+   "Rank": 4,
+   "DraftQty": 150,
+   "Reason": "서울경기1 우선배정 (전체 4위)",
+   "Tickets": 739.0,
+   "Occupancy": 8.08,
+   "PlanShare": 2.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "천안터미널",
+   "SiteCode": "156",
+   "SalesTeam": "충청호남",
+   "Rank": 5,
+   "DraftQty": 140,
+   "Reason": "충청호남 우선배정 (전체 5위)",
+   "Tickets": 679.0,
+   "Occupancy": 9.37,
+   "PlanShare": 2.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "서면",
+   "SiteCode": "47",
+   "SalesTeam": "영남",
+   "Rank": 6,
+   "DraftQty": 130,
+   "Reason": "실적순위 6위",
+   "Tickets": 445.0,
+   "Occupancy": 5.96,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "창원더시티",
+   "SiteCode": "25",
+   "SalesTeam": "영남",
+   "Rank": 7,
+   "DraftQty": 130,
+   "Reason": "실적순위 7위",
+   "Tickets": 444.0,
+   "Occupancy": 12.23,
+   "PlanShare": 2.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "상봉",
+   "SiteCode": "102",
+   "SalesTeam": "서울경기2",
+   "Rank": 8,
+   "DraftQty": 120,
+   "Reason": "서울경기2 우선배정 (전체 8위)",
+   "Tickets": 373.0,
+   "Occupancy": 7.83,
+   "PlanShare": 0.5,
+   "Score": 0.0
+  },
+  {
+   "Title": "동래",
+   "SiteCode": "46",
+   "SalesTeam": "영남",
+   "Rank": 9,
+   "DraftQty": 120,
+   "Reason": "실적순위 9위",
+   "Tickets": 361.0,
+   "Occupancy": 8.51,
+   "PlanShare": 2.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "중계",
+   "SiteCode": "104",
+   "SalesTeam": "서울경기2",
+   "Rank": 10,
+   "DraftQty": 110,
+   "Reason": "실적순위 10위",
+   "Tickets": 272.0,
+   "Occupancy": 4.97,
+   "PlanShare": 0.5,
+   "Score": 0.0
+  },
+  {
+   "Title": "압구정",
+   "SiteCode": "98",
+   "SalesTeam": "서울경기2",
+   "Rank": 11,
+   "DraftQty": 110,
+   "Reason": "실적순위 11위",
+   "Tickets": 233.0,
+   "Occupancy": 8.09,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "아시아드",
+   "SiteCode": "50",
+   "SalesTeam": "영남",
+   "Rank": 12,
+   "DraftQty": 110,
+   "Reason": "실적순위 12위",
+   "Tickets": 218.0,
+   "Occupancy": 3.26,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "대연",
+   "SiteCode": "45",
+   "SalesTeam": "영남",
+   "Rank": 13,
+   "DraftQty": 110,
+   "Reason": "실적순위 13위",
+   "Tickets": 217.0,
+   "Occupancy": 5.05,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  }
+ ],
+ "ok": true,
+ "questions": {
+  "ask": [
+   "Q_PLAN_FILTER"
+  ],
+  "auto": [],
+  "detail": [
+   {
+    "key": "Q_PLAN_FILTER",
+    "current": "상영극장만",
+    "asked": true,
+    "options": [
+     {
+      "value": "상영극장만",
+      "mode": "실적",
+      "site_count": 13,
+      "total": 2000,
+      "added": [],
+      "removed": []
+     },
+     {
+      "value": "실적대로",
+      "mode": "실적",
+      "site_count": 13,
+      "total": 2000,
+      "added": [
+       "영등포타임스퀘어",
+       "홍대",
+       "강남",
+       "울산삼산",
+       "의정부",
+       "소풍",
+       "일산",
+       "청주(서문)"
+      ],
+      "removed": [
+       "서면",
+       "창원더시티",
+       "상봉",
+       "동래",
+       "중계",
+       "압구정",
+       "아시아드",
+       "대연"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "alloc_questions": "{\"v\":1,\"sales\":\"https://x/sales.csv\",\"plan\":\"https://x/plan.csv\",\"choices\":{\"Q_PLAN_FILTER\":\"상영극장만\",\"Q_FEW_SALES\":\"운영계획으로\",\"Q_NEW_RANK\":\"좌석x비율\"},\"ask\":[\"Q_PLAN_FILTER\"],\"auto\":[],\"answered\":{}}"
+}

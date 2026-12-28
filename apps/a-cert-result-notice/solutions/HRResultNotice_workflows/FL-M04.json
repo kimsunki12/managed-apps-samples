@@ -1,0 +1,184 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeSharePoint"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeOutlook"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "HR 결과안내 사이트 (cto_HRNoticeSite)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeSite"
+          }
+        },
+        "HR 결과안내 목록 (cto_HRNoticeList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeList"
+          }
+        }
+      },
+      "triggers": {
+        "예약_점검_주기": {
+          "type": "Recurrence",
+          "description": "5분마다 결과안내 목록에서 상태가 '예약됨'이고 예약 시각이 된 안내를 찾아 발송 흐름(FL-M03)을 호출",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "현재_시각": {
+          "type": "Compose",
+          "runAfter": {},
+          "inputs": "@utcNow()"
+        },
+        "예약_조회": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 목록 (cto_HRNoticeList)')",
+              "$filter": "NoticeStatus eq '예약됨'",
+              "$top": 5000
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {
+            "현재_시각": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          }
+        },
+        "도래_추리기": {
+          "type": "Query",
+          "runAfter": {
+            "예약_조회": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('예약_조회')?['value']",
+            "where": "@lessOrEquals(ticks(if(empty(item()?['ScheduledAt']), '1900-01-01T00:00:00Z', item()?['ScheduledAt'])), ticks(outputs('현재_시각')))"
+          }
+        },
+        "도래_건별_호출": {
+          "type": "Foreach",
+          "foreach": "@body('도래_추리기')",
+          "actions": {
+            "본발송_호출": {
+              "type": "Workflow",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "0ff262e2-5ecc-f111-a05c-000d3a091cd7"
+                },
+                "body": {
+                  "number": "@items('도래_건별_호출')?['ID']"
+                }
+              }
+            },
+            "호출실패_알림_확인": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(trim(coalesce(items('도래_건별_호출')?['TestRecipient'], '')))",
+                      false
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "호출실패_알림": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "emailMessage/To": "@items('도래_건별_호출')?['TestRecipient']",
+                      "emailMessage/Subject": "@concat('[예약 발송 호출 실패] ', items('도래_건별_호출')?['Title'])",
+                      "emailMessage/Body": "@concat('<p>예약 시각이 된 안내를 발송 흐름(FL-M03)에 넘기지 못했습니다. 결과안내 상태는 예약됨 그대로 두었고 5분 뒤 다시 시도합니다.</p><p>발송 흐름(FL-M03)이 켜져 있는지, 연결과 권한이 정상인지 확인하세요. 해결될 때까지 같은 알림이 5분마다 올 수 있습니다.</p><p>실행 기록: ', concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name']), '</p>')",
+                      "emailMessage/Importance": "High"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_office365"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "본발송_호출": [
+                  "Failed",
+                  "TimedOut"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "도래_추리기": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          }
+        }
+      },
+      "description": "5분마다 결과안내 목록에서 상태가 예약됨이고 예약 시각이 된 안내를 찾아 발송 흐름(FL-M03)을 호출함. 허용 지연·승인 기록·내용 일치 판정은 FL-M03이 맡고 이 흐름은 판단하지 않음. 꺼 두면 예약은 실행되지 않고 상태가 예약됨으로 남음."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

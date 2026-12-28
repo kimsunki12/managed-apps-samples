@@ -1,0 +1,74 @@
+/* 부서 배지·전환·안내 화면 (부서별 화면) */
+.dbadge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid transparent;margin-right:4px}
+.dbadge.cont{background:rgba(59,130,246,.16);color:#93c5fd;border-color:rgba(59,130,246,.35)}
+.dbadge.imc{background:rgba(168,85,247,.16);color:#d8b4fe;border-color:rgba(168,85,247,.38)}
+.dbadge.none{background:rgba(255,255,255,.07);color:var(--sub);border-color:var(--bd2)}
+.dbadge.sm{height:18px;padding:0 6px;font-size:10px}
+.dbadge.top{height:30px;padding:0 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.dbadge.top:disabled{cursor:default}
+.dbadge.top i{font-style:normal;opacity:.7;margin-left:2px}
+.dswitch{position:relative}
+.dmenu{position:absolute;right:0;top:38px;z-index:60;min-width:200px;padding:6px;border-radius:10px;background:#141414;border:1px solid var(--bd2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.dmenu .dmh{font-size:11px;color:var(--mute);padding:4px 8px}
+.dmenu button{display:flex;align-items:center;gap:6px;width:100%;padding:8px;border:0;border-radius:7px;background:none;color:var(--tx);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.dmenu button:hover,.dmenu button.on{background:rgba(255,255,255,.06)}
+.gate{max-width:720px;margin:48px auto;padding:28px 32px;border-radius:14px;background:var(--panel);border:1px solid var(--bd2)}
+.gate .grow{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--bd)}
+.gate .gl{color:var(--mute);font-size:12px;font-weight:700;padding-top:3px}
+.gate .gform{display:flex;flex-direction:column;gap:10px}
+.gate .gradio{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--sub)}
+.gate .gradio label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.gate .gbtns{display:flex;gap:8px;margin-top:8px}
+.gate .gerr,.gerr{color:#ffb3b9;font-style:normal;font-size:12px}
+.gate .gdone p{margin-top:8px}
+.uname{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+/* 현황판 부서별 조회 */
+.dviews{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ci .q.dq{color:var(--sub)}
+.ci .q.dq.free{color:var(--amb)}
+.dfmt{display:inline-block;margin-right:5px;padding:0 5px;border-radius:4px;font-size:10px;font-weight:800;line-height:16px;background:rgba(168,85,247,.18);color:#d8b4fe;vertical-align:1px}
+.dalso{margin-top:3px;font-size:10.5px;color:#93c5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.na{opacity:.5;filter:grayscale(1)}
+.dnote{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--bd2)}
+.dnote.amb{border-color:rgba(245,179,1,.4);background:rgba(245,179,1,.06)}
+.dnrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.dnrow span{color:var(--sub)}
+.dnlist{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.dnlist>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1.4fr) auto auto auto;gap:10px;align-items:center;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.03);font-size:12.5px}
+.dnlist small{color:var(--mute)}
+/* 건 추가 등 작은 창 */
+.dmodal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(0,0,0,.6)}
+.dsheet{width:min(560px,94vw);max-height:90vh;overflow:auto;padding:22px 24px;border-radius:12px;background:#161616;border:1px solid var(--bd2);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.dsheet h3{margin:6px 0 4px;font-size:18px}
+.dsub{color:var(--sub);font-size:12.5px;margin:0 0 12px}
+.dform{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:center}
+.dform>label{font-size:12px;color:var(--mute);font-weight:700}
+.dform input,.dform textarea,.dform select{width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--bd2);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:13px;outline:none}
+.dform textarea{height:auto;padding:8px 10px;resize:vertical}
+.dform input[type=date]{color-scheme:dark}
+.dpair{display:flex;align-items:center;gap:8px}
+.dpair span{color:var(--mute)}
+.dbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+/* 건 상세: 담당 · 부서 이동 · 사유 입력 */
+.dtags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.downer{padding:10px 24px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.02)}
+.dorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.dorow .dol{color:var(--mute);font-weight:700;font-size:11.5px;margin-right:2px}
+.dop{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--tx);font-weight:600}
+.dop.main{background:rgba(231,26,15,.14);color:#fff}
+.dop.none{background:none;color:var(--amb);padding-left:0}
+.dorow button.lnk{background:none;border:0;padding:0 4px;font:inherit;font-size:12px;cursor:pointer}
+.doedit{display:grid;grid-template-columns:80px 1fr;gap:8px 10px;align-items:center;margin-top:10px;font-size:12px}
+.doedit>label{color:var(--mute);font-weight:700}
+.doedit select{height:32px;border-radius:8px;border:1px solid var(--bd2);background:rgba(0,0,0,.35);color:#fff;padding:0 8px;font:inherit;font-size:12.5px}
+.doedit small{color:var(--mute)}
+.doedit .dbtns{grid-column:1/-1;margin-top:4px}
+.dask{margin:0 24px 10px;padding:12px 14px;border-radius:8px;border:1px solid rgba(245,179,1,.4);background:rgba(245,179,1,.06);display:flex;flex-direction:column;gap:6px}
+.dask small{color:var(--sub);font-size:12px}
+.dask textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--bd2);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:13px;resize:vertical;outline:none}
+.dask .dbtns{margin-top:2px}
+/* 헤더: 메뉴·부서 전환이 늘어도 좁은 화면에서 글자가 꺾이지 않게 */
+.top .brand,.top .nav a,.top .src{white-space:nowrap}
+.top .cmd{width:auto;flex:0 1 300px;min-width:140px}
+@media (max-width:1280px){.top{gap:14px;padding:0 20px}.top .nav{gap:14px;margin-left:0}.top .brand span,.top .cmd kbd{display:none}.top .src{margin-right:0}}
+@media (max-width:1080px){.top .src:not(.live){display:none}}.doedit select{max-width:460px}

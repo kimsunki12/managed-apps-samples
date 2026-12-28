@@ -1,0 +1,554 @@
+{
+  "name": "shared_agentnode",
+  "id": "/providers/Microsoft.PowerApps/apis/shared_agentnode",
+  "type": "Microsoft.PowerApps/apis",
+  "properties": {
+    "displayName": "Agents",
+    "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5062/agentnode/icon.png",
+    "iconBrandColor": "#0066FF",
+    "apiEnvironment": "Shared",
+    "isCustomApi": false,
+    "blobUrisAreProxied": false,
+    "connectionParameters": {
+      "token": {
+        "type": "oauthSetting",
+        "oAuthSettings": {
+          "identityProvider": "aadcertificate",
+          "clientId": "4ad0a186-70fd-4cdd-8119-4c5accae98e9",
+          "clientAssertionType": "GlobalFederatedIdentityCredential",
+          "scopes": [
+            "CopilotStudio.AgentNodes.Invoke"
+          ],
+          "redirectMode": "GlobalPerConnector",
+          "redirectUrl": "https://global.consent.azure-apim.net/redirect/agentnode",
+          "properties": {
+            "IsFirstParty": "True",
+            "AzureActiveDirectoryResourceId": "https://api.powerplatform.com/",
+            "IsOnbehalfofLoginSupported": true,
+            "FederatedIdentityCredentials": {
+              "Issuer": "https://login.microsoftonline.com/{tenantId}/v2.0",
+              "Subject": "/eid1/c/pub/t/{tenantId}/a/k972yLpWjkypg7DpMYfrNA/4ad0a186-70fd-4cdd-8119-4c5accae98e9",
+              "Audience": "api://AzureADTokenExchange"
+            }
+          },
+          "customParameters": {
+            "ResourceUri": {
+              "value": "https://api.powerplatform.com/"
+            },
+            "loginUri": {
+              "value": "https://login.windows.net"
+            },
+            "LoginUriAAD": {
+              "value": "https://login.windows.net"
+            }
+          }
+        }
+      },
+      "token:TenantId": {
+        "type": "string",
+        "metadata": {
+          "sourceType": "AzureActiveDirectoryTenant"
+        },
+        "uiDefinition": {
+          "displayName": "Tenant",
+          "description": "The tenant ID of for the Microsoft Entra ID application",
+          "constraints": {
+            "required": "false",
+            "hidden": "true"
+          }
+        }
+      }
+    },
+    "swagger": {
+      "swagger": "2.0",
+      "info": {
+        "version": "1.1",
+        "title": "Agents",
+        "description": "Run an agent as part of a Workflow",
+        "x-ms-api-annotation": {
+          "status": "Production"
+        },
+        "contact": {
+          "name": "Microsoft",
+          "url": "https://support.microsoft.com"
+        }
+      },
+      "x-ms-connector-metadata": [
+        {
+          "propertyName": "Website",
+          "propertyValue": "https://support.microsoft.com"
+        },
+        {
+          "propertyName": "Privacy policy",
+          "propertyValue": "https://www.microsoft.com/en-us/privacy/privacystatement"
+        },
+        {
+          "propertyName": "Categories",
+          "propertyValue": "AI"
+        }
+      ],
+      "tags": [
+        {
+          "name": "InvokeAgent",
+          "description": "Run Agent related operations"
+        },
+        {
+          "name": "Invoke Agent",
+          "description": "Run agent related operations"
+        },
+        {
+          "name": "RunAgent",
+          "description": "Run Agent related operations"
+        },
+        {
+          "name": "Run Agent",
+          "description": "Run agent related operations"
+        }
+      ],
+      "schemes": [
+        "https"
+      ],
+      "host": "<ENV_ID>.environment.api.powerplatform.com",
+      "paths": {
+        "/{connectionId}/powerautomate/agentnodes/conversations": {
+          "post": {
+            "tags": [
+              "InvokeAgent",
+              "Invoke Agent",
+              "RunAgent",
+              "Run Agent"
+            ],
+            "responses": {
+              "201": {
+                "description": "Accepted",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "conversationId": {
+                      "type": "string",
+                      "x-ms-summary": "Conversation ID",
+                      "description": "Conversation ID that can be passed to a later agent action."
+                    },
+                    "result": {
+                      "type": "string",
+                      "x-ms-summary": "Agent Response"
+                    },
+                    "structuredOutput": {
+                      "type": "object",
+                      "x-ms-summary": "Output properties",
+                      "description": "Structured output extracted from the agent response.",
+                      "x-ms-dynamic-schema": {
+                        "operationId": "GetOutputSchema",
+                        "parameters": {
+                          "outputSchema": {
+                            "parameter": "outputSchema"
+                          }
+                        },
+                        "value-path": "outputSchema"
+                      },
+                      "x-ms-dynamic-properties": {
+                        "operationId": "GetOutputSchema",
+                        "parameters": {
+                          "body/outputSchema": {
+                            "parameterReference": "body/outputSchema"
+                          }
+                        },
+                        "itemValuePath": "outputSchema"
+                      }
+                    },
+                    "files": {
+                      "$ref": "#/definitions/AgentGeneratedFiles"
+                    }
+                  }
+                }
+              },
+              "default": {
+                "description": "Failed"
+              }
+            },
+            "operationId": "InvokeAgent",
+            "x-ms-retry-policy": {
+              "type": "none"
+            },
+            "summary": "Run an agent",
+            "description": "Runs the specified agent with the provided prompt and waits for the agent to complete before continuing.",
+            "x-ms-visibility": "important",
+            "parameters": [
+              {
+                "name": "connectionId",
+                "in": "path",
+                "required": true,
+                "x-ms-visibility": "internal",
+                "type": "string"
+              },
+              {
+                "name": "body",
+                "in": "body",
+                "required": true,
+                "x-ms-visibility": "important",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "agentId": {
+                      "type": "string",
+                      "x-ms-visibility": "important",
+                      "description": "Select an agent",
+                      "x-ms-summary": "Agent",
+                      "x-ms-dynamic-values": {
+                        "operationId": "ListAgents",
+                        "parameters": {},
+                        "value-collection": "agents",
+                        "value-path": "agentId",
+                        "value-title": "agentName"
+                      }
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "x-ms-visibility": "important",
+                      "description": "This message will be sent to the agent to start its run",
+                      "x-ms-summary": "Message"
+                    },
+                    "isHitlEscalationEnabled": {
+                      "type": "boolean",
+                      "x-ms-visibility": "important",
+                      "description": "When the agent isn't sure how to proceed, a request for input will be emailed to the connection owner.",
+                      "default": true,
+                      "x-ms-summary": "Request human assistance when unsure"
+                    },
+                    "hitlUsers": {
+                      "x-ms-visibility": "internal",
+                      "type": "string",
+                      "format": "email",
+                      "x-ms-dynamic-values": {
+                        "builtInOperation": "AadGraph.GetUsers",
+                        "value-path": "mail",
+                        "value-title": "displayName"
+                      },
+                      "description": "Human actors involved in the conversation",
+                      "x-ms-summary": "Human actors involved in the conversation"
+                    },
+                    "escalationKeyword": {
+                      "type": "string",
+                      "x-ms-visibility": "internal",
+                      "description": "A keyword that triggers human-in-the-loop escalation when encountered during the agent's run.",
+                      "x-ms-summary": "Escalation Keyword"
+                    },
+                    "outputSchema": {
+                      "type": "object",
+                      "x-ms-summary": "Output Properties Schema",
+                      "x-ms-visibility": "important",
+                      "description": "Specify a schema to structure the response and use output properties as dynamic content in the workflow. By default, the agent response is plain text."
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "agentId"
+                  ]
+                },
+                "x-ms-summary": "Execute Agent body",
+                "description": "Execute Agent body"
+              },
+              {
+                "name": "x-ms-conversation-id",
+                "in": "header",
+                "description": "Optional conversation ID from a previous agent action to continue the conversation.",
+                "required": false,
+                "x-ms-summary": "Conversation ID",
+                "x-ms-visibility": "internal",
+                "type": "string"
+              },
+              {
+                "name": "environmentId",
+                "in": "query",
+                "required": false,
+                "description": "Optional environment ID where the agent should run.",
+                "type": "string",
+                "x-ms-summary": "Environment ID",
+                "x-ms-visibility": "internal"
+              }
+            ],
+            "x-ms-api-annotation": {
+              "status": "Preview",
+              "family": "InvokeAgent",
+              "revision": 1
+            },
+            "externalDocs": {
+              "url": "https://docs.microsoft.com/connectors/agentnode/#run-an-agent"
+            }
+          }
+        },
+        "/{connectionId}/powerautomate/agentnodes/inline/conversations": {},
+        "/{connectionId}/powerautomate/agentnodes/inline/conversations/{conversationId}": {},
+        "/{connectionId}/copilotflows/agentnodes/invokeDefinition": {
+          "post": {
+            "tags": [
+              "InvokeAgent",
+              "Invoke Agent",
+              "Run Inline Agent"
+            ],
+            "responses": {
+              "200": {
+                "description": "Agent executed successfully",
+                "schema": {
+                  "$ref": "#/definitions/AgentNodeResult"
+                }
+              },
+              "default": {
+                "description": "Failed"
+              }
+            },
+            "operationId": "InvokeDefinition",
+            "x-ms-retry-policy": {
+              "type": "none"
+            },
+            "summary": "Run an inline agent definition",
+            "description": "Invoke an agent using an inline definition.",
+            "parameters": [
+              {
+                "name": "connectionId",
+                "in": "path",
+                "required": true,
+                "x-ms-visibility": "internal",
+                "type": "string"
+              },
+              {
+                "name": "body",
+                "in": "body",
+                "required": true,
+                "x-ms-visibility": "important",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "botDefinition": {
+                      "type": "string",
+                      "description": "Agent definition as a JSON string.",
+                      "x-ms-summary": "Agent Definition (Legacy)"
+                    },
+                    "definition": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "description": "Agent definition.",
+                      "x-ms-summary": "Agent Definition"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "User message to send to the agent",
+                      "x-ms-summary": "Message"
+                    },
+                    "files": {
+                      "type": "array",
+                      "x-ms-summary": "File attachments",
+                      "description": "List of named file attachments for the agent to consume.",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "content"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "x-ms-summary": "File name",
+                            "description": "Name of the file"
+                          },
+                          "content": {
+                            "type": "string",
+                            "format": "byte",
+                            "x-ms-summary": "File content",
+                            "description": "The binary file content."
+                          },
+                          "contentType": {
+                            "type": "string",
+                            "x-ms-summary": "File content type",
+                            "description": "The mime type of the file content."
+                          }
+                        }
+                      }
+                    },
+                    "locale": {
+                      "type": "string",
+                      "description": "BCP-47 locale (e.g., en-US)",
+                      "x-ms-summary": "Locale",
+                      "default": "en-US",
+                      "x-ms-visibility": "advanced"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "x-ms-summary": "Invoke Definition body",
+                "description": "Invoke Definition body"
+              },
+              {
+                "name": "x-ms-conversation-id",
+                "in": "header",
+                "description": "Optional conversation ID from a previous agent action to continue the conversation.",
+                "required": false,
+                "x-ms-summary": "Conversation ID",
+                "x-ms-visibility": "internal",
+                "type": "string"
+              },
+              {
+                "name": "environmentId",
+                "in": "query",
+                "required": false,
+                "description": "Optional environment ID where the agent should run.",
+                "type": "string",
+                "x-ms-summary": "Environment ID",
+                "x-ms-visibility": "internal"
+              }
+            ],
+            "x-ms-api-annotation": {
+              "status": "Preview",
+              "family": "InvokeDefinition",
+              "revision": 1
+            },
+            "externalDocs": {
+              "url": "https://docs.microsoft.com/connectors/agentnode/#run-an-inline-agent-definition"
+            }
+          }
+        },
+        "/{connectionId}/powerautomate/agentnodes/inline/models": {}
+      },
+      "definitions": {
+        "AgentGeneratedFile": {
+          "type": "object",
+          "x-ms-content-hint": "FILE",
+          "required": [
+            "name",
+            "contentBytes"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "x-ms-summary": "File name",
+              "description": "Name of the generated file."
+            },
+            "contentType": {
+              "type": "string",
+              "x-ms-summary": "File content type",
+              "description": "MIME type of the generated file."
+            },
+            "contentBytes": {
+              "type": "string",
+              "format": "byte",
+              "x-ms-summary": "File content",
+              "description": "Binary content of the generated file."
+            }
+          }
+        },
+        "AgentGeneratedFiles": {
+          "type": "array",
+          "x-ms-summary": "Generated files",
+          "description": "Ordered files generated by the agent during this run.",
+          "items": {
+            "$ref": "#/definitions/AgentGeneratedFile"
+          }
+        },
+        "AgentNodeResult": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "conversationId": {
+              "type": "string",
+              "x-ms-summary": "Conversation ID",
+              "description": "Conversation ID that can be passed to a later agent action."
+            },
+            "message": {
+              "type": "string",
+              "description": "Text returned by the agent."
+            },
+            "structuredOutput": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "Structured output returned by the agent."
+            },
+            "activities": {
+              "type": "array",
+              "description": "Raw activities returned by the agent runtime.",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "files": {
+              "$ref": "#/definitions/AgentGeneratedFiles"
+            }
+          }
+        },
+        "ListAgentsResponse": {
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "moreRecords": {
+              "type": "boolean",
+              "example": false
+            }
+          }
+        },
+        "ListInlineAgentModelsResponse": {
+          "type": "object",
+          "properties": {
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "modelId": {
+                    "type": "string"
+                  },
+                  "modelName": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "x-ms-capabilities": {
+        "testConnection": {
+          "operationId": "TestConnection",
+          "parameters": {}
+        }
+      },
+      "externalDocs": {
+        "url": "https://docs.microsoft.com/connectors/agentnode"
+      },
+      "basePath": "/connectors/runtime/invoke/scalegroups/usa002/shards/00/apis/agentnode/connections/"
+    },
+    "runtimeUrls": [
+      "https://<ENV_ID>.environment.api.powerplatform.com/connectors/runtime/invoke/scalegroups/usa002/shards/00/apis/agentnode/connections/"
+    ],
+    "primaryRuntimeUrl": "https://<ENV_ID>.environment.api.powerplatform.com/connectors/runtime/invoke/scalegroups/usa002/shards/00/apis/agentnode/connections/",
+    "doNotUseApiHubNetRuntimeUrl": "https://<ENV_ID>.00.common.usa002.azure-apihub.net/apim/agentnode",
+    "metadata": {
+      "source": "marketplace",
+      "brandColor": "#0066FF",
+      "allowSharing": false,
+      "hideKey": "AgentNodeHideKey",
+      "useNewApimVersion": "true",
+      "version": {
+        "previous": "releases/v1.0.1826\\1.0.1826.4868",
+        "current": "releases/v1.0.1831\\1.0.1831.5062"
+      }
+    },
+    "capabilities": [
+      "actions"
+    ],
+    "interfaces": {},
+    "description": "Run an agent as part of a Workflow",
+    "createdTime": "2026-02-11T18:14:25.4613076Z",
+    "changedTime": "2026-10-02T11:45:42.4477996Z",
+    "releaseTag": "Production",
+    "tier": "Standard",
+    "publisher": "Microsoft",
+    "rateLimit": 0,
+    "apiVersion": "None"
+  }
+}

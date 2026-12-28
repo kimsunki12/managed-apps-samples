@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FinOps Collector · How the agent flow works</title>
+<style>
+  :root { --navy:#051C2C; --blue:#2251FF; --text:#313131; --sub:#6E7376; --line:#C9CED2; --bg:#F3F5F6; --pale:#EAF0FF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--text); font-family:"Segoe UI","Malgun Gothic",sans-serif; }
+  .page { max-width:1280px; margin:0 auto; padding:28px 32px 40px; }
+  .tracker { font-size:12px; color:var(--sub); letter-spacing:.02em; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .tracker a { color:var(--blue); }
+  h1 { font-size:24px; color:var(--navy); margin:14px 0 4px; line-height:1.35; }
+  .lead { font-size:13px; color:var(--sub); margin:0 0 18px; line-height:1.55; }
+  h2 { font-size:17px; color:var(--navy); margin:30px 0 10px; padding-left:10px; border-left:4px solid var(--navy); line-height:1.4; }
+  .roles { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  .role { border:1px solid var(--line); border-top:4px solid var(--navy); padding:12px 14px; background:#fff; }
+  .role b { display:block; font-size:15px; color:var(--navy); margin-bottom:4px; }
+  .role span { font-size:13px; line-height:1.55; }
+  .note { font-size:12.5px; color:var(--sub); margin-top:8px; line-height:1.6; }
+  svg text { font-family:"Segoe UI","Malgun Gothic",sans-serif; }
+  .rounds { display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:8px; }
+  .rd { border:1px solid var(--line); background:#fff; display:flex; flex-direction:column; min-width:0; }
+  .rd .hd { background:var(--navy); color:#fff; padding:7px 9px; font-size:13px; font-weight:600; }
+  .rd.w .hd { background:var(--blue); }
+  .rd.d .hd { background:#6E7376; }
+  .rd .bd { padding:9px; font-size:12px; line-height:1.5; flex:1; overflow-wrap:anywhere; }
+  .rd .bd .k { color:var(--sub); font-size:11px; margin-top:6px; }
+  .rd .bd ul { margin:2px 0 0; padding-left:14px; }
+  .rd .bd li { margin-bottom:2px; }
+  .rd .bd .dep { color:var(--sub); }
+  .rd .ft { border-top:1px solid var(--line); padding:7px 9px; font-size:12px; background:var(--bg); }
+  .rd .ft b { color:var(--navy); font-size:15px; }
+  .bar { height:6px; background:#DDE3E7; margin-top:5px; }
+  .bar i { display:block; height:6px; background:var(--navy); }
+  .trim { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px; align-items:stretch; }
+  .diagram { overflow-x:auto; }
+  .diagram svg { display:block; max-width:960px; margin:0 auto; }
+  .box { border:1px solid var(--line); padding:12px 14px; font-size:13px; line-height:1.6; }
+  .box h3 { margin:0 0 6px; font-size:14.5px; color:var(--navy); }
+  .map td:first-child { white-space:nowrap; }
+  .map .ko { color:var(--sub); }
+  .box ul { margin:0; padding-left:16px; }
+  pre { margin:4px 0 0; background:var(--bg); border:1px solid var(--line); padding:8px 10px; font-size:11.5px; line-height:1.45; white-space:pre-wrap; word-break:break-all; font-family:Consolas,"Malgun Gothic",monospace; }
+  pre.after { background:var(--pale); border-color:var(--blue); }
+  .arrow { text-align:center; color:var(--blue); font-weight:700; font-size:13px; margin:6px 0; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; margin-top:4px; }
+  th, td { border-bottom:1px solid var(--line); padding:5px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--sub); font-weight:600; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  code { font-family:Consolas,monospace; font-size:.95em; }
+  .em { color:var(--blue); font-weight:700; }
+  .src { font-size:11.5px; color:var(--sub); margin-top:26px; border-top:1px solid var(--line); padding-top:8px; line-height:1.6; }
+  .src a { color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="tracker">FinOps Collector · How the agent flow works · Based on a manual run in a small test tenant (02:58 UTC) · Full text: <a href="collector-workflow.md">collector-workflow.md</a></div>
+<h1>The script decides which APIs to call; the HTTP node calls them and adds the responses to the store. This repeats until the script says done.</h1>
+<p class="lead">There is one script, and every round runs the same code. The only thing that changes between rounds is the set of responses in the store, and that is why the script's answer changes.</p>
+
+<h2>1. Overall structure: three steps, repeated until done</h2>
+<div class="diagram"><svg viewBox="0 0 960 520" width="100%" role="img" aria-label="Overall structure of the agent flow">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#051C2C"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2251FF"/></marker>
+  </defs>
+
+  <!-- Input -->
+  <text x="20" y="28" font-size="12.5" fill="#6E7376">Daily 06:00 UTC · after tokens</text>
+  <rect id="b-input" x="20" y="40" width="190" height="90" fill="#F3F5F6" stroke="#C9CED2"/>
+  <text data-box="b-input" x="37.5" y="72" font-size="18" font-weight="700" fill="#051C2C">Input</text>
+  <text data-box="b-input" x="37.5" y="97" font-size="14" fill="#313131">Today's date · period</text>
+  <text data-box="b-input" x="37.5" y="117" font-size="14" fill="#313131">Site URL</text>
+  <line x1="210" y1="85" x2="307" y2="85" stroke="#051C2C" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- ① Script -->
+  <rect id="b-script" x="310" y="25" width="340" height="130" fill="#051C2C"/>
+  <text data-box="b-script" x="330" y="58" font-size="20" font-weight="700" fill="#fff">① Run script</text>
+  <text data-box="b-script" x="330" y="86" font-size="16" font-weight="700" fill="#9FB4FF">Decides what to call</text>
+  <text data-box="b-script" x="330" y="112" font-size="14" fill="#fff">Data not in the store → list of APIs</text>
+  <text data-box="b-script" x="330" y="136" font-size="14" fill="#fff">All in → calculate → SharePoint writes</text>
+
+  <!-- Check result -->
+  <line x1="650" y1="85" x2="757" y2="85" stroke="#051C2C" stroke-width="2" marker-end="url(#a)"/>
+  <text x="703" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">done</text>
+  <text x="703" y="106" text-anchor="middle" font-size="12.5" fill="#6E7376">no more calls</text>
+  <rect id="b-check" x="760" y="40" width="180" height="90" fill="#F3F5F6" stroke="#C9CED2"/>
+  <text data-box="b-check" x="778" y="72" font-size="18" font-weight="700" fill="#051C2C">Check result</text>
+  <text data-box="b-check" x="778" y="97" font-size="14" fill="#313131">done → success</text>
+  <text data-box="b-check" x="778" y="117" font-size="14" fill="#313131">otherwise → fail</text>
+
+  <!-- ① → ② -->
+  <path d="M600,157 C640,260 750,250 750,346" fill="none" stroke="#051C2C" stroke-width="2" marker-end="url(#a)"/>
+  <text x="765" y="250" font-size="15" font-weight="700" fill="#051C2C">List of calls</text>
+  <text x="765" y="270" font-size="13" fill="#6E7376">(needs)</text>
+
+  <!-- ② HTTP call -->
+  <rect id="b-http" x="580" y="350" width="340" height="160" fill="#fff" stroke="#051C2C" stroke-width="2"/>
+  <text data-box="b-http" x="600" y="384" font-size="20" font-weight="700" fill="#051C2C">② HTTP call</text>
+  <text data-box="b-http" x="600" y="412" font-size="16" font-weight="700" fill="#2251FF">Calls the APIs in the list</text>
+  <text data-box="b-http" x="600" y="438" font-size="14" fill="#313131">Request loop · page loop <tspan fill="#6E7376">(figure 2)</tspan></text>
+  <rect id="b-trim" x="598" y="455" width="304" height="40" fill="#EAF0FF" stroke="#2251FF"/>
+  <text data-box="b-trim" x="612" y="480" font-size="13.5" fill="#2251FF">Trim: successful writes keep id · status</text>
+
+  <!-- ② → ③ -->
+  <line x1="578" y1="430" x2="384" y2="430" stroke="#051C2C" stroke-width="2" marker-end="url(#a)"/>
+  <text x="481" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#051C2C">responses</text>
+
+  <!-- ③ Store -->
+  <path d="M40,362 V492 A170,18 0 0 0 380,492 V362" fill="#EAF0FF" stroke="#2251FF" stroke-width="2"/>
+  <ellipse cx="210" cy="362" rx="170" ry="18" fill="#fff" stroke="#2251FF" stroke-width="2"/>
+  <rect id="b-store" x="40" y="380" width="340" height="112" fill="none" stroke="none"/>
+  <text data-box="b-store" x="210" y="412" text-anchor="middle" font-size="20" font-weight="700" fill="#2251FF">③ Store: responses</text>
+  <text data-box="b-store" x="210" y="440" text-anchor="middle" font-size="16" font-weight="700" fill="#051C2C">Kept and added to, never cleared</text>
+  <text data-box="b-store" x="210" y="466" text-anchor="middle" font-size="14" fill="#6E7376">02:58 UTC run: 8 → 20 → 62 → 63 → 64 → 65</text>
+
+  <!-- ③ → ① -->
+  <path d="M210,342 C210,250 330,250 360,159" fill="none" stroke="#2251FF" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#ab)"/>
+  <text x="222" y="245" text-anchor="end" font-size="15" font-weight="700" fill="#2251FF">Passes the whole store</text>
+  <text x="222" y="265" text-anchor="end" font-size="13" fill="#6E7376">(next round)</text>
+
+  <!-- Centre: the loop -->
+  <text x="480" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#051C2C">↻ Collect loop</text>
+  <text x="480" y="284" text-anchor="middle" font-size="14" fill="#6E7376">repeats while status = needs</text>
+  <text x="480" y="306" text-anchor="middle" font-size="14" fill="#6E7376">1 round = 1 script run + many API calls</text>
+</svg></div>
+
+<div class="box" style="margin-top:12px">
+  <h3>Figure vs. the actual Workflow nodes (Korean node names in parentheses)</h3>
+  <table class="map">
+    <tr><th>Figure</th><th>Actual nodes</th><th>What it does</th></tr>
+    <tr><td>Input</td><td>Recurrence · Initialize variables <span class="ko">(변수 만들기)</span> · 4 token steps <span class="ko">(토큰 T1 · T2 · Graph · ARM)</span> · Input <span class="ko">(입력)</span></td><td>Starts daily at 06:00 UTC (adjust to your region), gets the tokens, sets the dates and the site URL</td></tr>
+    <tr><td><b>① Run script</b></td><td>Run script <span class="ko">(스크립트 실행)</span> · Read result <span class="ko">(결과 읽기)</span></td><td>Returns the list of APIs to call (needs), or done</td></tr>
+    <tr><td><b>② HTTP call</b></td><td>Request loop <span class="ko">(요청 반복)</span> · Page loop <span class="ko">(페이지 반복)</span> · HTTP call <span class="ko">(HTTP 호출)</span> · Trim responses <span class="ko">(응답 줄이기)</span></td><td>Calls the list one by one, each to its last page</td></tr>
+    <tr><td><b>③ Store</b></td><td>Keep response <span class="ko">(응답 담기)</span>, variable <code>responses</code></td><td>Keeps the responses and passes them to the script in the next round</td></tr>
+    <tr><td>↻ Collect loop</td><td>Collect loop <span class="ko">(수집 반복)</span></td><td>Repeats while status = needs (at most 60 rounds)</td></tr>
+    <tr><td>Check result</td><td>Check result <span class="ko">(결과 확인)</span></td><td>Ends the run as a success if done, otherwise as a failure</td></tr>
+  </table>
+</div>
+<p class="note">Why the script comes before the HTTP call: the Workflow does not know in advance which APIs to call, or how many times. Which APIs are needed depends on earlier responses (for example, the groups of a policy can only be asked for once the policy ID is known). So the script makes the list first, and the HTTP node calls what is on it. In the first round the store is empty, so the script asks for its 8 default requests.</p>
+
+<h2>2. Inside the HTTP call: the request loop takes the list one by one; the page loop gets one request's result to the end</h2>
+<div class="diagram"><svg viewBox="0 0 960 600" width="100%" role="img" aria-label="Request loop and page loop">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#051C2C"/></marker>
+    <marker id="ab2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2251FF"/></marker>
+  </defs>
+
+  <!-- Request list -->
+  <text x="20" y="28" font-size="12.5" fill="#6E7376">① List from the script (round 1: 8)</text>
+  <rect x="20" y="40" width="190" height="275" fill="#fff" stroke="#051C2C"/>
+  <rect id="b-listhd" x="20" y="40" width="190" height="34" fill="#051C2C"/>
+  <text data-box="b-listhd" x="34" y="62" font-size="14" font-weight="700" fill="#fff">Request list (needs)</text>
+  <rect id="b-r1" x="30" y="82" width="170" height="24" fill="#EAF0FF" stroke="#2251FF" stroke-width="1.5"/>
+  <text data-box="b-r1" x="40" y="99" font-size="12.5" font-weight="700" fill="#2251FF">Req 1 · User count</text>
+  <rect id="b-r2" x="30" y="110" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r2" x="40" y="127" font-size="12.5" fill="#313131">Req 2 · Usage · day 1</text>
+  <rect id="b-r3" x="30" y="138" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r3" x="40" y="155" font-size="12.5" fill="#313131">Req 3 · Usage · day 2</text>
+  <rect id="b-r4" x="30" y="166" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r4" x="40" y="183" font-size="12.5" fill="#313131">Req 4 · Spending policies</text>
+  <rect id="b-r5" x="30" y="194" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r5" x="40" y="211" font-size="12.5" fill="#313131">Req 5 · Subscriptions</text>
+  <rect id="b-r6" x="30" y="222" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r6" x="40" y="239" font-size="12.5" fill="#313131">Req 6 · Prices</text>
+  <rect id="b-r7" x="30" y="250" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r7" x="40" y="267" font-size="12.5" fill="#313131">Req 7 · Reservations</text>
+  <rect id="b-r8" x="30" y="278" width="170" height="24" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-r8" x="40" y="295" font-size="12.5" fill="#313131">Req 8 · Site ID</text>
+
+  <!-- Request loop (outer) -->
+  <text x="290" y="28" font-size="12.5" fill="#6E7376">② Inside the HTTP call</text>
+  <rect id="b-reqloop" x="290" y="40" width="650" height="275" fill="#F7F8F9" stroke="#051C2C" stroke-width="2"/>
+  <text data-box="b-reqloop" x="310" y="68" font-size="18" font-weight="700" fill="#051C2C">Request loop</text>
+  <text data-box="b-reqloop" x="436" y="68" font-size="13.5" fill="#6E7376">Takes one request at a time · ends at the end of the list</text>
+
+  <!-- Page loop (inner) -->
+  <rect id="b-pageloop" x="310" y="85" width="610" height="210" fill="#fff" stroke="#2251FF" stroke-width="2"/>
+  <text data-box="b-pageloop" x="330" y="113" font-size="17" font-weight="700" fill="#2251FF">Page loop</text>
+  <text data-box="b-pageloop" x="424" y="113" font-size="13.5" fill="#6E7376">Gets that request's result up to the last page · max 100</text>
+
+  <rect id="b-call" x="330" y="130" width="180" height="70" fill="#fff" stroke="#051C2C" stroke-width="1.5"/>
+  <text data-box="b-call" x="345" y="155" font-size="16" font-weight="700" fill="#051C2C">HTTP call</text>
+  <text data-box="b-call" x="345" y="175" font-size="12.5" fill="#313131">Calls the API once</text>
+  <text data-box="b-call" x="345" y="192" font-size="12.5" fill="#6E7376">URL: url or nextLink</text>
+
+  <rect id="b-trim2" x="540" y="130" width="160" height="70" fill="#EAF0FF" stroke="#2251FF" stroke-width="1.5"/>
+  <text data-box="b-trim2" x="555" y="155" font-size="16" font-weight="700" fill="#2251FF">Trim responses</text>
+  <text data-box="b-trim2" x="555" y="175" font-size="12.5" fill="#313131">Successful writes only:</text>
+  <text data-box="b-trim2" x="555" y="192" font-size="12.5" fill="#6E7376">cut to id · status</text>
+
+  <rect id="b-keep" x="730" y="130" width="170" height="70" fill="#fff" stroke="#051C2C" stroke-width="1.5"/>
+  <text data-box="b-keep" x="745" y="155" font-size="16" font-weight="700" fill="#051C2C">Keep response</text>
+  <text data-box="b-keep" x="745" y="175" font-size="12.5" fill="#313131">Adds 1 entry to store</text>
+  <text data-box="b-keep" x="745" y="192" font-size="12.5" fill="#6E7376">Saves next page URL</text>
+
+  <line x1="510" y1="165" x2="537" y2="165" stroke="#051C2C" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="700" y1="165" x2="727" y2="165" stroke="#051C2C" stroke-width="2" marker-end="url(#a2)"/>
+
+  <path d="M815,200 V238 H420 V203" fill="none" stroke="#2251FF" stroke-width="2" marker-end="url(#ab2)"/>
+  <text x="617" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#2251FF">If there is a next page URL → call that URL again</text>
+  <text x="617" y="281" text-anchor="middle" font-size="12.5" fill="#6E7376">If not, the page loop ends → the request loop takes the next request</text>
+
+  <!-- List ↔ loop -->
+  <line x1="210" y1="165" x2="327" y2="165" stroke="#051C2C" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="250" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#051C2C">take one</text>
+  <line x1="310" y1="285" x2="213" y2="285" stroke="#051C2C" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a2)"/>
+  <text x="250" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#051C2C">next one</text>
+
+  <!-- Example order -->
+  <line x1="20" y1="338" x2="940" y2="338" stroke="#C9CED2"/>
+  <text x="20" y="364" font-size="16" font-weight="700" fill="#051C2C">Example order: only request 2 has 3 pages of results</text>
+  <text x="20" y="386" font-size="13" fill="#6E7376">One cell = 1 HTTP call = 1 entry in the store · in the 02:58 UTC run every request had only 1 page</text>
+
+  <text x="20" y="410" font-size="13" font-weight="700" fill="#051C2C">Req 1 · User count</text>
+  <text x="160" y="410" font-size="13" font-weight="700" fill="#2251FF">Req 2 · Usage (many results)</text>
+  <text x="546" y="410" font-size="13" font-weight="700" fill="#051C2C">Req 3 · Spending policies</text>
+  <rect x="20" y="420" width="104" height="50" fill="#F3F5F6" stroke="#C9CED2"/><text x="72" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Page 1</text><text x="72" y="460" text-anchor="middle" font-size="12" fill="#6E7376">call url</text>
+  <rect x="160" y="420" width="104" height="50" fill="#EAF0FF" stroke="#2251FF"/><text x="212" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Page 1</text><text x="212" y="460" text-anchor="middle" font-size="12" fill="#6E7376">call url</text>
+  <rect x="284" y="420" width="104" height="50" fill="#EAF0FF" stroke="#2251FF"/><text x="336" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Page 2</text><text x="336" y="460" text-anchor="middle" font-size="12" fill="#6E7376">call nextLink</text>
+  <rect x="408" y="420" width="104" height="50" fill="#EAF0FF" stroke="#2251FF"/><text x="460" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Page 3</text><text x="460" y="460" text-anchor="middle" font-size="12" fill="#6E7376">call nextLink</text>
+  <rect x="546" y="420" width="104" height="50" fill="#F3F5F6" stroke="#C9CED2"/><text x="598" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Page 1</text><text x="598" y="460" text-anchor="middle" font-size="12" fill="#6E7376">call url</text>
+  <line x1="264" y1="445" x2="282" y2="445" stroke="#2251FF" stroke-width="2" marker-end="url(#ab2)"/>
+  <line x1="388" y1="445" x2="406" y2="445" stroke="#2251FF" stroke-width="2" marker-end="url(#ab2)"/>
+  <text x="690" y="451" font-size="16" font-weight="700" fill="#6E7376">⋯ up to request 8</text>
+  <text x="72" y="486" text-anchor="middle" font-size="12" fill="#6E7376">no next URL</text>
+  <text x="212" y="486" text-anchor="middle" font-size="12" fill="#2251FF">has nextLink</text>
+  <text x="336" y="486" text-anchor="middle" font-size="12" fill="#2251FF">has nextLink</text>
+  <text x="460" y="486" text-anchor="middle" font-size="12" fill="#2251FF">no next URL → end</text>
+  <text x="598" y="486" text-anchor="middle" font-size="12" fill="#6E7376">no next URL</text>
+
+  <path d="M160,498 V506 H512 V498" fill="none" stroke="#2251FF" stroke-width="2"/>
+  <text x="336" y="528" text-anchor="middle" font-size="14" font-weight="700" fill="#2251FF">Page loop: pages 1 → 2 → 3 of the same request</text>
+  <path d="M20,546 V554 H800 V546" fill="none" stroke="#051C2C" stroke-width="2"/>
+  <text x="410" y="578" text-anchor="middle" font-size="14" font-weight="700" fill="#051C2C">Request loop: request 1 → 2 → 3 → … → 8 (to the end of the list)</text>
+</svg></div>
+
+<div class="box" style="margin-top:12px">
+  <h3>The three loops compared</h3>
+  <table class="map">
+    <tr><th>Loop</th><th>One pass does</th><th>Stops when</th><th>Limit</th><th>Actual setting</th></tr>
+    <tr><td>Collect loop <span class="ko">(수집 반복)</span></td><td>1 script run + the request list</td><td>status is not needs</td><td>60 rounds · 3 hours</td><td>Do until</td></tr>
+    <tr><td><b>Request loop</b> <span class="ko">(요청 반복)</span></td><td>Handles 1 request</td><td>End of the list (skipped if the list is empty)</td><td>Length of the list</td><td>Apply to each <code>out.needs</code> (one at a time)</td></tr>
+    <tr><td><b>Page loop</b> <span class="ko">(페이지 반복)</span></td><td>1 HTTP call + 1 entry in the store</td><td>No next page URL</td><td>100 passes · 1 hour</td><td>Do until <code>pageUrl</code> is empty</td></tr>
+  </table>
+</div>
+<p class="note">Next page URL: Graph usage and SharePoint rows use <code>@odata.nextLink</code> (GET); Azure cost uses <code>properties.nextLink</code> and POSTs the same body again; site, writes and user count are called once. If the first usage call returns 400, the one extra call to <code>fallbackUrl</code> is also made inside the page loop. 429 retries are not done by the two loops but by the HTTP call node's own retry setting.</p>
+
+<h2>3. What a "next page" is: when a result is large, the server sends it in parts and adds the address of the rest</h2>
+<div class="diagram"><svg viewBox="0 0 960 470" width="100%" role="img" aria-label="What a next page is">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#051C2C"/></marker>
+    <marker id="ab3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2251FF"/></marker>
+  </defs>
+  <text x="130" y="37.5" font-size="13" fill="#6E7376">Example: reading existing SharePoint rows · assume 2,400 rows this month · at most 999 rows per call ($top=999)</text>
+  <text x="20" y="66" font-size="14" font-weight="700" fill="#051C2C">Full result</text>
+  <text x="20" y="82" font-size="12" fill="#6E7376">(2,400 rows)</text>
+  <rect id="b-p1" x="130" y="50" width="333" height="36" fill="#051C2C"/>
+  <rect id="b-p2" x="463" y="50" width="333" height="36" fill="#2251FF"/>
+  <rect id="b-p3" x="796" y="50" width="134" height="36" fill="#BFD0FF"/>
+  <text data-box="b-p1" x="296" y="73" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Page 1 · rows 1–999</text>
+  <text data-box="b-p2" x="629" y="73" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Page 2 · rows 1,000–1,998</text>
+  <text data-box="b-p3" x="863" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#051C2C">Page 3 · 402 rows</text>
+
+  <text x="20" y="144" font-size="14" font-weight="700" fill="#051C2C">1st call</text>
+  <text x="20" y="164" font-size="12.5" font-weight="700" fill="#051C2C">→ page 1</text>
+  <rect id="b-q1" x="130" y="110" width="350" height="78" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-q1" x="144" y="132" font-size="12" fill="#6E7376">Request URL (GET)</text>
+  <text data-box="b-q1" x="144" y="156" font-size="13" font-family="Consolas,monospace" fill="#313131">…/items?$top=999&amp;$filter=…</text>
+  <text data-box="b-q1" x="144" y="177" font-size="12" fill="#6E7376">First URL (the url from the script)</text>
+  <line x1="480" y1="149" x2="517" y2="149" stroke="#051C2C" stroke-width="2" marker-end="url(#a3)"/>
+  <rect id="b-s1" x="520" y="110" width="410" height="78" fill="#F3F5F6" stroke="#C9CED2"/>
+  <text data-box="b-s1" x="534" y="132" font-size="12" fill="#6E7376">Response</text>
+  <text data-box="b-s1" x="534" y="156" font-size="13" font-family="Consolas,monospace" fill="#313131">value: [row 1 … row 999]</text>
+  <text data-box="b-s1" x="534" y="177" font-size="13" font-family="Consolas,monospace" font-weight="700" fill="#2251FF">@odata.nextLink: …&amp;$skiptoken=①</text>
+  <path d="M700,189 C700,208 305,200 305,217" fill="none" stroke="#2251FF" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ab3)"/>
+
+  <text x="20" y="254" font-size="14" font-weight="700" fill="#051C2C">2nd call</text>
+  <text x="20" y="274" font-size="12.5" font-weight="700" fill="#2251FF">→ page 2</text>
+  <rect id="b-q2" x="130" y="220" width="350" height="78" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-q2" x="144" y="242" font-size="12" fill="#6E7376">Request URL (GET)</text>
+  <text data-box="b-q2" x="144" y="266" font-size="13" font-family="Consolas,monospace" fill="#313131">…/items?$top=999&amp;$skiptoken=①</text>
+  <text data-box="b-q2" x="144" y="287" font-size="12" fill="#2251FF">= the 1st response's nextLink, as is</text>
+  <line x1="480" y1="259" x2="517" y2="259" stroke="#051C2C" stroke-width="2" marker-end="url(#a3)"/>
+  <rect id="b-s2" x="520" y="220" width="410" height="78" fill="#F3F5F6" stroke="#C9CED2"/>
+  <text data-box="b-s2" x="534" y="242" font-size="12" fill="#6E7376">Response</text>
+  <text data-box="b-s2" x="534" y="266" font-size="13" font-family="Consolas,monospace" fill="#313131">value: [row 1,000 … row 1,998]</text>
+  <text data-box="b-s2" x="534" y="287" font-size="13" font-family="Consolas,monospace" font-weight="700" fill="#2251FF">@odata.nextLink: …&amp;$skiptoken=②</text>
+  <path d="M700,299 C700,318 305,310 305,327" fill="none" stroke="#2251FF" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ab3)"/>
+
+  <text x="20" y="364" font-size="14" font-weight="700" fill="#051C2C">3rd call</text>
+  <text x="20" y="384" font-size="12.5" font-weight="700" fill="#2251FF">→ page 3</text>
+  <rect id="b-q3" x="130" y="330" width="350" height="78" fill="#fff" stroke="#C9CED2"/>
+  <text data-box="b-q3" x="144" y="352" font-size="12" fill="#6E7376">Request URL (GET)</text>
+  <text data-box="b-q3" x="144" y="376" font-size="13" font-family="Consolas,monospace" fill="#313131">…/items?$top=999&amp;$skiptoken=②</text>
+  <text data-box="b-q3" x="144" y="397" font-size="12" fill="#2251FF">= the 2nd response's nextLink, as is</text>
+  <line x1="480" y1="369" x2="517" y2="369" stroke="#051C2C" stroke-width="2" marker-end="url(#a3)"/>
+  <rect id="b-s3" x="520" y="330" width="410" height="78" fill="#F3F5F6" stroke="#C9CED2"/>
+  <text data-box="b-s3" x="534" y="352" font-size="12" fill="#6E7376">Response</text>
+  <text data-box="b-s3" x="534" y="376" font-size="13" font-family="Consolas,monospace" fill="#313131">value: [row 1,999 … row 2,400]</text>
+  <text data-box="b-s3" x="534" y="397" font-size="13" font-weight="700" fill="#051C2C">No nextLink → the page loop ends</text>
+
+  <text x="20" y="444" font-size="13" fill="#6E7376"><tspan font-weight="700" fill="#051C2C">skiptoken</tspan> = a marker the server uses to note how far it has sent.</text>
+  <text x="20" y="462" font-size="13" fill="#6E7376">The Workflow never builds page URLs itself; it calls the nextLink it received, as is.</text>
+</svg></div>
+
+<h3 style="font-size:15px;color:#051C2C;margin:18px 0 8px">Why the server sends the result in parts instead of all at once</h3>
+<div class="roles">
+  <div class="role"><b>① The server caps how much it sends at once</b><span>The API server (Microsoft Graph, Azure) splits the result, not us. If a result has tens of thousands of items, building and sending it in one go would tie the server up for a long time and slow down other requests to the same server. So each server sets a maximum number of items per response. We ask for as many as possible with <code>$top=999</code>, but we cannot get more than the server's cap.</span></div>
+  <div class="role"><b>② A very large response is more likely to break</b><span>The bigger a response, the longer it takes to send, and the more likely a timeout or a dropped connection becomes. The receiving Workflow HTTP node also has limits on how large and how long a response can be. Smaller parts keep each call short and stable.</span></div>
+  <div class="role"><b>③ If a call fails, only that page is fetched again</b><span>If page 2 gets a 429, the HTTP node retries only the page-2 call. Page 1 is already in the store, so nothing has to be fetched again from the start.</span></div>
+</div>
+
+<div class="box" style="margin-top:12px">
+  <h3>Page size and next-page link for each of our requests</h3>
+  <table class="map">
+    <tr><th>Request</th><th>One page</th><th>Where the next page URL is</th></tr>
+    <tr><td>Existing SharePoint rows</td><td>Up to 999 rows (<code>$top=999</code>)</td><td><code>@odata.nextLink</code> → GET</td></tr>
+    <tr><td>Group members</td><td>Up to 999 users (<code>$top=999</code>)</td><td><code>@odata.nextLink</code> → GET</td></tr>
+    <tr><td>Copilot usage</td><td>Set by the server</td><td><code>@odata.nextLink</code> → GET</td></tr>
+    <tr><td>Azure cost</td><td>Set by the server</td><td><code>properties.nextLink</code> → POST with the same body</td></tr>
+    <tr><td>Prices</td><td>Set by the server</td><td><code>NextPageLink</code> → GET</td></tr>
+    <tr><td>Site · user count · writes</td><td>Nothing to split</td><td>Called once (<code>paging = none</code>)</td></tr>
+  </table>
+</div>
+<p class="note">The test tenant has 35 users and only tens of list rows, so every result fits in one page. In both the 02:58 UTC and the 06:00 UTC runs, the page loop ran only once per request. In a tenant with thousands of users, existing rows and group members over 999 will come in several pages, and usage may be split too.</p>
+
+<h2>4. The 7 rounds of the 02:58 UTC run: what the script asked for in each round, and the store</h2>
+<div class="rounds">
+  <div class="rd"><div class="hd">Round 1 · read</div><div class="bd">
+    <div class="k">Store is empty → default requests</div>
+    <ul><li>User count</li><li>Usage, last 2 days (2)</li><li>Spending policies</li><li>Azure subscriptions</li><li>Prices · reservations</li><li>Site ID</li></ul>
+    <div class="k">Script input 0.7 KB</div></div>
+    <div class="ft">HTTP <b>8</b> → store 8<div class="bar"><i style="width:12%"></i></div></div></div>
+
+  <div class="rd"><div class="hd">Round 2 · read</div><div class="bd">
+    <div class="k">Asks for what round 1 revealed</div>
+    <ul><li>List IDs (1)<br><span class="dep">← site ID</span></li><li>Groups per policy (3)<br><span class="dep">← policy list</span></li><li>Cost queries (8)<br><span class="dep">← subscription list</span></li></ul>
+    <div class="k">Script input 96 KB</div></div>
+    <div class="ft">HTTP <b>12</b> → store 20<div class="bar"><i style="width:31%"></i></div></div></div>
+
+  <div class="rd"><div class="hd">Round 3 · read</div><div class="bd">
+    <div class="k">Asks for what round 2 revealed</div>
+    <ul><li>Existing list rows (entity lists + AllOrg × 2 months)<br><span class="dep">← list IDs</span></li><li>Group members (4)<br><span class="dep">← groups per policy</span></li></ul>
+    <div class="k">Script input 116 KB</div></div>
+    <div class="ft">HTTP <b>42</b> → store 62<div class="bar"><i style="width:95%"></i></div></div></div>
+
+  <div class="rd"><div class="hd">Round 4 · read</div><div class="bd">
+    <div class="k">Only users seen in usage or existing rows</div>
+    <ul><li>User details (3 of 35 users, 1 call)<br><span class="dep">← usage · existing rows</span></li></ul>
+    <div class="k">Script input 192 KB</div></div>
+    <div class="ft">HTTP <b>1</b> → store 63<div class="bar"><i style="width:97%"></i></div></div></div>
+
+  <div class="rd w"><div class="hd">Round 5 · write</div><div class="bd">
+    <div class="k">Reads done → calculate → compare with existing rows</div>
+    <ul><li>Only the changed row: 1 row to FinOps_HME</li><li><span class="em">Trim at work</span><br>2,283 B → 25 B</li></ul>
+    <div class="k">Script input 193 KB</div></div>
+    <div class="ft">HTTP <b>1</b> → store 64<div class="bar"><i style="width:98%"></i></div></div></div>
+
+  <div class="rd w"><div class="hd">Round 6 · write</div><div class="bd">
+    <div class="k">All Org total from the entity write results</div>
+    <ul><li>2 rows to FinOps_AllOrg</li><li><span class="em">Trim at work</span><br>3,249 B → 49 B</li></ul>
+    <div class="k">Script input 194 KB</div></div>
+    <div class="ft">HTTP <b>1</b> → store 65<div class="bar"><i style="width:100%"></i></div></div></div>
+
+  <div class="rd d"><div class="hd">Round 7 · done</div><div class="bd">
+    <div class="k">Nothing left to call</div>
+    <ul><li>status = done</li><li>Returns the report</li><li>Request loop skipped</li><li>Collect loop ends → Check result succeeds</li></ul>
+    <div class="k">Script input 194 KB</div></div>
+    <div class="ft">HTTP <b>0</b> → store 65<div class="bar"><i style="width:100%"></i></div></div></div>
+</div>
+<p class="note">All 7 rounds use the same script and the same node settings. "←" shows which earlier response was needed to build that request. In total: 65 HTTP calls, all 200; 1,178 s (≈ 19.6 min); 46.41 credits. Most of the time was spent waiting on 429s from the round-2 cost queries. The 06:00 UTC scheduled run had no changed rows, so it had no rounds 5 and 6 (writes). This run was measured before the entity table moved to <code>FinOps_Entities</code>; a run now also reads that list first (one more request, possibly one more read round).</p>
+
+<h2>5. What the trim step does: from a write response it keeps only the fact that the write succeeded</h2>
+<div class="trim">
+  <div class="box">
+    <h3>Why it is needed</h3>
+    <ul>
+      <li>The whole store goes into the <b>script input every round</b>. The last round's input is the largest.</li>
+      <li>The Run script input limit is <b>about 28.6 MB</b> (30,000,000 bytes).</li>
+      <li>A SharePoint write response returns <b>every column of that row</b> (about 1 KB per row).</li>
+      <li>From a write response the script only looks at <b>whether it succeeded (id · status)</b>. It needs that to avoid writing the same row again, and to calculate the All Org total from the entity results.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>What it does (one SharePoint write row, shape only)</h3>
+    <div style="font-size:12px;color:#6E7376">Before trim: as the HTTP call received it</div>
+<pre>{"responses":[{"id":"1","status":200,
+  "headers":{"Content-Type":"application/json; odata.metadata=minimal; …"},
+  "body":{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#sites('…')/lists('…')/items('13')/fields/$entity",
+    "@odata.etag":"\"…,12\"", "Title":"…", "Month":"2026-11", "Corp":"ENT08",
+    "DailyCredits":"{\"1\":…,\"2\":…, … ,\"15\":170.4}", … every other column of the row }}]}</pre>
+    <div class="arrow">▼ Trim responses (successful sub-responses keep only id · status)</div>
+    <div style="font-size:12px;color:#2251FF">After trim: what goes into the store</div>
+<pre class="after">{"responses":[{"id":"1","status":200}]}</pre>
+    <table>
+      <tr><th>Response</th><th>Handling</th></tr>
+      <tr><td>SharePoint write · success (status &lt; 300)</td><td class="em">Keeps only id · status</td></tr>
+      <tr><td>SharePoint write · failure</td><td>Unchanged (the script reads the error and decides whether to write again)</td></tr>
+      <tr><td>Read responses (usage, policies, cost, existing rows, …)</td><td>Unchanged (the calculation needs the full content)</td></tr>
+      <tr><td>The trim node itself fails</td><td>The original response is stored</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Effect</h3>
+    <table>
+      <tr><th>Item</th><th class="n">Before</th><th class="n">After</th></tr>
+      <tr><td>02:58 UTC FinOps_ENT08 write response</td><td class="n">2,283 B</td><td class="n em">25 B</td></tr>
+      <tr><td>02:58 UTC FinOps_AllOrg write response</td><td class="n">3,249 B</td><td class="n em">49 B</td></tr>
+      <tr><td>10,000 users · month-end last-round input</td><td class="n">34.1 MB ⚠</td><td class="n em">25.0 MB</td></tr>
+      <tr><td>Users that fit in the input limit (month end)</td><td class="n">≈ 8,400</td><td class="n em">≈ 11,400</td></tr>
+    </table>
+    <p class="note" style="margin-top:10px">The test tenant writes only 1–2 rows a day, so the difference is small. Trim is there so that days with thousands of rows to write in a large tenant stay under the input limit. The 10,000-user figures were measured with synthetic data (<code>directory = needed</code>).</p>
+  </div>
+</div>
+
+<div class="src">Sources: run history of a manual run in the test tenant (02:58 UTC) · Workflow definition generator <code>gen_flow.py</code> (<code>collect_loop</code>) · <code>docs/collector-office-script.md</code> (workflow flow, size limits, user-limit table). The response JSON is an example of the shape, not real values. Full description and the list of unverified points: <a href="collector-workflow.md">collector-workflow.md</a>.</div>
+</div>
+</body>
+</html>

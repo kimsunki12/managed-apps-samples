@@ -1,0 +1,18 @@
+{
+  "about": "처리 단계 리더 규칙(process.ts leaderOfRow · process_inputs.py leader_of_row)과 Target 등급. Case 판정(caseJudging leaderOfFacts)과 같은 답이어야 한다. Contoso 11/9 요청서 1-1 A3: 리더 = 경력경로 Manager. 사번 · 이름 없는 가짜 행",
+  "cases": [
+    { "name": "경력경로 Manager + 리더여부 N + Specialist → 리더, Advanced", "row": { "직급": "Specialist", "리더여부": "N", "경력경로": "Manager", "주직무신청여부": "OK" }, "leader": "Y", "target": "Advanced" },
+    { "name": "경력경로 Manager + 리더여부 N + Jr.Specialist → 리더, Advanced", "row": { "직급": "Jr.Specialist", "리더여부": "N", "경력경로": "Manager", "주직무신청여부": "NO" }, "leader": "Y", "target": "Advanced" },
+    { "name": "경력경로 소문자·공백(manager ) → 리더", "row": { "직급": "Specialist", "리더여부": "", "경력경로": " manager ", "주직무신청여부": "OK" }, "leader": "Y", "target": "Advanced" },
+    { "name": "경력경로가 Manager가 아니면 리더여부 Y여도 리더 아님", "row": { "직급": "Specialist", "리더여부": "Y", "경력경로": "Expert", "주직무신청여부": "OK" }, "leader": "N", "target": "Basic" },
+    { "name": "경력경로 빈칸(열은 있음)이면 리더 아님", "row": { "직급": "Specialist", "리더여부": "Y", "경력경로": "", "주직무신청여부": "" }, "leader": "N", "target": "Basic" },
+    { "name": "Professional은 경력경로와 무관하게 Advanced", "row": { "직급": "Professional", "리더여부": "N", "경력경로": "Expert", "주직무신청여부": "OK" }, "leader": "N", "target": "Advanced" },
+    { "name": "판정 재료가 있어도 경력경로 열이 없으면 리더여부", "row": { "직급": "Specialist", "리더여부": "Y", "주직무신청여부": "OK" }, "leader": "Y", "target": "Advanced" },
+    { "name": "예전 자료(주직무신청여부 열 없음)는 리더여부 그대로", "row": { "직급": "Specialist", "리더여부": "N", "경력경로": "Manager" }, "leader": "N", "target": "Basic" },
+    { "name": "예전 표기 O(경력경로 열 없음) → 리더, Advanced (요청서 1-1 A10)", "row": { "직급": "Specialist", "리더여부": "O" }, "leader": "Y", "target": "Advanced" },
+    { "name": "예전 표기 소문자 o → 리더", "row": { "직급": "Jr.Specialist", "리더여부": " o " }, "leader": "Y", "target": "Advanced" },
+    { "name": "예전 표기 X → 리더 아님", "row": { "직급": "Specialist", "리더여부": "X" }, "leader": "N", "target": "Basic" },
+    { "name": "판정 재료가 있고 경력경로 열이 없으면 리더여부 O도 리더", "row": { "직급": "Specialist", "리더여부": "O", "주직무신청여부": "OK" }, "leader": "Y", "target": "Advanced" },
+    { "name": "판정 재료가 있고 경력경로 열이 없으면 리더여부 X는 리더 아님", "row": { "직급": "Specialist", "리더여부": "X", "주직무신청여부": "OK" }, "leader": "N", "target": "Basic" }
+  ]
+}

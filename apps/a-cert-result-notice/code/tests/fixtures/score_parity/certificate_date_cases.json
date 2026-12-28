@@ -1,0 +1,114 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-8(가점 자격증 취득일 인정 기간)을 검사하는 Python 전용 사례다. 앱은 취득일을 판정하지 않고 Python이 정한 recognized를 그대로 쓴다. 기대값은 규칙을 손으로 적용해 만들었고 어느 구현의 출력도 복사하지 않았다. 이 파일은 동결이라 고치지 않는다.",
+  "format": {
+    "숫자": "모든 숫자는 소수를 그대로 보존하는 문자열이다. 비교는 숫자로 한다.",
+    "id": "B9-<번호>",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "인정 기간": "운영 기준의 연도(settings.year)를 Y라 하면, 취득일이 (Y-1)-01-01 이상이고 Y-11-30 이하일 때 인정한다. 양 끝 날짜를 포함한다. 취득일이 비어 있으면 인정한다(Contoso 확인 대기). 직무분야의 인정 자격증 목록에 없는 이름은 날짜와 상관없이 인정하지 않는다",
+    "input": "batchYear(Y) · track(Cloud) · certificates(자격증 목록) · mainRaw(가중 전 본진단 원점수, 생략하면 70). 자격증의 token은 이름 대신 역할이다: recognized-1과 recognized-2는 그 직무분야의 인정 자격증 두 가지, unlisted는 인정 목록에 없는 이름. acquiredDate는 YYYY-MM-DD 또는 null(빈 칸)",
+    "expect": "certBonus(후보의 가점, 자격증이 몇 장이든 인정이 하나라도 있으면 5) · certificates(자격증별 recognized와 bonusPoints, 인정이면 5 아니면 0) · noteContains(인정 기간 밖이라 인정하지 않은 자격증의 note에 들어 있어야 하는 문자열: 취득일 · 인정 기간 시작일 · 인정 기간 종료일, 문구 자체는 고정하지 않는다) · finalScore와 finalGrade(있으면 후보의 값, 소수 2자리)",
+    "note": "인정한 자격증(기간 안이거나 취득일이 빈 칸)의 note는 기존 문구를 그대로 둔다. 새 검토 사유와 새 필드는 만들지 않는다"
+  },
+  "cases": [
+    {
+      "id": "B9-01", "title": "Y=2026, 인정 기간 시작일 2025-01-01은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-01-01"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-02", "title": "Y=2026, 2025-12-31은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-12-31"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-03", "title": "Y=2026, 인정 기간 종료일 2026-11-30은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2026-11-30"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-04", "title": "Y=2026, 2026-01-01은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2026-01-01"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-05", "title": "Y=2026, 2025-06-15는 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-06-15"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-06", "title": "취득일이 빈 칸이면 인정한다(Contoso 확인 대기)", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": null}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-07", "title": "Y=2026, 인정 기간 종료일 다음 날 2026-12-01은 인정하지 않는다", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2026-12-01"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2026-12-01", "2025-01-01", "2026-11-30"]}]}
+    },
+    {
+      "id": "B9-08", "title": "Y=2026, 인정 기간 시작일 전날 2024-12-31은 인정하지 않는다", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2024-12-31"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2024-12-31", "2025-01-01", "2026-11-30"]}]}
+    },
+    {
+      "id": "B9-09", "title": "Y=2026, 다음 해 2027-01-01은 인정하지 않는다", "rules": ["S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2027-01-01"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2027-01-01", "2025-01-01", "2026-11-30"]}]}
+    },
+    {
+      "id": "B9-10", "title": "Y=2027이면 인정 기간은 2026-01-01부터라 2026-01-01은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2027, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2026-01-01"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-11", "title": "Y=2027이면 인정 기간 종료일은 2027-11-30이라 2027-11-30은 인정", "rules": ["S-8"],
+      "input": {"batchYear": 2027, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2027-11-30"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}]}
+    },
+    {
+      "id": "B9-12", "title": "Y=2027, 2025-12-31은 인정 기간 전이라 인정하지 않는다(2026년에는 인정되던 날짜가 해가 바뀌면 빠진다)", "rules": ["S-8"],
+      "input": {"batchYear": 2027, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-12-31"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2025-12-31", "2026-01-01", "2027-11-30"]}]}
+    },
+    {
+      "id": "B9-13", "title": "Y=2027, 2027-12-01은 인정 기간 후라 인정하지 않는다", "rules": ["S-8"],
+      "input": {"batchYear": 2027, "track": "Cloud", "certificates": [{"token": "recognized-1", "acquiredDate": "2027-12-01"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2027-12-01", "2026-01-01", "2027-11-30"]}]}
+    },
+    {
+      "id": "B9-14", "title": "두 장 중 하나만 인정 기간 안이면 가점은 5점이고 자격증별로 인정과 불인정이 갈린다. 본진단 70점이 75점이 되어 Advanced", "rules": ["S-4", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "70", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-06-15"}, {"token": "recognized-2", "acquiredDate": "2024-12-31"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}, {"token": "recognized-2", "recognized": false, "bonusPoints": "0", "noteContains": ["2024-12-31", "2025-01-01", "2026-11-30"]}], "finalScore": "75.00", "finalGrade": "Advanced"}
+    },
+    {
+      "id": "B9-15", "title": "두 장 모두 인정 기간 안이어도 가점은 10점이 아니라 5점(합산 최대 5점)이다. 본진단 70점이 75점이 되어 Advanced", "rules": ["S-4", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "70", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-03-01"}, {"token": "recognized-2", "acquiredDate": "2026-02-01"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}, {"token": "recognized-2", "recognized": true, "bonusPoints": "5"}], "finalScore": "75.00", "finalGrade": "Advanced"}
+    },
+    {
+      "id": "B9-16", "title": "두 장 모두 인정 기간 밖이면 가점이 없다. 본진단 70점은 그대로 70점이라 Basic", "rules": ["S-4", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "70", "certificates": [{"token": "recognized-1", "acquiredDate": "2024-01-01"}, {"token": "recognized-2", "acquiredDate": "2026-12-15"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2024-01-01", "2025-01-01", "2026-11-30"]}, {"token": "recognized-2", "recognized": false, "bonusPoints": "0", "noteContains": ["2026-12-15", "2025-01-01", "2026-11-30"]}], "finalScore": "70.00", "finalGrade": "Basic"}
+    },
+    {
+      "id": "B9-17", "title": "인정 자격증 목록에 없는 이름은 취득일이 기간 안이어도 인정하지 않는다", "rules": ["S-4", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "70", "certificates": [{"token": "unlisted", "acquiredDate": "2025-06-15"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "unlisted", "recognized": false, "bonusPoints": "0"}], "finalScore": "70.00", "finalGrade": "Basic"}
+    },
+    {
+      "id": "B9-18", "title": "본진단 98점에 인정 자격증이 있으면 103점이지만 최종 점수는 100점으로 막힌다(상한 유지)", "rules": ["S-5", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "98", "certificates": [{"token": "recognized-1", "acquiredDate": "2025-06-15"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}], "finalScore": "100.00", "finalGrade": "Expert"}
+    },
+    {
+      "id": "B9-19", "title": "본진단 98점에 인정 기간 밖 자격증이면 가점이 없어 최종 점수는 98점", "rules": ["S-5", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "98", "certificates": [{"token": "recognized-1", "acquiredDate": "2026-12-01"}]},
+      "expect": {"certBonus": "0", "certificates": [{"token": "recognized-1", "recognized": false, "bonusPoints": "0", "noteContains": ["2026-12-01", "2025-01-01", "2026-11-30"]}], "finalScore": "98.00", "finalGrade": "Expert"}
+    },
+    {
+      "id": "B9-20", "title": "한 장은 취득일이 빈 칸(인정), 한 장은 기간 밖이면 가점은 5점이다. 본진단 70점이 75점이 되어 Advanced", "rules": ["S-4", "S-8"],
+      "input": {"batchYear": 2026, "track": "Cloud", "mainRaw": "70", "certificates": [{"token": "recognized-1", "acquiredDate": null}, {"token": "recognized-2", "acquiredDate": "2024-01-01"}]},
+      "expect": {"certBonus": "5", "certificates": [{"token": "recognized-1", "recognized": true, "bonusPoints": "5"}, {"token": "recognized-2", "recognized": false, "bonusPoints": "0", "noteContains": ["2024-01-01", "2025-01-01", "2026-11-30"]}], "finalScore": "75.00", "finalGrade": "Advanced"}
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "note": "기술전문성 최종 반영 점수의 공통 사례 (Contoso 2026-11-09 최종 요청서 시트 1-2 「점수 · 멀티스킬 가점 기준」, 시트 1-1 C표). 앱(tests/competencyScore.test.ts: judgeCase → competencyScoreOf)과 처리 쪽 확인(backend/test_competency_score.py: process_inputs.py의 leader_of_row · target_grade · target_achieved + 점수표)이 같은 파일을 읽는다. 값은 모두 가상이다(실제 개인 결과 아님). facts는 caseJudging.ts JudgingFacts이고 defaults 위에 사례별 값을 덮어쓴다. careerPath가 Manager이면 리더다. score가 null이면 기술전문성 미반영(C · D1 · 판정 보류)이다.",
+  "year": 2026,
+  "jobChangeEmployeeNos": ["T-0001"],
+  "scale": ["미흡", "개선필요", "양호", "우수", "탁월"],
+  "weightPct": { "junior": 16, "professional": 16, "leader": 10 },
+  "scoreTable": {
+    "junior": [
+      { "grade": "무등급", "base": 2, "multiskill": null },
+      { "grade": "Basic", "base": 3, "multiskill": 4 },
+      { "grade": "Advanced", "base": 4, "multiskill": 5 },
+      { "grade": "Expert", "base": 5, "multiskill": 5 }
+    ],
+    "professional": [
+      { "grade": "무등급", "base": 1, "multiskill": null },
+      { "grade": "Basic", "base": 2, "multiskill": null },
+      { "grade": "Advanced", "base": 3, "multiskill": 4 },
+      { "grade": "Expert", "base": 5, "multiskill": 5 }
+    ],
+    "leader": [
+      { "grade": "무등급", "base": 1, "multiskill": null },
+      { "grade": "Basic", "base": 2, "multiskill": null },
+      { "grade": "Advanced", "base": 3, "multiskill": 4 },
+      { "grade": "Expert", "base": 5, "multiskill": 5 }
+    ]
+  },
+  "defaults": {
+    "tookExam": true, "employeeNo": "", "rank": "Specialist", "careerPath": "", "leaderFlag": null,
+    "evalTarget": "Y", "certEvalTarget": "Y", "mainField": "DS", "mainJobApplied": "NO", "appliedField": "ERP-FI",
+    "field25": "DS", "detail25": "", "grade25": "Basic", "grade26": null
+  },
+  "examples": [
+    {
+      "name": "1-2 C 예시 1: Professional · DS Advanced + ERP-FI Basic (J113: Advanced 미만 → 가점 없음. 11/9 요청서는 +1 → 4점)",
+      "request": { "rank": "Professional", "main": "DS · Advanced (3점)", "other": "ERP-FI · Basic", "multiskill": "가점 없음 (Advanced 미만, J113 12/2 요청 5)", "final": "3점 (양호)" },
+      "facts": { "rank": "Professional", "mainField": "DS", "field25": "DS", "grade25": "Advanced", "appliedField": "ERP-FI", "grade26": "Basic" },
+      "expected": { "caseCode": "B1-2", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 3, "level": "양호", "weightPct": 16 } }
+    },
+    {
+      "name": "1-2 C 예시 2: Professional · SW(BA) Basic + PM Advanced (Target 미달 불인정)",
+      "request": { "rank": "Professional", "main": "SW(BA) · Basic (2점)", "other": "PM · Advanced", "multiskill": "불인정 (Target 미달)", "final": "2점 (개선필요)" },
+      "facts": { "rank": "Professional", "mainField": "SW(BA)", "field25": "SW", "detail25": "BA", "grade25": "Basic", "appliedField": "PM", "grade26": "Advanced" },
+      "expected": { "caseCode": "B2", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": false, "reflectedGrade": "Basic", "reflectedYear": 2025,
+        "score": { "basePoints": 2, "baseLevel": "개선필요", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 2, "level": "개선필요", "weightPct": 16 } }
+    },
+    {
+      "name": "1-2 C 예시 3: Jr.Specialist · DS Basic + ERP-MM Basic (J113: Advanced 미만 → 가점 없음. 11/9 요청서는 +1 → 4점)",
+      "request": { "rank": "Jr.Specialist", "main": "DS · Basic (3점)", "other": "ERP-MM · Basic", "multiskill": "가점 없음 (Advanced 미만, J113 12/2 요청 5)", "final": "3점 (양호)" },
+      "facts": { "rank": "Jr.Specialist", "mainField": "DS", "field25": "DS", "grade25": "Basic", "appliedField": "ERP-MM", "grade26": "Basic" },
+      "expected": { "caseCode": "B1-2", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Basic", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 3, "level": "양호", "weightPct": 16 } }
+    },
+    {
+      "name": "1-2 C 예시 4: Jr.Specialist · DS Advanced + ERP-SD 무등급 (레벨 미취득)",
+      "request": { "rank": "Jr.Specialist", "main": "DS · Advanced (4점)", "other": "ERP-SD · 무등급", "multiskill": "가점 없음 (레벨 미취득)", "final": "4점 (우수)" },
+      "facts": { "rank": "Jr.Specialist", "mainField": "DS", "field25": "DS", "grade25": "Advanced", "appliedField": "ERP-SD", "grade26": "무등급" },
+      "expected": { "caseCode": "B1-2", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2025,
+        "score": { "basePoints": 4, "baseLevel": "우수", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 4, "level": "우수", "weightPct": 16 } }
+    },
+    {
+      "name": "1-2 C 예시 5: Professional · DA Expert + DBA(Oracle) Advanced (최대 5점)",
+      "request": { "rank": "Professional", "main": "DA · Expert (5점)", "other": "DBA(Oracle) · Advanced", "multiskill": "+1 (최대 5점)", "final": "5점 (탁월)" },
+      "facts": { "rank": "Professional", "mainField": "DA", "field25": "DA", "grade25": "Expert", "appliedField": "DBA(Oracle)", "grade26": "Advanced" },
+      "expected": { "caseCode": "B1-1", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Expert", "reflectedYear": 2025,
+        "score": { "basePoints": 5, "baseLevel": "탁월", "multiskill": true, "bonusPoints": 0, "capped": true, "points": 5, "level": "탁월", "weightPct": 16 } }
+    }
+  ],
+  "cases": [
+    {
+      "name": "A: 주 기술분야 응시 · 26년 등급이 높음 → 26년 등급, 멀티스킬 해당 없음",
+      "facts": { "mainJobApplied": "YES", "appliedField": "DS", "grade25": "Basic", "grade26": "Advanced" },
+      "expected": { "caseCode": "A", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2026,
+        "score": { "basePoints": 4, "baseLevel": "우수", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 4, "level": "우수", "weightPct": 16 } }
+    },
+    {
+      "name": "A: 주 기술분야 응시 · 25년 등급이 높음 → 25년 등급 (실제 파일 값 OK = YES)",
+      "facts": { "rank": "Professional", "mainJobApplied": "OK", "appliedField": "DS", "grade25": "Expert", "grade26": "Advanced" },
+      "expected": { "caseCode": "A", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Expert", "reflectedYear": 2025,
+        "score": { "basePoints": 5, "baseLevel": "탁월", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 5, "level": "탁월", "weightPct": 16 } }
+    },
+    {
+      "name": "B1-1: 경력경로 Manager(리더) · Specialist 직급 · 25년 Advanced + 타 분야 Advanced → 리더 점수표 3 +1 = 4, 가중치 10%",
+      "facts": { "rank": "Specialist", "careerPath": "Manager", "grade25": "Advanced", "appliedField": "ERP-FI", "grade26": "Advanced" },
+      "expected": { "caseCode": "B1-1", "rankGroup": "leader", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": true, "bonusPoints": 1, "capped": false, "points": 4, "level": "우수", "weightPct": 10 } }
+    },
+    {
+      "name": "B1-2: Professional · 25년 Advanced + 타 분야 무등급 → 가점 없음",
+      "facts": { "rank": "Professional", "grade25": "Advanced", "appliedField": "AI(언어)", "grade26": "무등급" },
+      "expected": { "caseCode": "B1-2", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 3, "level": "양호", "weightPct": 16 } }
+    },
+    {
+      "name": "B1-2 (J113): Jr.Specialist · 25년 Basic + 타 분야 Basic → Advanced 미만이라 가점 없음",
+      "facts": { "grade25": "Basic", "appliedField": "ERP-FI", "grade26": "Basic" },
+      "expected": { "caseCode": "B1-2", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Basic", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 3, "level": "양호", "weightPct": 16 } }
+    },
+    {
+      "name": "B1-1 (J113): Jr.Specialist · 25년 Basic + 타 분야 Advanced → +1",
+      "facts": { "grade25": "Basic", "appliedField": "ERP-FI", "grade26": "Advanced" },
+      "expected": { "caseCode": "B1-1", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Basic", "reflectedYear": 2025,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": true, "bonusPoints": 1, "capped": false, "points": 4, "level": "우수", "weightPct": 16 } }
+    },
+    {
+      "name": "B2: Specialist · 25년 등급 없음(무등급) + 타 분야 Expert → 26년 결과 불인정, 무등급 2점",
+      "facts": { "grade25": "", "appliedField": "ERP-FI", "grade26": "Expert" },
+      "expected": { "caseCode": "B2", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": false, "reflectedGrade": "무등급", "reflectedYear": 2025,
+        "score": { "basePoints": 2, "baseLevel": "개선필요", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 2, "level": "개선필요", "weightPct": 16 } }
+    },
+    {
+      "name": "B2: 경력경로 Manager(리더) · Specialist 직급 · 25년 Basic(< Target Advanced) + 타 분야 Basic → 리더 점수표 2, 가점 없음, 가중치 10%",
+      "facts": { "rank": "Specialist", "careerPath": "Manager", "grade25": "Basic", "appliedField": "ERP-FI", "grade26": "Basic" },
+      "expected": { "caseCode": "B2", "rankGroup": "leader", "targetGrade": "Advanced", "target25Achieved": false, "reflectedGrade": "Basic", "reflectedYear": 2025,
+        "score": { "basePoints": 2, "baseLevel": "개선필요", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 2, "level": "개선필요", "weightPct": 10 } }
+    },
+    {
+      "name": "E: 직무변경 예외 · 25년 Expert > 26년 응시 분야 Basic → 25년 등급 반영(J116, A와 같이 높은 등급), 멀티스킬 해당 없음",
+      "facts": { "rank": "Professional", "employeeNo": "T-0001", "grade25": "Expert", "appliedField": "ERP-FI", "grade26": "Basic" },
+      "expected": { "caseCode": "E", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": true, "reflectedGrade": "Expert", "reflectedYear": 2025,
+        "score": { "basePoints": 5, "baseLevel": "탁월", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 5, "level": "탁월", "weightPct": 16 } }
+    },
+    {
+      "name": "E: 직무변경 예외 · 25년 Basic < 26년 응시 분야 Advanced → 26년 등급 반영(J116), 멀티스킬 해당 없음",
+      "facts": { "rank": "Professional", "employeeNo": "T-0001", "grade25": "Basic", "appliedField": "ERP-FI", "grade26": "Advanced" },
+      "expected": { "caseCode": "E", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": false, "reflectedGrade": "Advanced", "reflectedYear": 2026,
+        "score": { "basePoints": 3, "baseLevel": "양호", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 3, "level": "양호", "weightPct": 16 } }
+    },
+    {
+      "name": "D2: 평가 대상 미응시자 · 25년 Advanced → 점수표",
+      "facts": { "tookExam": false, "grade25": "Advanced", "appliedField": "" },
+      "expected": { "caseCode": "D2", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": "Advanced", "reflectedYear": 2025,
+        "score": { "basePoints": 4, "baseLevel": "우수", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 4, "level": "우수", "weightPct": 16 } }
+    },
+    {
+      "name": "D2: 평가 대상 미응시자 · 25년 등급 #N/A → 무등급, Professional 1점",
+      "facts": { "tookExam": false, "rank": "Professional", "grade25": "#N/A", "appliedField": "" },
+      "expected": { "caseCode": "D2", "rankGroup": "professional", "targetGrade": "Advanced", "target25Achieved": false, "reflectedGrade": "무등급", "reflectedYear": 2025,
+        "score": { "basePoints": 1, "baseLevel": "미흡", "multiskill": false, "bonusPoints": 0, "capped": false, "points": 1, "level": "미흡", "weightPct": 16 } }
+    },
+    {
+      "name": "C: 평가 비대상 응시자 → 기술전문성 미반영",
+      "facts": { "evalTarget": "N", "grade25": "Advanced", "grade26": "Basic" },
+      "expected": { "caseCode": "C", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": null, "reflectedYear": null, "score": null }
+    },
+    {
+      "name": "D1: 비대상 미응시자 → 기술전문성 미반영",
+      "facts": { "tookExam": false, "certEvalTarget": "N", "grade25": "Expert", "appliedField": "" },
+      "expected": { "caseCode": "D1", "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": null, "reflectedYear": null, "score": null }
+    },
+    {
+      "name": "판정 보류: 주 직무 신청여부가 빈 칸 → 미반영",
+      "facts": { "mainJobApplied": "", "grade25": "Advanced", "grade26": "Basic" },
+      "expected": { "caseCode": null, "rankGroup": "junior", "targetGrade": "Basic", "target25Achieved": true, "reflectedGrade": null, "reflectedYear": null, "score": null }
+    }
+  ]
+}

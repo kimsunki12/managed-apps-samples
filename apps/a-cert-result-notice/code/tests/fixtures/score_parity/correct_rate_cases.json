@@ -1,0 +1,78 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-2 중 후보 전체 정답률(correctRate)을 검사하는 Python 공용 사례다. 앱은 이 값을 Python이 내보낸 그대로 보여주고 다시 계산하지 않는다. 기대값은 규칙을 손으로 적용해 만들었고 어느 구현의 출력도 복사하지 않았다. 이 파일은 동결이라 고치지 않는다.",
+  "format": {
+    "숫자": "모든 숫자는 소수를 그대로 보존하는 문자열이다. 비교는 숫자로 한다.",
+    "id": "B12-<번호>",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "input": "correctQuestionsCount(정답 문항 수) · totalQuestions(응시한 전체 문항 수) · decimalPlaces(Python이 내보내는 소수 자리)",
+    "emitted": "Python normalized.json 후보의 correctRate = 정답 문항 수 ÷ 전체 문항 수 × 100 을 decimalPlaces 자리에서 버린 값. 끝나지 않는 소수는 올리지 않고 버린다(현행 절사 유지)",
+    "display": "이 사례에는 없다. 후보 정답률은 내보낸 값 그대로 보여주며, 형식만 바꿀 때에도 올리지 않는다"
+  },
+  "cases": [
+    {
+      "id": "B12-01", "title": "3문항 중 2문항 정답은 66.666…%라 내보낸 값은 66.66이다. 반올림하면 66.67이 되는 함정", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 2, "totalQuestions": 3, "decimalPlaces": 2},
+      "emitted": {"correctRate": "66.66"}
+    },
+    {
+      "id": "B12-02", "title": "3문항 중 1문항 정답은 33.333…%라 33.33", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 1, "totalQuestions": 3, "decimalPlaces": 2},
+      "emitted": {"correctRate": "33.33"}
+    },
+    {
+      "id": "B12-03", "title": "4문항 중 3문항 정답은 정확히 75%", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 3, "totalQuestions": 4, "decimalPlaces": 2},
+      "emitted": {"correctRate": "75.00"}
+    },
+    {
+      "id": "B12-04", "title": "6문항 중 1문항 정답은 16.666…%라 16.66이다. 반올림하면 16.67이 되는 함정", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 1, "totalQuestions": 6, "decimalPlaces": 2},
+      "emitted": {"correctRate": "16.66"}
+    },
+    {
+      "id": "B12-05", "title": "6문항 중 5문항 정답은 83.333…%라 83.33", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 5, "totalQuestions": 6, "decimalPlaces": 2},
+      "emitted": {"correctRate": "83.33"}
+    },
+    {
+      "id": "B12-06", "title": "7문항 중 6문항 정답은 85.714…%라 85.71", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 6, "totalQuestions": 7, "decimalPlaces": 2},
+      "emitted": {"correctRate": "85.71"}
+    },
+    {
+      "id": "B12-07", "title": "7문항 중 1문항 정답은 14.285…%라 14.28이다. 반올림하면 14.29가 되는 함정", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 1, "totalQuestions": 7, "decimalPlaces": 2},
+      "emitted": {"correctRate": "14.28"}
+    },
+    {
+      "id": "B12-08", "title": "7문항 중 2문항 정답은 28.571…%라 28.57", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 2, "totalQuestions": 7, "decimalPlaces": 2},
+      "emitted": {"correctRate": "28.57"}
+    },
+    {
+      "id": "B12-09", "title": "9문항 중 5문항 정답은 55.555…%라 55.55이다. 반올림하면 55.56이 되는 함정", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 5, "totalQuestions": 9, "decimalPlaces": 2},
+      "emitted": {"correctRate": "55.55"}
+    },
+    {
+      "id": "B12-10", "title": "4문항 중 0문항 정답은 0%", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 0, "totalQuestions": 4, "decimalPlaces": 2},
+      "emitted": {"correctRate": "0.00"}
+    },
+    {
+      "id": "B12-11", "title": "4문항 중 4문항 정답은 100%", "rules": ["S-2"],
+      "input": {"correctQuestionsCount": 4, "totalQuestions": 4, "decimalPlaces": 2},
+      "emitted": {"correctRate": "100.00"}
+    },
+    {
+      "id": "B12-12", "title": "소수 0자리로 내보내면 3문항 중 2문항 정답은 66이다. 반올림하면 67이 되는 함정", "rules": ["S-2", "S-9"],
+      "input": {"correctQuestionsCount": 2, "totalQuestions": 3, "decimalPlaces": 0},
+      "emitted": {"correctRate": "66"}
+    },
+    {
+      "id": "B12-13", "title": "소수 4자리로 내보내면 3문항 중 2문항 정답은 66.6666이다. 반올림하면 66.6667이 되는 함정", "rules": ["S-2", "S-9"],
+      "input": {"correctQuestionsCount": 2, "totalQuestions": 3, "decimalPlaces": 4},
+      "emitted": {"correctRate": "66.6666"}
+    }
+  ]
+}

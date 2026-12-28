@@ -1,0 +1,13 @@
+/* 규칙 설정 · 질문 카드 묶음 (Rules.tsx QSection 전용) */
+.q-chk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer}
+.q-chk input{accent-color:var(--red);cursor:pointer}
+.q-sw{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer}
+.q-sw input{position:absolute;opacity:0;width:0;height:0}
+.q-sw i{position:relative;width:34px;height:18px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid var(--bd2);transition:background .15s}
+.q-sw i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#cfcfd6;transition:transform .15s}
+.q-sw.on{color:#fff}
+.q-sw.on i{background:rgba(231,26,15,.55);border-color:var(--red)}
+.q-sw.on i::after{transform:translateX(16px);background:#fff}
+.q-sw input:focus-visible+i{outline:2px solid var(--red);outline-offset:2px}
+.q-sw input:disabled+i{opacity:.5}
+.pv-mode{margin:10px 0 0;display:flex;align-items:center;gap:6px;color:var(--sub);font-size:11.5px}

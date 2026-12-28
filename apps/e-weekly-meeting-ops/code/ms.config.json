@@ -1,0 +1,17 @@
+{
+  "version": "0.0",
+  "appId": "<APP_ID>",
+  "appDisplayName": "주간회의 실행관리 데모",
+  "environmentId": "<ENVIRONMENT_ID>",
+  "description": "Contoso 전사 주간회의 실행관리 Agent 데모 (샘플 데이터)",
+  "repoType": "native",
+  "cloud": "public",
+  "buildPath": "./dist",
+  "buildCommand": "npm run build",
+  "buildEntryPoint": "index.html",
+  "repositoryId": "<REPOSITORY_ID>",
+  "connectionReferences": {},
+  "appSettings": {
+    "showHeader": true
+  }
+}

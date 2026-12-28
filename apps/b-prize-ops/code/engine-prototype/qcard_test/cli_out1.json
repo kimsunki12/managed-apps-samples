@@ -1,0 +1,40 @@
+{
+ "event": "최종면접",
+ "pool_size": 1,
+ "site_count": 1,
+ "total": 2000,
+ "warnings": [
+  "대상 풀 1개 < 필요 사이트 13개",
+  "잔여 1500개를 용산아이파크몰에 가산 (검수 필요)"
+ ],
+ "mode": "실적",
+ "choices": {
+  "Q_PLAN_FILTER": "상영극장만",
+  "Q_FEW_SALES": "운영계획으로",
+  "Q_NEW_RANK": "좌석x비율"
+ },
+ "plan_found": false,
+ "plan_sites": 0,
+ "with_sales": 1,
+ "sites": [
+  {
+   "Title": "용산아이파크몰",
+   "SiteCode": "138",
+   "SalesTeam": "서울경기1",
+   "Rank": 1,
+   "DraftQty": 2000,
+   "Reason": "서울경기1 우선배정 (전체 1위)",
+   "Tickets": 289.0,
+   "Occupancy": 100.0,
+   "PlanShare": 0.0,
+   "Score": 0.0
+  }
+ ],
+ "ok": true,
+ "questions": {
+  "ask": [],
+  "auto": [],
+  "detail": []
+ },
+ "alloc_questions": "{\"v\":1,\"sales\":\"https://x/sales.csv\",\"plan\":\"\",\"choices\":{\"Q_PLAN_FILTER\":\"상영극장만\",\"Q_FEW_SALES\":\"운영계획으로\",\"Q_NEW_RANK\":\"좌석x비율\"},\"ask\":[],\"auto\":[],\"answered\":{}}"
+}

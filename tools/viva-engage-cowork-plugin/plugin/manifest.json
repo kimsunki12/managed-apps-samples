@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "{{PLUGIN_VERSION}}",
+  "id": "{{APP_ID}}",
+  "developer": {
+    "name": "{{DEVELOPER_NAME}}",
+    "websiteUrl": "{{DEVELOPER_WEBSITE_URL}}",
+    "privacyUrl": "{{DEVELOPER_PRIVACY_URL}}",
+    "termsOfUseUrl": "{{DEVELOPER_TERMS_URL}}"
+  },
+  "name": {
+    "short": "Viva Engage",
+    "full": "Viva Engage for Copilot Cowork"
+  },
+  "description": {
+    "short": "Find Viva Engage conversations, communities, and people.",
+    "full": "Connect Copilot Cowork to Viva Engage to find conversations, communities, and people, and take supported actions using your signed-in identity. Search posts, read threads and community feeds, look up colleagues, and (when enabled by your administrator) post, reply, upload attachments, and like messages."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0F6CBD",
+  "agentSkills": [
+    { "folder": "./skills/viva-engage" }
+  ],
+  "agentConnectors": [
+    {
+      "id": "viva-engage",
+      "displayName": "Viva Engage",
+      "description": "Discover Viva Engage conversations, communities, and people, and take supported actions.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "{{MCP_SERVER_URL}}",
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "{{OAUTH_REFERENCE_ID}}"
+          }
+        }
+      }
+    }
+  ]
+}

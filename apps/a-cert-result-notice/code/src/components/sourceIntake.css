@@ -1,0 +1,39 @@
+/* 원천 파일 올리기 · 원천 폴더 자동 정리 화면(SourceIntakePanel). intakeConfirm.css의 ix-*와 겹치지 않게 si- 접두어만 쓴다. */
+.si-stack { display: grid; gap: 16px; margin-top: 16px; }
+.si-wrap h3 { margin: 0 0 4px; }
+.si-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.si-help { margin: 0 0 8px; color: var(--text-sub); font-size: 13px; }
+.si-note { margin: 4px 0; color: var(--text-muted); font-size: 12px; }
+.si-sub { margin: 12px 0 2px; font-size: 14px; }
+.si-warn { color: var(--g-basic); }
+.si-step-title { margin: 0 0 4px; font-size: 18px; }
+.si-oneline { margin: 0 0 6px; font-size: 13.5px; color: var(--text); }
+.si-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-sub); margin: 4px 0 8px; }
+.si-ok { color: var(--g-adv); font-weight: 600; }
+.si-bad { color: var(--g-none); font-weight: 600; }
+.si-muted { color: var(--text-muted); }
+.si-mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; word-break: break-all; }
+.si-check { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.si-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.si-drop { border: 2px dashed var(--border-strong); border-radius: 8px; padding: 14px; margin: 8px 0; text-align: center; color: var(--text-sub); font-size: 13px; }
+.si-drop-on { background: var(--g-expert-bg); border-color: var(--g-basic); }
+.si-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; }
+.si-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.si-table th { text-align: left; background: var(--surface-sub); padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.si-table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.si-table tr.si-row-stop { background: var(--g-none-bg); }
+.si-name { word-break: break-all; min-width: 200px; }
+.si-num { white-space: nowrap; text-align: right; }
+.si-x { border: 0; background: transparent; cursor: pointer; color: var(--text-muted); font-size: 14px; }
+.si-x:hover { color: var(--g-none); }
+.si-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+.si-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.si-box { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; display: grid; gap: 6px; justify-items: start; }
+.si-box-ok { background: var(--g-adv-bg); border-color: #BBF7D0; }
+.si-box-warn { background: #FFFBEB; border-color: #FDE68A; }
+.si-box-bad { background: var(--g-none-bg); border-color: #FECACA; color: #b91c1c; }
+.si-box-confirm { background: var(--g-expert-bg); border-color: var(--border-strong); }
+.si-list { margin: 0; padding-left: 18px; font-size: 13px; }
+.si-progress { margin: 8px 0; }
+.si-bar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.si-bar-fill { height: 100%; background: var(--g-adv); transition: width 0.2s; }

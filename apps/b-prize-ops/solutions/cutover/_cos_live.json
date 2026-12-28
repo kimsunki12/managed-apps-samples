@@ -1,0 +1,328 @@
+{
+ "properties": {
+  "connectionReferences": {},
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "Skills",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "Payload",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true,
+         "description": "COS 등록용 이벤트 JSON 문자열"
+        }
+       },
+       "required": [
+        "text"
+       ]
+      }
+     },
+     "metadata": {
+      "associatedData": {
+       "graph": {
+        "name": "COS_판촉이벤트_등록",
+        "nodes": [
+         {
+          "id": "start-<ID_096>",
+          "name": "When an agent calls the flow",
+          "type": "start",
+          "version": 1,
+          "position": {
+           "x": 250,
+           "y": 351.66668701171875
+          },
+          "data": {
+           "config": {
+            "triggerType": "connector",
+            "connector": {
+             "apiName": "Skills",
+             "operationName": "When_an_agent_calls_the_flow",
+             "displayName": "When an agent calls the flow",
+             "kind": "Skills",
+             "inputs": {
+              "schema": {
+               "type": "object",
+               "properties": {
+                "text": {
+                 "title": "Payload",
+                 "type": "string",
+                 "x-ms-content-hint": "TEXT",
+                 "x-ms-dynamically-added": true,
+                 "description": "COS 등록용 이벤트 JSON 문자열"
+                }
+               },
+               "required": [
+                "text"
+               ]
+              }
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "description": "Trigger output (schema determined by connector)"
+             }
+            }
+           ]
+          },
+          "measured": {
+           "width": 261,
+           "height": 66
+          },
+          "selected": true
+         },
+         {
+          "id": "variable-<ID_113>",
+          "name": "Variable",
+          "type": "variable",
+          "version": 1,
+          "position": {
+           "x": 587,
+           "y": 352
+          },
+          "data": {
+           "config": {
+            "assignments": [
+             {
+              "id": "<ID_114>",
+              "variableName": "eventNo",
+              "mode": "initialize",
+              "type": "string",
+              "value": "@concat('MOCK-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))",
+              "valueRich": {
+               "segments": [
+                {
+                 "type": "token",
+                 "value": "@concat('MOCK-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))",
+                 "tokenRef": {
+                  "type": "function",
+                  "stepId": "function",
+                  "stepName": "String",
+                  "outputName": "concat",
+                  "outputType": "string",
+                  "functionName": "concat",
+                  "functionCategory": "string",
+                  "rawExpression": "concat('MOCK-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))"
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "properties": {},
+              "description": "Variables set by this node"
+             }
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_112>",
+          "name": "Respond to the agent",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 903,
+           "y": 352
+          },
+          "data": {
+           "config": {
+            "operationId": "response",
+            "operationName": "response",
+            "displayName": "Respond to the agent",
+            "category": "request",
+            "categoryDisplayName": "Request",
+            "iconUri": "",
+            "brandColor": "",
+            "parameters": {
+             "schema": {
+              "type": "object",
+              "properties": {
+               "text": {
+                "title": "ok",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               },
+               "text_1": {
+                "title": "eventno",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               },
+               "text_2": {
+                "title": "message",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+               }
+              },
+              "required": [
+               "text",
+               "text_1",
+               "text_2"
+              ]
+             },
+             "body": {
+              "text": "true",
+              "text_1": "@variables('eventNo')",
+              "text_2": "등록 완료 (Mock)"
+             }
+            },
+            "description": "Respond to the calling agent with typed outputs.",
+            "kind": "Skills"
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default",
+             "outcomeSchema": {
+              "type": "object",
+              "description": "Function output"
+             }
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         }
+        ],
+        "edges": [
+         {
+          "id": "edge-start-<ID_096>-variable-<ID_113>",
+          "source": "start-<ID_096>",
+          "target": "variable-<ID_113>"
+         },
+         {
+          "id": "edge-variable-<ID_113>-builtinFunction-<ID_112>",
+          "source": "variable-<ID_113>",
+          "target": "builtinFunction-<ID_112>"
+         }
+        ],
+        "connectionReferences": {}
+       },
+       "nodeActionMapping": {
+        "variable-<ID_113>": [
+         "Variable"
+        ],
+        "builtinFunction-<ID_112>": [
+         "Respond_to_the_agent"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "Variable": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "eventNo",
+        "type": "String",
+        "value": "@{concat('MOCK-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))}"
+       }
+      ]
+     },
+     "metadata": {
+      "description": "Variable",
+      "nodeId": "variable-<ID_113>"
+     }
+    },
+    "Respond_to_the_agent": {
+     "type": "Response",
+     "kind": "Skills",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "ok",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        },
+        "text_1": {
+         "title": "eventno",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        },
+        "text_2": {
+         "title": "message",
+         "type": "string",
+         "x-ms-content-hint": "TEXT",
+         "x-ms-dynamically-added": true
+        }
+       },
+       "required": [
+        "text",
+        "text_1",
+        "text_2"
+       ]
+      },
+      "statusCode": 200,
+      "body": {
+       "text": "true",
+       "text_1": "@variables('eventNo')",
+       "text_2": "등록 완료 (Mock)"
+      }
+     },
+     "runAfter": {
+      "Variable": [
+       "Succeeded"
+      ]
+     },
+     "metadata": {
+      "description": "Respond to the agent",
+      "nodeId": "builtinFunction-<ID_112>"
+     }
+    }
+   },
+   "outputs": {},
+   "metadata": {
+    "telemetryMetadata": {
+     "creationSource": "WorkflowDesigner",
+     "modifiedSources": "WorkflowDesigner"
+    }
+   }
+  }
+ },
+ "schemaVersion": "1.0.0.0"
+}

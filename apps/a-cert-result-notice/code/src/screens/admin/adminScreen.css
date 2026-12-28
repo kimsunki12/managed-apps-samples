@@ -1,0 +1,30 @@
+/* 「관리」 화면: 왼쪽 설정 목록 + 오른쪽 설정 하나. 위험 작업은 빨간색으로 따로 */
+.admin-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 14px; }
+.admin-nav { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.admin-nav-group { display: flex; flex-direction: column; gap: 2px; }
+.admin-nav-title { padding: 0 10px 4px; font-size: 11.5px; font-weight: 800; color: var(--text-muted); letter-spacing: .02em; }
+.admin-nav-item { text-align: left; padding: 8px 10px; border: 0; border-left: 3px solid transparent; border-radius: 4px; background: none; color: var(--text); font-size: 13.5px; cursor: pointer; }
+.admin-nav-item:hover { background: var(--surface-sub); }
+.admin-nav-item:focus-visible { outline: 2px solid var(--contoso-blue); outline-offset: 1px; }
+.admin-nav-item.on { background: #EBF3FC; border-left-color: #0F6CBD; font-weight: 700; }
+.admin-nav-group.danger { margin-top: 4px; padding-top: 12px; border-top: 1px solid #EEACB2; }
+.admin-nav-group.danger .admin-nav-title { color: #B10E1C; }
+.admin-nav-group.danger .admin-nav-item { color: #B10E1C; }
+.admin-nav-group.danger .admin-nav-item.on { background: #FDF3F4; border-left-color: #B10E1C; }
+.admin-pane { min-width: 0; }
+.admin-pane > .page-header:first-of-type, .admin-pane > .panel-card:first-of-type { margin-top: 0; }
+.admin-pane-hint { margin: 0 0 12px; color: var(--text-sub); font-size: 13.5px; }
+.admin-danger { padding: 14px 16px; border: 2px solid #B10E1C; border-radius: 8px; background: #FFFBFB; }
+.admin-danger .admin-danger-target { margin: 12px 0 14px; font-size: 13.5px; }
+/* 메일 주소: 주소 정하기 카드를 전체 너비 한 열로, 변경 이력은 그 아래. NoticeRecipientsEditor 공용 클래스를 이 칸에서만 덮어쓴다 */
+#admin-pane-mail .split-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#admin-pane-mail .modal-form { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#admin-pane-mail .modal-form label { max-width: 480px; margin-top: 10px; font-weight: 600; }
+#admin-pane-mail .modal-form label:first-child { margin-top: 0; }
+#admin-pane-mail .modal-form input { width: 100%; box-sizing: border-box; font-weight: 400; }
+#admin-pane-mail .modal-form .rules-weights-help, #admin-pane-mail .modal-form .nm-warn { margin: 0; max-width: 760px; font-size: 12.5px; line-height: 1.6; }
+#admin-pane-mail .modal-form .nm-warn { padding: 8px 12px; border-left: 3px solid #E9A23B; border-radius: 4px; background: #FFF8EC; }
+@media (max-width: 860px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-nav { position: static; }
+}

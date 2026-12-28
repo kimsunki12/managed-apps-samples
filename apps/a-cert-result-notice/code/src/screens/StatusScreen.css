@@ -1,0 +1,57 @@
+/* ② 처리 현황판. 다른 화면과 겹치지 않게 sb- 접두사만 쓴다 */
+.sb-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sb-kpi {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sb-kpi span { font-size: 12.5px; color: #475569; font-weight: 600; }
+.sb-kpi b { font-size: 24px; color: #0F172A; }
+.sb-kpi small { font-size: 13px; color: #64748B; font-weight: 600; }
+.sb-kpi-bad { border-color: #F1AEB5; background: #FDF3F4; }
+.sb-kpi-bad b { color: #B10E1C; }
+.status-page .f-msgbar { margin-bottom: 12px; }
+.sb-card { margin-bottom: 14px; }
+.status-board { width: 100%; border-collapse: collapse; }
+.status-board th, .status-board td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid #E2E8F0; }
+.status-board thead th { font-size: 12.5px; color: #475569; font-weight: 700; background: #F8FAFC; }
+.status-board tbody th { width: 130px; font-weight: 400; }
+.status-board td:nth-child(3) { width: 230px; }
+.status-board td:last-child { width: 190px; }
+.status-board td:last-child button { white-space: nowrap; }
+.sb-row.sb-failed, .sb-row.sb-unreadable { background: #FDF3F4; }
+.sb-row.sb-stuck { background: #FFF9F0; }
+.sb-row.sb-active { box-shadow: inset 4px 0 0 var(--contoso-orange, #F7931E); }
+.sb-muted { font-size: 12px; color: #64748B; margin-top: 2px; }
+.sb-detail { font-size: 13px; color: #334155; margin-top: 6px; }
+.sb-todo { font-size: 13px; color: #7A0A13; margin-top: 4px; }
+.sb-steps { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.sb-steps li {
+  flex: 1;
+  text-align: center;
+  font-size: 11.5px;
+  color: #64748B;
+  padding-top: 8px;
+  border-top: 5px solid #E2E8F0;
+}
+.sb-steps li.sb-step-done { border-top-color: #107C10; color: #0E5C0E; }
+.sb-steps li.sb-step-now { border-top-color: #0F6CBD; color: #0F3D6E; font-weight: 800; }
+.sb-steps li.sb-step-bad { border-top-color: #C50F1F; color: #B10E1C; font-weight: 800; }
+@media (max-width: 900px) {
+  .sb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sb-tech { margin-top: 4px; font-size: 12px; color: #616161; }
+.sb-tech summary { cursor: pointer; }
+/* 회차 엑셀 다운로드 (머리 오른쪽) */
+.sb-export { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 320px; }
+.sb-export small { font-size: 12.5px; color: #475569; text-align: right; }
+.sb-export .sb-export-bad { color: #B10E1C; }

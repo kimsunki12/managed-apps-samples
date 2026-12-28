@@ -1,0 +1,11 @@
+/* 규칙 설정 화면 · 부서별 표시 (Rules.tsx 전용) */
+.rd-banner{margin:4px 0 22px;padding:12px 14px;border-radius:6px;background:rgba(245,179,1,.08);border:1px solid rgba(245,179,1,.35);color:#ffd27a;font-size:13px;line-height:1.55}
+.rd-note{margin:0 0 12px;padding:12px 14px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--bd2);border-left:3px solid var(--amb);color:var(--sub);font-size:12.5px;line-height:1.55}
+.rd-note b{color:#fff;margin-right:2px}
+.rd-off{opacity:.45;transition:opacity .15s}
+.rd-off:hover,.rd-off:focus-within,.rd-off:has(.editing){opacity:.85}
+.rrow.rd-off.editing{opacity:1}
+.rd-offtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:3px;background:rgba(255,255,255,.08);color:var(--sub);font-size:10.5px;font-weight:600;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.box h4 .rd-offtag{margin-left:0}
+.rlog .rd-pre{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:rgba(255,255,255,.07);color:var(--mute);font-size:10.5px;font-weight:600}
+.rd-pvnote{margin-top:14px;padding:14px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--bd);color:var(--sub);font-size:12.5px;line-height:1.6}

@@ -1,0 +1,32 @@
+/* ③ 검수 화면 전용 모양. 공통 단추(btn-primary · btn-secondary)와 fluent.css 조각 위에 배치만 더한다 */
+.rv-progress { width: 100%; max-width: 1040px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rv-progress-text { min-width: 200px; }
+.rv-progress-text b { font-size: 15px; }
+.rv-progress-text p { margin: 2px 0 0; font-size: 13px; color: #424242; }
+.rv-bar { flex: 1; min-width: 160px; height: 10px; border-radius: 999px; background: #EDEBE9; overflow: hidden; }
+.rv-bar > i { display: block; height: 100%; border-radius: 999px; background: #0E700E; transition: width .3s; }
+.rv-progress .f-msgbar { flex-basis: 100%; }
+.rv-progress .f-msgbar-action { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.rv-toolbar .stage-context strong { font-size: 15px; color: #242424; }
+.rv-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rv-sub .btn-secondary { height: 32px; padding: 0 11px; font-size: 12.5px; }
+.rv-main-wrap { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn-primary.rv-main { height: 42px; padding: 0 22px; font-size: 14.5px; background: #C2410C; }
+.btn-primary.rv-main:hover { background: #9A3412; }
+.btn-primary.rv-main:disabled { background: #C2410C; }
+.rv-what { margin: 0; font-size: 12.5px; color: #424242; text-align: right; }
+.rv-more { font-size: 12px; color: #616161; }
+.rv-more summary { cursor: pointer; width: fit-content; }
+.rv-more dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.rv-more dt { color: #616161; }
+.rv-more dd { margin: 0; font-family: Consolas, "Courier New", monospace; word-break: break-all; }
+
+.rv-why { width: 100%; max-width: 1040px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.rv-why ul { margin: 4px 0 0; padding-left: 18px; }
+.rv-why .f-msgbar-body p { margin: 4px 0 0; font-size: 13px; }
+.rv-why details { font-size: 12px; color: #555; }
+.rv-why .assumption-note { margin: 0; }
+
+.rv-toast-undo { border: 0; background: none; padding: 0; margin-left: 6px; color: #0F6CBD; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.rv-toast-undo:disabled { color: #8A8A8A; cursor: not-allowed; }

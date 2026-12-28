@@ -1,0 +1,160 @@
+200
+{
+ "@odata.context": "https://contoso-org1.crm.dynamics.com/api/data/v9.2/$metadata#botcomponents(botcomponentid,name,componenttype,schemaname,_parentbotcomponentid_value,filedata_name,modifiedon,statecode)",
+ "value": [
+  {
+   "@odata.etag": "W/\"3415510\"",
+   "modifiedon": "2026-10-16T02:11:22Z",
+   "filedata_name": "allocate.py",
+   "botcomponentid": "<ID_043>",
+   "statecode": 0,
+   "name": "./scripts/allocate.py",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.allocatepy_JmSz0",
+   "_parentbotcomponentid_value": "<ID_045>"
+  },
+  {
+   "@odata.etag": "W/\"3415524\"",
+   "modifiedon": "2026-10-16T02:11:25Z",
+   "filedata_name": "sp_items.py",
+   "botcomponentid": "<ID_047>",
+   "statecode": 0,
+   "name": "./scripts/sp_items.py",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_jBFtg",
+   "_parentbotcomponentid_value": "<ID_049>"
+  },
+  {
+   "@odata.etag": "W/\"3415537\"",
+   "modifiedon": "2026-10-16T02:11:27Z",
+   "filedata_name": "SKILL.md",
+   "botcomponentid": "<ID_053>",
+   "statecode": 0,
+   "name": "./SKILL.md",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_GLXmy",
+   "_parentbotcomponentid_value": "<ID_049>"
+  },
+  {
+   "@odata.etag": "W/\"3415420\"",
+   "modifiedon": "2026-10-16T02:09:14Z",
+   "filedata_name": null,
+   "botcomponentid": "<ID_045>",
+   "statecode": 0,
+   "name": "fabrikam-allocation",
+   "componenttype": 9,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-allocation_aDu",
+   "_parentbotcomponentid_value": null
+  },
+  {
+   "@odata.etag": "W/\"3415546\"",
+   "modifiedon": "2026-10-16T02:11:29Z",
+   "filedata_name": "sp_items.py",
+   "botcomponentid": "<ID_057>",
+   "statecode": 0,
+   "name": "./scripts/sp_items.py",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_NQbFx",
+   "_parentbotcomponentid_value": "<ID_045>"
+  },
+  {
+   "@odata.etag": "W/\"3415429\"",
+   "modifiedon": "2026-10-16T02:09:16Z",
+   "filedata_name": null,
+   "botcomponentid": "<ID_060>",
+   "statecode": 0,
+   "name": "fabrikam-cos-register",
+   "componenttype": 9,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-cos-register_4e2",
+   "_parentbotcomponentid_value": null
+  },
+  {
+   "@odata.etag": "W/\"3415945\"",
+   "modifiedon": "2026-10-16T03:41:30Z",
+   "filedata_name": null,
+   "botcomponentid": "<ID_062>",
+   "statecode": 0,
+   "name": "SharePoint — SharePoint MCP",
+   "componenttype": 9,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.tool.SharePoint-SharePointMCP_iHB",
+   "_parentbotcomponentid_value": null
+  },
+  {
+   "@odata.etag": "W/\"3415557\"",
+   "modifiedon": "2026-10-16T02:11:32Z",
+   "filedata_name": "sp_items.py",
+   "botcomponentid": "<ID_064>",
+   "statecode": 0,
+   "name": "./scripts/sp_items.py",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_BRFOU",
+   "_parentbotcomponentid_value": "<ID_060>"
+  },
+  {
+   "@odata.etag": "W/\"3415566\"",
+   "modifiedon": "2026-10-16T02:11:34Z",
+   "filedata_name": "SKILL.md",
+   "botcomponentid": "<ID_067>",
+   "statecode": 0,
+   "name": "./SKILL.md",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_cqZZn",
+   "_parentbotcomponentid_value": "<ID_045>"
+  },
+  {
+   "@odata.etag": "W/\"3415575\"",
+   "modifiedon": "2026-10-16T02:11:37Z",
+   "filedata_name": "run_allocation.py",
+   "botcomponentid": "<ID_070>",
+   "statecode": 0,
+   "name": "./scripts/run_allocation.py",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.runallocationpy_5fxgo",
+   "_parentbotcomponentid_value": "<ID_045>"
+  },
+  {
+   "@odata.etag": "W/\"3415585\"",
+   "modifiedon": "2026-10-16T02:11:39Z",
+   "filedata_name": "SKILL.md",
+   "botcomponentid": "<ID_073>",
+   "statecode": 0,
+   "name": "./SKILL.md",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_bVzoU",
+   "_parentbotcomponentid_value": "<ID_060>"
+  },
+  {
+   "@odata.etag": "W/\"3415594\"",
+   "modifiedon": "2026-10-16T02:11:41Z",
+   "filedata_name": "fields.md",
+   "botcomponentid": "<ID_076>",
+   "statecode": 0,
+   "name": "./references/fields.md",
+   "componenttype": 14,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.file.fieldsmd_7F028",
+   "_parentbotcomponentid_value": "<ID_049>"
+  },
+  {
+   "@odata.etag": "W/\"3415438\"",
+   "modifiedon": "2026-10-16T02:09:17Z",
+   "filedata_name": null,
+   "botcomponentid": "<ID_049>",
+   "statecode": 0,
+   "name": "fabrikam-mail-intake",
+   "componenttype": 9,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-mail-intake_lPv",
+   "_parentbotcomponentid_value": null
+  },
+  {
+   "@odata.etag": "W/\"3415446\"",
+   "modifiedon": "2026-10-16T02:09:18Z",
+   "filedata_name": null,
+   "botcomponentid": "<ID_081>",
+   "statecode": 0,
+   "name": "COS_판촉이벤트_등록",
+   "componenttype": 9,
+   "schemaname": "cr75a_fabrikam_9t8aWJ.tool.COS____05",
+   "_parentbotcomponentid_value": null
+  }
+ ]
+}

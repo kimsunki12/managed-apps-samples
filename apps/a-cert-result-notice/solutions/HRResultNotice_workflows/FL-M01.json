@@ -1,0 +1,505 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline_1": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeSharePoint"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365users": {
+        "api": {
+          "name": "shared_office365users"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeUsers"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeOutlook"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "HR 결과안내 사이트 (cto_HRNoticeSite)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeSite"
+          }
+        },
+        "HR 결과안내 목록 (cto_HRNoticeList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeList"
+          }
+        },
+        "HR 결과안내 대상자 목록 (cto_HRRecipientList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRRecipientList"
+          }
+        }
+      },
+      "triggers": {
+        "요청_감지": {
+          "type": "OpenApiConnection",
+          "description": "[HR] Assessment Result Notice의 '실행 요청'이 '검증 요청'으로 바뀌면 자동 실행 (빠른 단계 값 설정 버튼)",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 1
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "conditions": [
+            {
+              "expression": "@equals(triggerOutputs()?['body/RunRequest/Value'], '검증 요청')"
+            }
+          ],
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline_1",
+              "operationId": "GetOnUpdatedItems"
+            },
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 목록 (cto_HRNoticeList)')"
+            }
+          }
+        }
+      },
+      "actions": {
+        "안내_조회": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 목록 (cto_HRNoticeList)')",
+              "id": "@triggerOutputs()?['body/ID']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItem",
+              "connectionName": "shared_sharepointonline_1"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b2db66ae-fecd-4ba6-8408-eb66abe39020"
+          }
+        },
+        "실행가능_확인": {
+          "type": "If",
+          "runAfter": {
+            "요청_선점": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@contains(createArray('작성중','검증완료','발송종료','중단'), body('안내_조회')?['NoticeStatus']?['Value'])",
+                  true
+                ]
+              },
+              {
+                "equals": [
+                  "@empty(trim(coalesce(triggerOutputs()?['body/Editor/Email'], '')))",
+                  false
+                ]
+              },
+              {
+                "equals": [
+                  "@contains(split(replace(replace(toLower(concat(coalesce(body('안내_조회')?['ApproverEmails'], ''), ';', coalesce(body('안내_조회')?['TestRecipient'], ''))), ' ', ''), ',', ';'), ';'), toLower(trim(coalesce(triggerOutputs()?['body/Editor/Email'], ''))))",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "실행불가_종료": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          }
+        },
+        "테스트수신자_확인": {
+          "type": "If",
+          "runAfter": {
+            "실행가능_확인": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(trim(coalesce(body('안내_조회')?['TestRecipient'], '')))",
+                  false
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "테스트수신자_없음_종료": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "TestRecipientEmpty",
+                    "message": "결과안내 목록의 TestRecipient(테스트 수신자)가 비어 있어 중단했습니다. 앱에서 결과안내를 다시 쓰거나 담당자 주소를 직접 입력한 뒤 다시 요청하세요."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "대상자_조회": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 대상자 목록 (cto_HRRecipientList)')",
+              "$filter": "NoticeCode eq '@{body('안내_조회')?['NoticeCode']}'",
+              "$top": 5000
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline_1"
+            }
+          },
+          "runAfter": {
+            "테스트수신자_확인": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "dd575e05-f6c9-4432-9fd3-252f2ca62fe9"
+          }
+        },
+        "오류건수_초기화": {
+          "type": "InitializeVariable",
+          "runAfter": {
+            "대상자_조회": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "variables": [
+              {
+                "name": "ErrorCount",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "오류목록_초기화": {
+          "type": "InitializeVariable",
+          "runAfter": {
+            "오류건수_초기화": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "variables": [
+              {
+                "name": "ErrorRows",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "대상자별_반복": {
+          "type": "Foreach",
+          "runAfter": {
+            "오류목록_초기화": [
+              "Succeeded"
+            ]
+          },
+          "foreach": "@body('대상자_조회')?['value']",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 1
+            }
+          },
+          "actions": {
+            "주소록_확인": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+                  "operationId": "UserProfile_V2",
+                  "connectionName": "shared_office365users"
+                },
+                "parameters": {
+                  "id": "@items('대상자별_반복')?['RecipientEmail']"
+                }
+              }
+            },
+            "중복_찾기": {
+              "type": "Query",
+              "runAfter": {
+                "주소록_확인": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut"
+                ]
+              },
+              "inputs": {
+                "from": "@body('대상자_조회')?['value']",
+                "where": "@equals(trim(string(coalesce(item()?['EmployeeId'], ''))), trim(string(coalesce(items('대상자별_반복')?['EmployeeId'], ''))))"
+              }
+            },
+            "본문_자리_확인": {
+              "type": "Compose",
+              "runAfter": {
+                "중복_찾기": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@or(if(empty(trim(coalesce(items('대상자별_반복')?['PersonalBodyHtml'], ''))), or(contains(replace(replace(coalesce(body('안내_조회')?['BodyHtml'], ''), '{{Name}}', ''), '{{ResultTable}}', ''), '{{'), contains(coalesce(body('안내_조회')?['BodyHtml'], ''), '확정 후 입력')), or(contains(coalesce(items('대상자별_반복')?['PersonalBodyHtml'], ''), '{{'), contains(coalesce(items('대상자별_반복')?['PersonalBodyHtml'], ''), '확정 후 입력'))), contains(replace(coalesce(body('안내_조회')?['MailSubject'], ''), '{{Name}}', ''), '{{'))"
+            },
+            "문제내용_작성": {
+              "type": "Compose",
+              "runAfter": {
+                "본문_자리_확인": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@concat(if(equals(actions('주소록_확인')?['status'], 'Succeeded'), '', '주소 없음; '), if(greater(length(body('중복_찾기')), 1), '중복; ', ''), if(and(not(empty(trim(coalesce(body('안내_조회')?['Label1'], '')))), empty(trim(coalesce(items('대상자별_반복')?['Value1'], '')))), '값1 비어 있음; ', ''), if(and(not(empty(trim(coalesce(body('안내_조회')?['Label2'], '')))), empty(trim(coalesce(items('대상자별_반복')?['Value2'], '')))), '값2 비어 있음; ', ''), if(and(not(empty(trim(coalesce(body('안내_조회')?['Label3'], '')))), empty(trim(coalesce(items('대상자별_반복')?['Value3'], '')))), '값3 비어 있음; ', ''), if(and(not(empty(trim(coalesce(body('안내_조회')?['Label4'], '')))), empty(trim(coalesce(items('대상자별_반복')?['Value4'], '')))), '값4 비어 있음; ', ''), if(and(not(empty(trim(coalesce(body('안내_조회')?['Label5'], '')))), empty(trim(coalesce(items('대상자별_반복')?['Value5'], '')))), '값5 비어 있음; ', ''), if(outputs('본문_자리_확인'), '본문·제목에 치환 안 된 자리 또는 확정 전 문구 있음; ', ''))"
+            },
+            "검증결과_작성": {
+              "type": "Compose",
+              "runAfter": {
+                "문제내용_작성": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@if(empty(outputs('문제내용_작성')), 'OK', trim(outputs('문제내용_작성')))"
+            },
+            "검증결과_기록": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "connectionName": "shared_sharepointonline_1"
+                },
+                "parameters": {
+                  "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+                  "parameters/method": "POST",
+                  "parameters/uri": "_api/web/lists(guid'@{parameters('HR 결과안내 대상자 목록 (cto_HRRecipientList)')}')/items(@{items('대상자별_반복')?['ID']})",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=nometadata",
+                    "Content-Type": "application/json;odata=nometadata",
+                    "X-HTTP-Method": "MERGE",
+                    "IF-MATCH": "*"
+                  },
+                  "parameters/body": "@{string(addProperty(json('{}'), 'CheckResult', outputs('검증결과_작성')))}"
+                }
+              },
+              "runAfter": {
+                "검증결과_작성": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "오류_여부": {
+              "type": "If",
+              "runAfter": {
+                "검증결과_기록": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('검증결과_작성')",
+                        "OK"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "오류건수_증가": {
+                  "type": "IncrementVariable",
+                  "runAfter": {},
+                  "inputs": {
+                    "name": "ErrorCount",
+                    "value": 1
+                  }
+                },
+                "오류목록_추가": {
+                  "type": "AppendToArrayVariable",
+                  "runAfter": {
+                    "오류건수_증가": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "name": "ErrorRows",
+                    "value": "@concat('<tr><td>', items('대상자별_반복')?['Title'], '</td><td>', items('대상자별_반복')?['RecipientEmail'], '</td><td>', outputs('검증결과_작성'), '</td></tr>')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "요약메일_발송": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "대상자별_반복": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "operationId": "SendEmailV2",
+              "connectionName": "shared_office365"
+            },
+            "parameters": {
+              "emailMessage/To": "@body('안내_조회')?['TestRecipient']",
+              "emailMessage/Subject": "@concat('[검증] ', body('안내_조회')?['Title'], ' · 전체 ', length(body('대상자_조회')?['value']), '명 / 오류 ', variables('ErrorCount'), '명')",
+              "emailMessage/Body": "@if(equals(variables('ErrorCount'), 0), '<p>검증 오류가 없습니다. 안내 상태를 검증완료로 바꿨습니다.</p>', concat('<p>검증 오류 ', variables('ErrorCount'), '건이 있습니다. 대상자 목록에서 수정한 뒤 다시 검증하세요.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr style=\"background:#f2f2f2\"><th>성명</th><th>이메일</th><th>검증 결과</th></tr>', join(variables('ErrorRows'), ''), '</table>'))",
+              "emailMessage/Importance": "Normal"
+            }
+          }
+        },
+        "오류없음_확인": {
+          "type": "If",
+          "runAfter": {
+            "요약메일_발송": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@variables('ErrorCount')",
+                  0
+                ]
+              },
+              {
+                "equals": [
+                  "@actions('대상자별_반복')?['status']",
+                  "Succeeded"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "검증완료_표시": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "connectionName": "shared_sharepointonline_1"
+                },
+                "parameters": {
+                  "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+                  "parameters/method": "POST",
+                  "parameters/uri": "_api/web/lists(guid'@{parameters('HR 결과안내 목록 (cto_HRNoticeList)')}')/items(@{triggerOutputs()?['body/ID']})",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=nometadata",
+                    "Content-Type": "application/json;odata=nometadata",
+                    "X-HTTP-Method": "MERGE",
+                    "IF-MATCH": "*"
+                  },
+                  "parameters/body": "{\"NoticeStatus\":\"검증완료\"}"
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "요청_선점": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "안내_조회": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline_1",
+              "operationId": "HttpRequest"
+            },
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "parameters/method": "POST",
+              "parameters/uri": "_api/web/lists(guid'@{parameters('HR 결과안내 목록 (cto_HRNoticeList)')}')/items(@{triggerOutputs()?['body/ID']})",
+              "parameters/headers": {
+                "Accept": "application/json;odata=nometadata",
+                "Content-Type": "application/json;odata=nometadata",
+                "X-HTTP-Method": "MERGE",
+                "IF-MATCH": "@{body('안내_조회')?['@odata.etag']}"
+              },
+              "parameters/body": "{\"RunRequest\":null}"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

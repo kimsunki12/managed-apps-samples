@@ -1,0 +1,737 @@
+{
+  "schemaVersion": "contoso-core-skills-v1",
+  "source": "핵심스킬정의_261026_최종_1202.xlsx",
+  "mappingSource": "문항_핵심스킬매핑_261110_최종_1202.xlsx",
+  "labelMaxChars": 10,
+  "standardFields": {
+    "SW(WEB)": {
+      "field": "SW(SE)",
+      "option": "웹 기반 개발자(SQL)",
+      "skills": [
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "AX 역량",
+        "웹 기반 개발자(SQL)"
+      ]
+    },
+    "SW(APP)": {
+      "field": "SW(SE)",
+      "option": "앱기반 개발자",
+      "skills": [
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "AX 역량",
+        "앱기반 개발자"
+      ]
+    },
+    "SW(BA)": {
+      "field": "SW(BA)",
+      "option": null,
+      "skills": [
+        "업무 컨설팅 및 사업화 전략 수립",
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "AX 역량"
+      ],
+      "mappingSkills": [
+        "업무 컨설팅 및 사업화 전략 수립",
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "데이터 품질·전환",
+        "논리데이터모델링",
+        "물리데이터모델링",
+        "데이터 표준화",
+        "AX 역량"
+      ]
+    },
+    "PM": {
+      "field": "PM",
+      "option": null,
+      "skills": [
+        "프로젝트 관리 영역",
+        "최신 프로젝트 수행방법론",
+        "제안 역량",
+        "AX 역량"
+      ],
+      "mappingSkills": [
+        "프로젝트 관리 영역",
+        "프로젝트 관리 방법",
+        "프로젝트 법제도",
+        "최신 프로젝트 수행방법론",
+        "애자일 방법론",
+        "제안 역량",
+        "AX 역량",
+        "생성형 AI 기본 이해"
+      ]
+    },
+    "ERP(FI)": {
+      "field": "ERP",
+      "option": "FI (재무회계)",
+      "skills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량",
+        "FI (재무회계)"
+      ],
+      "mappingSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "S/4HANA 구조",
+        "Cloud·최신기술",
+        "ERP 아키텍처",
+        "SAP ERP 모듈",
+        "컨설팅 역량",
+        "FI (재무회계)",
+        "AX 역량",
+        "E2E 프로세스 이해",
+        "AI·자동화 구현"
+      ]
+    },
+    "ERP(CO)": {
+      "field": "ERP",
+      "option": "CO (관리회계)",
+      "skills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량",
+        "CO (관리회계)"
+      ],
+      "mappingSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "S/4HANA 구조",
+        "Cloud·최신기술",
+        "ERP 아키텍처",
+        "SAP ERP 모듈",
+        "컨설팅 역량",
+        "CO (관리회계)",
+        "AX 역량",
+        "E2E 프로세스 이해",
+        "AI·자동화 구현"
+      ]
+    },
+    "ERP(MM)": {
+      "field": "ERP",
+      "option": "MM (구매관리)",
+      "skills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량",
+        "MM (구매관리)"
+      ],
+      "mappingSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "S/4HANA 구조",
+        "Cloud·최신기술",
+        "ERP 아키텍처",
+        "SAP ERP 모듈",
+        "컨설팅 역량",
+        "MM (구매관리)",
+        "AX 역량",
+        "E2E 프로세스 이해",
+        "AI·자동화 구현"
+      ]
+    },
+    "ERP(SD)": {
+      "field": "ERP",
+      "option": "SD (영업관리)",
+      "skills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량",
+        "SD (영업관리)"
+      ],
+      "mappingSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "S/4HANA 구조",
+        "Cloud·최신기술",
+        "ERP 아키텍처",
+        "SAP ERP 모듈",
+        "컨설팅 역량",
+        "SD (영업관리)",
+        "AX 역량",
+        "E2E 프로세스 이해",
+        "AI·자동화 구현"
+      ]
+    },
+    "ERP(PP)": {
+      "field": "ERP",
+      "option": "PP (생산관리)",
+      "skills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량",
+        "PP (생산관리)"
+      ],
+      "mappingSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "S/4HANA 구조",
+        "Cloud·최신기술",
+        "ERP 아키텍처",
+        "SAP ERP 모듈",
+        "컨설팅 역량",
+        "PP (생산관리)",
+        "AX 역량",
+        "E2E 프로세스 이해",
+        "AI·자동화 구현"
+      ]
+    },
+    "Security(네트워크/클라우드)": {
+      "field": "Security",
+      "option": "네트워크 / 클라우드",
+      "skills": [
+        "시스템 보안",
+        "네트워크 보안",
+        "정보보안 일반",
+        "애플리케이션 보안",
+        "AI 및 신기술 보안 (AX 역량)",
+        "보안관리 및 법규",
+        "네트워크 / 클라우드"
+      ]
+    },
+    "Security(보안진단/침투테스트)": {
+      "field": "Security",
+      "option": "보안진단 / 침투테스트",
+      "skills": [
+        "시스템 보안",
+        "네트워크 보안",
+        "정보보안 일반",
+        "애플리케이션 보안",
+        "AI 및 신기술 보안 (AX 역량)",
+        "보안관리 및 법규",
+        "보안진단 / 침투테스트"
+      ]
+    },
+    "Security(PC/서버/내부정보)": {
+      "field": "Security",
+      "option": "PC / 서버 / 내부정보",
+      "skills": [
+        "시스템 보안",
+        "네트워크 보안",
+        "정보보안 일반",
+        "애플리케이션 보안",
+        "AI 및 신기술 보안 (AX 역량)",
+        "보안관리 및 법규",
+        "PC / 서버 / 내부정보"
+      ]
+    },
+    "Security(개인정보/컴플라이언스)": {
+      "field": "Security",
+      "option": "개인정보 / 컴플라이언스",
+      "skills": [
+        "시스템 보안",
+        "네트워크 보안",
+        "정보보안 일반",
+        "애플리케이션 보안",
+        "AI 및 신기술 보안 (AX 역량)",
+        "보안관리 및 법규",
+        "개인정보 / 컴플라이언스"
+      ]
+    },
+    "QA": {
+      "field": "QA",
+      "option": null,
+      "skills": [
+        "SW품질관리 개요",
+        "SW생명주기",
+        "프로젝트 품질 관리",
+        "운영 품질 관리 (Service Quality)",
+        "DevOps 기반 품질 관리",
+        "테스트 관리 및 검증 활동",
+        "AX 역량"
+      ]
+    },
+    "TA": {
+      "field": "TA",
+      "option": null,
+      "skills": [
+        "운영체제(OS)",
+        "아키텍처 구성",
+        "용량산정",
+        "고가용성 확보",
+        "클라우드 아키텍처",
+        "AX 역량"
+      ]
+    },
+    "AA": {
+      "field": "AA",
+      "option": null,
+      "skills": [
+        "AA 모델링",
+        "AA설계및구축",
+        "AA운영 및 문제해결",
+        "AX 역량"
+      ]
+    },
+    "DBA(Oracle)": {
+      "field": "DB",
+      "option": "DBㆍ오라클",
+      "skills": [
+        "데이터베이스",
+        "데이터베이스 설계,구축",
+        "AI,빅데이터",
+        "AX 역량",
+        "DBㆍ오라클"
+      ]
+    },
+    "DBA(MSSQL)": {
+      "field": "DB",
+      "option": "DBㆍMSSQL",
+      "skills": [
+        "데이터베이스",
+        "데이터베이스 설계,구축",
+        "AI,빅데이터",
+        "AX 역량",
+        "DBㆍMSSQL"
+      ]
+    },
+    "DA": {
+      "field": "DA",
+      "option": null,
+      "skills": [
+        "데이터베이스",
+        "데이터아키텍처",
+        "AI,빅데이터",
+        "AX 역량"
+      ],
+      "mappingSkills": [
+        "데이터베이스",
+        "DBMS",
+        "데이터아키텍처",
+        "데이터표준화",
+        "논리데이터 모델링",
+        "물리데이터 모델링",
+        "AI,빅데이터",
+        "AX 역량"
+      ]
+    },
+    "AI(언어)": {
+      "field": "AI",
+      "option": "언어 AI엔지니어링",
+      "skills": [
+        "AI 데이터 전처리",
+        "AI 모델 개발 (설계, 평가, 튜닝)",
+        "AI 시스템 구축",
+        "AX 역량",
+        "언어 AI엔지니어링"
+      ]
+    },
+    "AI(비전)": {
+      "field": "AI",
+      "option": "비전 AI엔지니어링",
+      "skills": [
+        "AI 데이터 전처리",
+        "AI 모델 개발 (설계, 평가, 튜닝)",
+        "AI 시스템 구축",
+        "AX 역량",
+        "비전 AI엔지니어링"
+      ]
+    },
+    "AI(MLOps)": {
+      "field": "AI",
+      "option": "MLOps 엔지니어링",
+      "skills": [
+        "AI 데이터 전처리",
+        "AI 모델 개발 (설계, 평가, 튜닝)",
+        "AI 시스템 구축",
+        "AX 역량",
+        "MLOps 엔지니어링"
+      ]
+    },
+    "DS": {
+      "field": "DS",
+      "option": null,
+      "skills": [
+        "데이터과학(분석)",
+        "데이터 웨어하우스",
+        "SQL",
+        "AX역량"
+      ]
+    },
+    "DE": {
+      "field": "DE",
+      "option": null,
+      "skills": [
+        "데이터 플랫폼",
+        "데이터 구성",
+        "데이터 활용",
+        "AX역량"
+      ]
+    },
+    "Infra": {
+      "field": "Infra",
+      "option": null,
+      "skills": [
+        "운영체제(OS)",
+        "용량산정",
+        "고가용성 확보",
+        "인프라 서비스 관리",
+        "Kubernetes 역량",
+        "AX 역량"
+      ]
+    },
+    "Cloud": {
+      "field": "Cloud",
+      "option": null,
+      "skills": [
+        "운영체제(OS)",
+        "용량산정",
+        "고가용성 확보",
+        "퍼블릭 클라우드",
+        "AX 역량"
+      ]
+    },
+    "N/W": {
+      "field": "N/W",
+      "option": null,
+      "skills": [
+        "Datacenter Network(LAN)",
+        "Access Network(WAN)",
+        "Network/인터넷 서비스",
+        "네트워크 신기술",
+        "AX 역량"
+      ]
+    }
+  },
+  "definitionFields": {
+    "DS": {
+      "declaredTotal": 4,
+      "commonSkills": [
+        "데이터과학(분석)",
+        "데이터 웨어하우스",
+        "SQL",
+        "AX역량"
+      ],
+      "choice": null
+    },
+    "DE": {
+      "declaredTotal": 4,
+      "commonSkills": [
+        "데이터 플랫폼",
+        "데이터 구성",
+        "데이터 활용",
+        "AX역량"
+      ],
+      "choice": null
+    },
+    "SW(SE)": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "AX 역량"
+      ],
+      "choice": {
+        "kind": "row",
+        "group": "개발자",
+        "options": [
+          "웹 기반 개발자(SQL)",
+          "앱기반 개발자"
+        ]
+      }
+    },
+    "SW(BA)": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "업무 컨설팅 및 사업화 전략 수립",
+        "방법론 및 프로세스 모델링 분석",
+        "화면설계 및 프로세스 모델링 설계",
+        "데이터 표준화 및 데이터 모델링",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "QA": {
+      "declaredTotal": 7,
+      "commonSkills": [
+        "SW품질관리 개요",
+        "SW생명주기",
+        "프로젝트 품질 관리",
+        "운영 품질 관리 (Service Quality)",
+        "DevOps 기반 품질 관리",
+        "테스트 관리 및 검증 활동",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "TA": {
+      "declaredTotal": 6,
+      "commonSkills": [
+        "운영체제(OS)",
+        "아키텍처 구성",
+        "용량산정",
+        "고가용성 확보",
+        "클라우드 아키텍처",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "AA": {
+      "declaredTotal": 4,
+      "commonSkills": [
+        "AA 모델링",
+        "AA설계및구축",
+        "AA운영 및 문제해결",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "PM": {
+      "declaredTotal": 4,
+      "commonSkills": [
+        "프로젝트 관리 영역",
+        "최신 프로젝트 수행방법론",
+        "제안 역량",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "Infra": {
+      "declaredTotal": 6,
+      "commonSkills": [
+        "운영체제(OS)",
+        "용량산정",
+        "고가용성 확보",
+        "인프라 서비스 관리",
+        "Kubernetes 역량",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "Security": {
+      "declaredTotal": 7,
+      "commonSkills": [
+        "시스템 보안",
+        "네트워크 보안",
+        "정보보안 일반",
+        "애플리케이션 보안",
+        "AI 및 신기술 보안 (AX 역량)",
+        "보안관리 및 법규"
+      ],
+      "choice": {
+        "kind": "skill",
+        "group": null,
+        "options": [
+          "네트워크 / 클라우드",
+          "보안진단 / 침투테스트",
+          "PC / 서버 / 내부정보",
+          "개인정보 / 컴플라이언스"
+        ]
+      }
+    },
+    "AI": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "AI 데이터 전처리",
+        "AI 모델 개발 (설계, 평가, 튜닝)",
+        "AI 시스템 구축",
+        "AX 역량"
+      ],
+      "choice": {
+        "kind": "row",
+        "group": "언어, 비전, MLOps",
+        "options": [
+          "언어 AI엔지니어링",
+          "비전 AI엔지니어링",
+          "MLOps 엔지니어링"
+        ]
+      }
+    },
+    "Cloud": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "운영체제(OS)",
+        "용량산정",
+        "고가용성 확보",
+        "퍼블릭 클라우드",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "ERP": {
+      "declaredTotal": 3,
+      "commonSkills": [
+        "SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)",
+        "AX 역량"
+      ],
+      "choice": {
+        "kind": "skill",
+        "group": null,
+        "options": [
+          "FI (재무회계)",
+          "CO (관리회계)",
+          "MM (구매관리)",
+          "SD (영업관리)",
+          "PP (생산관리)"
+        ]
+      }
+    },
+    "N/W": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "Datacenter Network(LAN)",
+        "Access Network(WAN)",
+        "Network/인터넷 서비스",
+        "네트워크 신기술",
+        "AX 역량"
+      ],
+      "choice": null
+    },
+    "DB": {
+      "declaredTotal": 5,
+      "commonSkills": [
+        "데이터베이스",
+        "데이터베이스 설계,구축",
+        "AI,빅데이터",
+        "AX 역량"
+      ],
+      "choice": {
+        "kind": "row",
+        "group": "운영관리",
+        "options": [
+          "DBㆍ오라클",
+          "DBㆍMSSQL"
+        ]
+      }
+    },
+    "DA": {
+      "declaredTotal": 4,
+      "commonSkills": [
+        "데이터베이스",
+        "데이터아키텍처",
+        "AI,빅데이터",
+        "AX 역량"
+      ],
+      "choice": null
+    }
+  },
+  "warnings": {
+    "counts": {
+      "COMPONENT_FROM_SKILL_NAME": 5,
+      "LABEL_TOO_LONG": 20,
+      "MERGE_MISSING": 1,
+      "NAME_SPACING_DIFFERS": 1,
+      "ORDER_DIFFERS": 3
+    },
+    "messages": [
+      {
+        "code": "NAME_SPACING_DIFFERS",
+        "message": "분야 「AI」: 개요 시트 「언어 AI 엔지니어링」와 상세 시트 「언어 AI엔지니어링」는 띄어쓰기·표기만 다릅니다(상세 시트 표기를 사용)."
+      },
+      {
+        "code": "ORDER_DIFFERS",
+        "message": "분야 「AI」: 상세 시트의 핵심스킬 순서(택1 옵션 위치)가 개요 시트와 달라 개요 시트 순서(공통 스킬 → 택1 옵션)로 맞췄습니다."
+      },
+      {
+        "code": "MERGE_MISSING",
+        "message": "시트 「기술분야별 핵심스킬 정의」 B226:B229: 병합되지 않은 빈 칸이라 위의 핵심스킬 「SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)」의 이어진 행으로 읽었습니다."
+      },
+      {
+        "code": "COMPONENT_FROM_SKILL_NAME",
+        "message": "시트 「기술분야별 핵심스킬 정의」 230행: 핵심스킬 「FI (재무회계)」의 구성요소가 '-'이고 세부 설명에 소제목이 없어 구성요소 이름을 핵심스킬명으로 썼습니다."
+      },
+      {
+        "code": "COMPONENT_FROM_SKILL_NAME",
+        "message": "시트 「기술분야별 핵심스킬 정의」 231행: 핵심스킬 「CO (관리회계)」의 구성요소가 '-'이고 세부 설명에 소제목이 없어 구성요소 이름을 핵심스킬명으로 썼습니다."
+      },
+      {
+        "code": "COMPONENT_FROM_SKILL_NAME",
+        "message": "시트 「기술분야별 핵심스킬 정의」 232행: 핵심스킬 「MM (구매관리)」의 구성요소가 '-'이고 세부 설명에 소제목이 없어 구성요소 이름을 핵심스킬명으로 썼습니다."
+      },
+      {
+        "code": "COMPONENT_FROM_SKILL_NAME",
+        "message": "시트 「기술분야별 핵심스킬 정의」 233행: 핵심스킬 「SD (영업관리)」의 구성요소가 '-'이고 세부 설명에 소제목이 없어 구성요소 이름을 핵심스킬명으로 썼습니다."
+      },
+      {
+        "code": "COMPONENT_FROM_SKILL_NAME",
+        "message": "시트 「기술분야별 핵심스킬 정의」 234행: 핵심스킬 「PP (생산관리)」의 구성요소가 '-'이고 세부 설명에 소제목이 없어 구성요소 이름을 핵심스킬명으로 썼습니다."
+      },
+      {
+        "code": "ORDER_DIFFERS",
+        "message": "분야 「ERP」: 상세 시트의 핵심스킬 순서(택1 옵션 위치)가 개요 시트와 달라 개요 시트 순서(공통 스킬 → 택1 옵션)로 맞췄습니다."
+      },
+      {
+        "code": "ORDER_DIFFERS",
+        "message": "분야 「DB」: 상세 시트의 핵심스킬 순서(택1 옵션 위치)가 개요 시트와 달라 개요 시트 순서(공통 스킬 → 택1 옵션)로 맞췄습니다."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(SE)」 핵심스킬 「방법론 및 프로세스 모델링 분석」: 공백을 뺀 13자로 10자를 넘습니다(방사 차트 라벨 「방법론 및 프로세스 모델링 분석」 13자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(SE)」 핵심스킬 「화면설계 및 프로세스 모델링 설계」: 공백을 뺀 14자로 10자를 넘습니다(방사 차트 라벨 「화면설계 및 프로세스 모델링 설계」 14자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(SE)」 핵심스킬 「데이터 표준화 및 데이터 모델링」: 공백을 뺀 13자로 10자를 넘습니다(방사 차트 라벨 「데이터 표준화 및 데이터 모델링」 13자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(SE)」 핵심스킬 「웹 기반 개발자(SQL)」: 공백을 뺀 11자로 10자를 넘습니다(방사 차트 라벨 「웹 기반 개발자(SQL)」 11자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(BA)」 핵심스킬 「업무 컨설팅 및 사업화 전략 수립」: 공백을 뺀 13자로 10자를 넘습니다(방사 차트 라벨 「업무 컨설팅 및 사업화 전략 수립」 13자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(BA)」 핵심스킬 「방법론 및 프로세스 모델링 분석」: 공백을 뺀 13자로 10자를 넘습니다(방사 차트 라벨 「방법론 및 프로세스 모델링 분석」 13자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(BA)」 핵심스킬 「화면설계 및 프로세스 모델링 설계」: 공백을 뺀 14자로 10자를 넘습니다(방사 차트 라벨 「화면설계 및 프로세스 모델링 설계」 14자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「SW(BA)」 핵심스킬 「데이터 표준화 및 데이터 모델링」: 공백을 뺀 13자로 10자를 넘습니다(방사 차트 라벨 「데이터 표준화 및 데이터 모델링」 13자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「QA」 핵심스킬 「운영 품질 관리 (Service Quality)」: 공백을 뺀 22자로 10자를 넘습니다(방사 차트 라벨 「운영 품질 관리」 6자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「QA」 핵심스킬 「DevOps 기반 품질 관리」: 공백을 뺀 12자로 10자를 넘습니다(방사 차트 라벨 「DevOps 기반 품질 관리」 12자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「PM」 핵심스킬 「최신 프로젝트 수행방법론」: 공백을 뺀 11자로 10자를 넘습니다(방사 차트 라벨 「최신 프로젝트 수행방법론」 11자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「Infra」 핵심스킬 「Kubernetes 역량」: 공백을 뺀 12자로 10자를 넘습니다(방사 차트 라벨 「Kubernetes 역량」 12자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「Security」 핵심스킬 「AI 및 신기술 보안 (AX 역량)」: 공백을 뺀 14자로 10자를 넘습니다(방사 차트 라벨 「AI 및 신기술 보안」 8자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「Security」 핵심스킬 「개인정보 / 컴플라이언스」: 공백을 뺀 11자로 10자를 넘습니다(방사 차트 라벨 「개인정보 / 컴플라이언스」 11자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「AI」 핵심스킬 「AI 모델 개발 (설계, 평가, 튜닝)」: 공백을 뺀 16자로 10자를 넘습니다(방사 차트 라벨 「AI 모델 개발」 6자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「ERP」 핵심스킬 「SAP ERP 공통사항 (전략, 아키텍처, 클라우드, 컨설팅 역량 등)」: 공백을 뺀 31자로 10자를 넘습니다(방사 차트 라벨 「SAP ERP 공통사항」 10자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「N/W」 핵심스킬 「Datacenter Network(LAN)」: 공백을 뺀 22자로 10자를 넘습니다(방사 차트 라벨 「Datacenter Network(LAN)」 22자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「N/W」 핵심스킬 「Access Network(WAN)」: 공백을 뺀 18자로 10자를 넘습니다(방사 차트 라벨 「Access Network(WAN)」 18자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「N/W」 핵심스킬 「Network/인터넷 서비스」: 공백을 뺀 14자로 10자를 넘습니다(방사 차트 라벨 「Network/인터넷 서비스」 14자)."
+      },
+      {
+        "code": "LABEL_TOO_LONG",
+        "message": "분야 「DB」 핵심스킬 「데이터베이스 설계,구축」: 공백을 뺀 11자로 10자를 넘습니다(방사 차트 라벨 「데이터베이스 설계,구축」 11자)."
+      }
+    ]
+  }
+}

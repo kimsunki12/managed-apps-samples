@@ -1,0 +1,27 @@
+/* 결과 안내 메일 미리보기 */
+.nm-wrap { display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:14px; align-items:start; width:100%; max-width:1100px; margin:0 auto; box-sizing:border-box; }
+.nm-mail { background:#fff; border:1px solid #cbd5e1; border-top:3px solid #16243e; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,.12), 0 4px 12px rgba(15,23,42,.06); }
+.nm-head { padding:14px 18px; border-bottom:1px solid #e6e8ee; background:#f8f9fc; }
+.nm-head h2 { margin:0 0 8px; font-size:17px; }
+.nm-head dl { display:grid; grid-template-columns:90px 1fr; gap:4px 8px; margin:0; font-size:13px; }
+.nm-head dt { color:#667085; } .nm-head dd { margin:0; }
+.nm-attach { border:1px solid #c9d6f5; background:#eef3fd; color:#1f3f8f; border-radius:6px; padding:2px 8px; font-size:12px; cursor:pointer; }
+.nm-body { width:100%; height:560px; border:0; display:block; }
+.nm-side { background:#fff; border:1px solid #cbd5e1; border-top:3px solid #16243e; border-radius:10px; padding:12px 14px; font-size:12px; box-shadow:0 1px 3px rgba(15,23,42,.12), 0 4px 12px rgba(15,23,42,.06); }
+.nm-side h3 { margin:0 0 6px; font-size:14px; }
+.nm-side p { margin:0 0 8px; color:#52514e; }
+.nm-side table { width:100%; border-collapse:collapse; }
+.nm-side th, .nm-side td { border-bottom:1px solid #e6e8ee; padding:4px; text-align:left; vertical-align:top; }
+.nm-side thead th { color:#52514e; font-weight:600; }
+.nm-side small { display:block; font-weight:400; color:#5f6673; }
+.nm-side code { color:#5f6673; font-size:11px; }
+.nm-side td code { display:block; }
+.nm-side ul { margin:8px 0 0; padding-left:16px; color:#52514e; }
+@media (max-width: 900px) { .nm-wrap { grid-template-columns:1fr; } }
+.nm-lists { margin-top:0; padding-top:0; }
+.nm-lists h3 { margin:0 0 4px; font-size:14px; }
+.nm-lists button { margin:6px 0; }
+.nm-warn { color:#9a6700; } .nm-ok { color:#1e8e4f; } .nm-err { color:#c2410c; word-break:break-all; } .nm-hint { color:#667085; }
+.nm-mode { display:flex; gap:6px; margin-top:10px; }
+.nm-mode button { border:1px solid #c9d6f5; background:#fff; color:#1f3f8f; border-radius:6px; padding:3px 10px; font-size:12px; cursor:pointer; }
+.nm-mode button[aria-pressed="true"] { background:#1f3f8f; color:#fff; border-color:#1f3f8f; }

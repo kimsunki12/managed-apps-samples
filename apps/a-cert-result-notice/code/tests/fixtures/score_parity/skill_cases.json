@@ -1,0 +1,197 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-6(스킬 정답률과 레벨)을 Python(process_inputs.py)과 앱(src/domain/certRules.ts · reportModel.ts)이 똑같이 적용하는지 검사하는 공용 사례다. 기대값은 규칙을 손으로 적용해 만들었고 어느 구현의 출력도 복사하지 않았다. 이 파일은 동결이라 고치지 않는다.",
+  "format": {
+    "숫자": "모든 숫자는 소수를 그대로 보존하는 문자열이다. 비교는 숫자로 한다(\"50.00\"과 \"50\"은 같은 값).",
+    "id": "B6-<번호>",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "input": "earned(그 스킬 문항들의 획득 점수 합) · max(그 스킬 문항들의 배점 합) · decimalPlaces(Python이 내보내는 소수 자리, 앱은 쓰지 않는다)",
+    "exact": "정확한 정답률 = earned ÷ max × 100. 값이 끝나는 소수일 때만 적는다(33.333…처럼 끝나지 않으면 생략). 레벨은 항상 이 정확한 값으로 정한다",
+    "emitted": "Python normalized.json 스킬 항목. rate는 decimalPlaces 자리에서 버린 값, level은 Python 값(강점 · 집중 보완 · 최우선 보완)",
+    "display": "앱 화면 값. rate는 정확한 값의 정수 부분(소수 없이 버림, 퍼센트 기호 제외), label은 화면 라벨(강점 · 보완 · 집중 보완). Python level과 화면 label은 강점→강점 · 집중 보완→보완 · 최우선 보완→집중 보완으로 대응한다",
+    "경계": "강점은 75 이상, 집중 보완(화면 보완)은 50 이상 75 미만, 그 아래가 최우선 보완(화면 집중 보완). 정확한 값 74.999는 강점이 아니고 49.999는 집중 보완이 아니다"
+  },
+  "cases": [
+    {
+      "id": "B6-01", "title": "배점 25점 스킬에서 0점은 최우선 보완", "rules": ["S-6"],
+      "input": {"earned": "0", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "0"},
+      "emitted": {"rate": "0.00", "level": "최우선 보완"},
+      "display": {"rate": "0", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-02", "title": "정답률 49.99는 50 바로 아래라 최우선 보완", "rules": ["S-6"],
+      "input": {"earned": "12.4975", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "49.99"},
+      "emitted": {"rate": "49.99", "level": "최우선 보완"},
+      "display": {"rate": "49", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-03", "title": "정확한 정답률 49.999는 최우선 보완이다. 내보낸 값은 49.99이고 반올림하면 50.00이 되어 집중 보완이 되는 함정", "rules": ["S-2", "S-6"],
+      "input": {"earned": "12.49975", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "49.999"},
+      "emitted": {"rate": "49.99", "level": "최우선 보완"},
+      "display": {"rate": "49", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-04", "title": "정확히 50은 집중 보완(화면 보완)", "rules": ["S-6"],
+      "input": {"earned": "12.5", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "50"},
+      "emitted": {"rate": "50.00", "level": "집중 보완"},
+      "display": {"rate": "50", "label": "보완"}
+    },
+    {
+      "id": "B6-05", "title": "정답률 74.99는 75 바로 아래라 집중 보완(화면 보완)", "rules": ["S-6"],
+      "input": {"earned": "18.7475", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "74.99"},
+      "emitted": {"rate": "74.99", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    },
+    {
+      "id": "B6-06", "title": "정확한 정답률 74.999는 집중 보완(화면 보완)이다. 내보낸 값은 74.99이고 반올림하면 75.00이 되어 강점이 되는 함정", "rules": ["S-2", "S-6"],
+      "input": {"earned": "18.74975", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "74.999"},
+      "emitted": {"rate": "74.99", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    },
+    {
+      "id": "B6-07", "title": "정확히 75는 강점", "rules": ["S-6"],
+      "input": {"earned": "18.75", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "75"},
+      "emitted": {"rate": "75.00", "level": "강점"},
+      "display": {"rate": "75", "label": "강점"}
+    },
+    {
+      "id": "B6-08", "title": "만점은 100이고 강점", "rules": ["S-6"],
+      "input": {"earned": "25", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "100"},
+      "emitted": {"rate": "100.00", "level": "강점"},
+      "display": {"rate": "100", "label": "강점"}
+    },
+    {
+      "id": "B6-09", "title": "14.25 ÷ 25 × 100은 정확히 57이다. 부동소수점으로 계산하면 56.99999999999999가 되어 정수 부분이 56이 되는 함정", "rules": ["S-6", "S-10"],
+      "input": {"earned": "14.25", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "57"},
+      "emitted": {"rate": "57.00", "level": "집중 보완"},
+      "display": {"rate": "57", "label": "보완"}
+    },
+    {
+      "id": "B6-10", "title": "7.25 ÷ 25 × 100은 정확히 29이다. 부동소수점으로 계산하면 28.999999999999996이 되어 정수 부분이 28이 되는 함정", "rules": ["S-6", "S-10"],
+      "input": {"earned": "7.25", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "29"},
+      "emitted": {"rate": "29.00", "level": "최우선 보완"},
+      "display": {"rate": "29", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-11", "title": "14.5 ÷ 25 × 100은 정확히 58이다. 부동소수점으로 계산하면 57.99999999999999가 되어 정수 부분이 57이 되는 함정", "rules": ["S-6", "S-10"],
+      "input": {"earned": "14.5", "max": "25", "decimalPlaces": 2},
+      "exact": {"rate": "58"},
+      "emitted": {"rate": "58.00", "level": "집중 보완"},
+      "display": {"rate": "58", "label": "보완"}
+    },
+    {
+      "id": "B6-12", "title": "배점 75점 스킬에서 25점은 33.333…이라 내보낸 값은 33.33이고 최우선 보완", "rules": ["S-2", "S-6"],
+      "input": {"earned": "25", "max": "75", "decimalPlaces": 2},
+      "emitted": {"rate": "33.33", "level": "최우선 보완"},
+      "display": {"rate": "33", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-13", "title": "배점 75점 스킬에서 37.49점은 49.9866…이라 내보낸 값은 49.98이고 최우선 보완", "rules": ["S-2", "S-6"],
+      "input": {"earned": "37.49", "max": "75", "decimalPlaces": 2},
+      "emitted": {"rate": "49.98", "level": "최우선 보완"},
+      "display": {"rate": "49", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-14", "title": "배점 75점 스킬에서 37.5점은 정확히 50이라 집중 보완(화면 보완)", "rules": ["S-6"],
+      "input": {"earned": "37.5", "max": "75", "decimalPlaces": 2},
+      "exact": {"rate": "50"},
+      "emitted": {"rate": "50.00", "level": "집중 보완"},
+      "display": {"rate": "50", "label": "보완"}
+    },
+    {
+      "id": "B6-15", "title": "배점 75점 스킬에서 56.24점은 74.9866…이라 내보낸 값은 74.98이고 집중 보완(화면 보완)", "rules": ["S-2", "S-6"],
+      "input": {"earned": "56.24", "max": "75", "decimalPlaces": 2},
+      "emitted": {"rate": "74.98", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    },
+    {
+      "id": "B6-16", "title": "배점 75점 스킬에서 56.25점은 정확히 75라 강점", "rules": ["S-6"],
+      "input": {"earned": "56.25", "max": "75", "decimalPlaces": 2},
+      "exact": {"rate": "75"},
+      "emitted": {"rate": "75.00", "level": "강점"},
+      "display": {"rate": "75", "label": "강점"}
+    },
+    {
+      "id": "B6-17", "title": "배점 75점 스킬에서 50점은 66.666…이라 내보낸 값은 66.66이다. 반올림하면 66.67이 되는 함정. 집중 보완(화면 보완)", "rules": ["S-2", "S-6"],
+      "input": {"earned": "50", "max": "75", "decimalPlaces": 2},
+      "emitted": {"rate": "66.66", "level": "집중 보완"},
+      "display": {"rate": "66", "label": "보완"}
+    },
+    {
+      "id": "B6-18", "title": "배점 75점 스킬에서 74.99점은 99.9866…이라 내보낸 값은 99.98이고 강점", "rules": ["S-2", "S-6"],
+      "input": {"earned": "74.99", "max": "75", "decimalPlaces": 2},
+      "emitted": {"rate": "99.98", "level": "강점"},
+      "display": {"rate": "99", "label": "강점"}
+    },
+    {
+      "id": "B6-19", "title": "배점 100점 스킬에서 49.99점은 49.99라 최우선 보완", "rules": ["S-6"],
+      "input": {"earned": "49.99", "max": "100", "decimalPlaces": 2},
+      "exact": {"rate": "49.99"},
+      "emitted": {"rate": "49.99", "level": "최우선 보완"},
+      "display": {"rate": "49", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-20", "title": "배점 100점 스킬에서 74.99점은 74.99라 집중 보완(화면 보완)", "rules": ["S-6"],
+      "input": {"earned": "74.99", "max": "100", "decimalPlaces": 2},
+      "exact": {"rate": "74.99"},
+      "emitted": {"rate": "74.99", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    },
+    {
+      "id": "B6-21", "title": "배점 100점 스킬에서 75점은 75라 강점", "rules": ["S-6"],
+      "input": {"earned": "75", "max": "100", "decimalPlaces": 2},
+      "exact": {"rate": "75"},
+      "emitted": {"rate": "75.00", "level": "강점"},
+      "display": {"rate": "75", "label": "강점"}
+    },
+    {
+      "id": "B6-22", "title": "배점 100점 스킬에서 74.999점은 74.999라 내보낸 값은 74.99이고 집중 보완(화면 보완). 반올림하면 75.00이 되어 강점이 되는 함정", "rules": ["S-2", "S-6"],
+      "input": {"earned": "74.999", "max": "100", "decimalPlaces": 2},
+      "exact": {"rate": "74.999"},
+      "emitted": {"rate": "74.99", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    },
+    {
+      "id": "B6-23", "title": "소수 3자리로 내보내면 49.999는 그대로 49.999이고 최우선 보완", "rules": ["S-2", "S-6", "S-9"],
+      "input": {"earned": "12.49975", "max": "25", "decimalPlaces": 3},
+      "exact": {"rate": "49.999"},
+      "emitted": {"rate": "49.999", "level": "최우선 보완"},
+      "display": {"rate": "49", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-24", "title": "소수 0자리로 내보내면 정확히 50은 50이고 집중 보완(화면 보완)", "rules": ["S-2", "S-6", "S-9"],
+      "input": {"earned": "12.5", "max": "25", "decimalPlaces": 0},
+      "exact": {"rate": "50"},
+      "emitted": {"rate": "50", "level": "집중 보완"},
+      "display": {"rate": "50", "label": "보완"}
+    },
+    {
+      "id": "B6-25", "title": "소수 0자리로 내보내면 배점 75점 스킬의 50점은 66.666…을 버려서 66이다. 집중 보완(화면 보완)", "rules": ["S-2", "S-6", "S-9"],
+      "input": {"earned": "50", "max": "75", "decimalPlaces": 0},
+      "emitted": {"rate": "66", "level": "집중 보완"},
+      "display": {"rate": "66", "label": "보완"}
+    },
+    {
+      "id": "B6-26", "title": "소수 1자리로 내보내면 배점 75점 스킬의 25점은 33.333…을 버려서 33.3이고 최우선 보완", "rules": ["S-2", "S-6", "S-9"],
+      "input": {"earned": "25", "max": "75", "decimalPlaces": 1},
+      "emitted": {"rate": "33.3", "level": "최우선 보완"},
+      "display": {"rate": "33", "label": "집중 보완"}
+    },
+    {
+      "id": "B6-27", "title": "소수 0자리로 내보내도 정확한 74.999는 집중 보완(화면 보완)이고 내보낸 값은 74다. 반올림하면 75가 되어 강점이 되는 함정", "rules": ["S-2", "S-6", "S-9"],
+      "input": {"earned": "18.74975", "max": "25", "decimalPlaces": 0},
+      "exact": {"rate": "74.999"},
+      "emitted": {"rate": "74", "level": "집중 보완"},
+      "display": {"rate": "74", "label": "보완"}
+    }
+  ]
+}

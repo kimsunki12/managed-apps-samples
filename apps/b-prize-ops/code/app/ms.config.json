@@ -1,0 +1,56 @@
+{
+  "version": "0.0",
+  "appId": "<APP_ID_CDX>",
+  "appDisplayName": "Fabrikam 현장경품",
+  "environmentId": "Default-<TENANT_ID_CDX>",
+  "description": "Fabrikam 현장경품 이벤트 자동화 (메일 → 배분 → COS → 업무가이드)",
+  "repoType": "native",
+  "cloud": "public",
+  "buildPath": "./dist",
+  "buildCommand": "npm run build",
+  "buildEntryPoint": "index.html",
+  "repositoryId": "<REPO_ID_CDX>",
+  "connectionReferences": {
+    "<CONNECTION_ID>": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "dataSources": [
+        "events",
+        "intakemails",
+        "activitylog",
+        "eventsites",
+        "allocationrules",
+        "eventmovies",
+        "theaters",
+        "sharepointonline"
+      ],
+      "dataSets": {
+        "https://contosocdx.sharepoint.com/sites/Contoso_Demo": {
+          "dataSources": {
+            "events": {
+              "tableName": "Events"
+            },
+            "intakemails": {
+              "tableName": "IntakeMails"
+            },
+            "activitylog": {
+              "tableName": "ActivityLog"
+            },
+            "eventsites": {
+              "tableName": "EventSites"
+            },
+            "allocationrules": {
+              "tableName": "AllocationRules"
+            },
+            "eventmovies": {
+              "tableName": "EventMovies"
+            },
+            "theaters": {
+              "tableName": "Theaters"
+            }
+          }
+        }
+      }
+    }
+  }
+}

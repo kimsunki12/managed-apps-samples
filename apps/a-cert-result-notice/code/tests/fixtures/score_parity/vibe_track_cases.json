@@ -1,0 +1,57 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-12(바이브 대상 직무)를 Python(process_inputs.py의 DEFAULT_VIBE_TRACKS)과 앱(src/domain/certRules.ts의 VIBE_FIELDS)이 똑같이 적용하는지 검사하는 공용 사례다. 이 파일은 동결이라 고치지 않는다(B11-05는 J66에서 잠시 대상으로 바꿨다가 J69로 원래대로 되돌렸다, docs/결정기록.md).",
+  "format": {
+    "id": "B11-<번호>",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "scope": "both는 Python과 앱이 모두 검사하고 python은 Python만 검사한다(앱에는 해당 설정이 없다).",
+    "track": "직무분야 이름",
+    "isVibeTarget": "그 직무분야가 바이브 대상이면 true. 바이브 대상이면 본진단 80% 가중에 바이브 점수를 더하고, 아니면 본진단 100%에 바이브를 더하지 않는다",
+    "appField": "앱이 그 이름을 바꿔 쓰는 표준 직무분야 이름(있을 때만). 앱의 fromCandidate가 옛 이름을 표준 이름으로 바꾼다",
+    "vibeTracksSetting": "운영 기준표 Settings의 vibe_tracks 값(쉼표 목록). 있으면 기본 대상 대신 이 목록이 대상이다",
+    "tracksSheetFlag": "운영 기준표 Tracks 시트의 바이브대상 칸 값. 이 칸은 Python의 대상 목록과 같아야 한다",
+    "targets와 nonTargets": "vibeTracksSetting을 쓴 사례에서 대상이 되는 직무분야와 아닌 직무분야",
+    "expect": "rejected가 있으면 그 오류 코드로 중단한다"
+  },
+  "cases": [
+    {
+      "id": "B11-01", "title": "SW(WEB)은 바이브 대상", "rules": ["S-12"],
+      "scope": "both", "track": "SW(WEB)", "isVibeTarget": true
+    },
+    {
+      "id": "B11-02", "title": "SW(APP)은 바이브 대상", "rules": ["S-12"],
+      "scope": "both", "track": "SW(APP)", "isVibeTarget": true
+    },
+    {
+      "id": "B11-03", "title": "AA는 바이브 대상", "rules": ["S-12"],
+      "scope": "both", "track": "AA", "isVibeTarget": true
+    },
+    {
+      "id": "B11-04", "title": "옛 이름 SW개발은 Python에서 계속 바이브 대상이다(예전 목업 입력과 호환). 앱은 이 이름을 SW(WEB)으로 바꿔 쓴다", "rules": ["S-12"],
+      "scope": "python", "track": "SW개발", "isVibeTarget": true, "appField": "SW(WEB)"
+    },
+    {
+      "id": "B11-05", "title": "SW(BA)는 바이브 대상이 아니다", "rules": ["S-12"],
+      "scope": "both", "track": "SW(BA)", "isVibeTarget": false
+    },
+    {
+      "id": "B11-06", "title": "PM은 바이브 대상이 아니다", "rules": ["S-12"],
+      "scope": "both", "track": "PM", "isVibeTarget": false
+    },
+    {
+      "id": "B11-07", "title": "Cloud는 바이브 대상이 아니다", "rules": ["S-12"],
+      "scope": "both", "track": "Cloud", "isVibeTarget": false
+    },
+    {
+      "id": "B11-08", "title": "목록에 없는 직무분야(DBA(Oracle))는 바이브 대상이 아니다", "rules": ["S-12"],
+      "scope": "both", "track": "DBA(Oracle)", "isVibeTarget": false
+    },
+    {
+      "id": "B11-09", "title": "vibe_tracks를 SW(WEB),AA로 두면 그 둘만 대상이고 SW(APP)은 대상이 아니게 된다", "rules": ["S-12"],
+      "scope": "python", "vibeTracksSetting": "SW(WEB),AA", "targets": ["SW(WEB)", "AA"], "nonTargets": ["SW(APP)", "Cloud"]
+    },
+    {
+      "id": "B11-10", "title": "Tracks 시트의 바이브대상 칸이 Python의 대상 목록과 다르면(AA인데 아니오) INVALID_VIBE_TRACK으로 중단한다", "rules": ["S-12"],
+      "scope": "python", "track": "AA", "tracksSheetFlag": false, "expect": {"rejected": "INVALID_VIBE_TRACK"}
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedoffice365_fdac3e10"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_1b473664"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "새_메일이_도착하면": {
+          "type": "OpenApiConnectionNotification",
+          "inputs": {
+            "parameters": {
+              "folderPath": "Inbox",
+              "includeAttachments": true
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "operationId": "OnNewEmailV3",
+              "connectionName": "shared_office365"
+            }
+          },
+          "splitOn": "@triggerOutputs()?['body/value']"
+        }
+      },
+      "actions": {
+        "첨부_필터": {
+          "type": "Query",
+          "runAfter": {},
+          "inputs": {
+            "from": "@coalesce(triggerOutputs()?['body/attachments'], json('[]'))",
+            "where": "@equals(item()?['isInline'], false)"
+          }
+        },
+        "첨부_이름": {
+          "type": "Select",
+          "runAfter": {
+            "첨부_필터": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('첨부_필터')",
+            "select": "@item()?['name']"
+          }
+        },
+        "메일_저장": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "첨부_이름": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "parameters": {
+              "dataset": "https://contosocdx.sharepoint.com/sites/Contoso_Demo",
+              "table": "<ID_023>",
+              "item/Title": "@{coalesce(triggerOutputs()?['body/subject'], '(제목 없음)')}",
+              "item/MessageId": "@{triggerOutputs()?['body/internetMessageId']}",
+              "item/Sender": "@{triggerOutputs()?['body/from']}",
+              "item/ReceivedAt": "@{triggerOutputs()?['body/receivedDateTime']}",
+              "item/Mailbox": "admin@contosocdx.onmicrosoft.com",
+              "item/Body": "@{triggerOutputs()?['body/body']}",
+              "item/AttachmentInfo": "@{join(body('첨부_이름'), ', ')}",
+              "item/ProcessStatus/Value": "신규"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "PostItem",
+              "connectionName": "shared_sharepointonline"
+            }
+          }
+        },
+        "첨부_반복": {
+          "type": "Foreach",
+          "foreach": "@body('첨부_필터')",
+          "runAfter": {
+            "메일_저장": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "첨부_저장": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://contosocdx.sharepoint.com/sites/Contoso_Demo",
+                  "table": "<ID_023>",
+                  "itemId": "@outputs('메일_저장')?['body/ID']",
+                  "displayName": "@items('첨부_반복')?['name']",
+                  "body": "@base64ToBinary(items('첨부_반복')?['contentBytes'])"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "CreateAttachment",
+                  "connectionName": "shared_sharepointonline"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,1687 @@
+{
+ "description": "J113(Contoso 12/2 메일 3번, 2026-12-02 확인 답 2·3): 최종점수(본진단 + 바이브 + 가점, 상한 100 적용)를 소수 첫째 자리에서 반올림(0.5 이상 올림)한 정수로 판정 · 내보내기 · 표시한다. 등급 · 다음 등급까지 남은 점수도 이 정수로 정한다. 본진단 · 종합 · 가점 · 상한 전 합계는 결정 A2 그대로(정확한 값, 내보낼 때 버림)다. score_cases.json(동결)은 고치지 않고, 같은 사례 번호의 최종점수 관련 칸을 overrides로 덮어 읽는다. cases는 J113 경계 사례다.",
+ "format": {
+  "overrides": "사례 번호 → {exact: {finalScore, pointsToNextGrade}, emitted: {finalScore, finalGrade, nextGradeName, pointsToNextGrade}, display: {finalScore, pointsToNextGrade}}. 67개 모두 적는다",
+  "settingsOverrides": "settings_cases.json(B10, 동결)의 사례 번호 → expect의 {finalScore, finalGrade, nextGradeName, pointsToNextGrade}. 거부 사례는 없다",
+  "cases": "score_cases.json과 같은 모양. 소수 2자리로 내보낸다"
+ },
+ "overrides": {
+  "B1-01": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-02": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-03": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-04": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-05": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B1-06": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B1-07": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-08": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B1-09": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B1-10": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-01": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-02": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-03": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-04": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B2-05": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-06": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B2-07": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B3-01": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-02": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-03": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-04": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-05": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-06": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-07": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B3-08": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B4-01": {
+   "exact": {
+    "finalScore": "55",
+    "pointsToNextGrade": "5"
+   },
+   "emitted": {
+    "finalScore": "55",
+    "finalGrade": "무등급",
+    "nextGradeName": "Basic",
+    "pointsToNextGrade": "5"
+   },
+   "display": {
+    "finalScore": "55",
+    "pointsToNextGrade": "5"
+   }
+  },
+  "B4-02": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B4-03": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B4-04": {
+   "exact": {
+    "finalScore": "0",
+    "pointsToNextGrade": "60"
+   },
+   "emitted": {
+    "finalScore": "0",
+    "finalGrade": "무등급",
+    "nextGradeName": "Basic",
+    "pointsToNextGrade": "60"
+   },
+   "display": {
+    "finalScore": "0",
+    "pointsToNextGrade": "60"
+   }
+  },
+  "B4-05": {
+   "exact": {
+    "finalScore": "5",
+    "pointsToNextGrade": "55"
+   },
+   "emitted": {
+    "finalScore": "5",
+    "finalGrade": "무등급",
+    "nextGradeName": "Basic",
+    "pointsToNextGrade": "55"
+   },
+   "display": {
+    "finalScore": "5",
+    "pointsToNextGrade": "55"
+   }
+  },
+  "B4-06": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-01": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-02": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-03": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-04": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-05": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-06": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-07": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B5-08": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-09": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B5-10": {
+   "exact": {
+    "finalScore": "63",
+    "pointsToNextGrade": "12"
+   },
+   "emitted": {
+    "finalScore": "63",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "12"
+   },
+   "display": {
+    "finalScore": "63",
+    "pointsToNextGrade": "12"
+   }
+  },
+  "B5-11": {
+   "exact": {
+    "finalScore": "80",
+    "pointsToNextGrade": "10"
+   },
+   "emitted": {
+    "finalScore": "80",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "10"
+   },
+   "display": {
+    "finalScore": "80",
+    "pointsToNextGrade": "10"
+   }
+  },
+  "B5-12": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B5-13": {
+   "exact": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   },
+   "emitted": {
+    "finalScore": "72",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "3"
+   },
+   "display": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   }
+  },
+  "B7-01": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-02": {
+   "exact": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   },
+   "emitted": {
+    "finalScore": "72",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "3"
+   },
+   "display": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   }
+  },
+  "B7-03": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-04": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-05": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-06": {
+   "exact": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-07": {
+   "exact": {
+    "finalScore": "81",
+    "pointsToNextGrade": "9"
+   },
+   "emitted": {
+    "finalScore": "81",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "9"
+   },
+   "display": {
+    "finalScore": "81",
+    "pointsToNextGrade": "9"
+   }
+  },
+  "B7-08": {
+   "exact": {
+    "finalScore": "20",
+    "pointsToNextGrade": "40"
+   },
+   "emitted": {
+    "finalScore": "20",
+    "finalGrade": "무등급",
+    "nextGradeName": "Basic",
+    "pointsToNextGrade": "40"
+   },
+   "display": {
+    "finalScore": "20",
+    "pointsToNextGrade": "40"
+   }
+  },
+  "B7-09": {
+   "exact": {
+    "finalScore": "80",
+    "pointsToNextGrade": "10"
+   },
+   "emitted": {
+    "finalScore": "80",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "10"
+   },
+   "display": {
+    "finalScore": "80",
+    "pointsToNextGrade": "10"
+   }
+  },
+  "B7-10": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B7-11": {
+   "exact": {
+    "finalScore": "79",
+    "pointsToNextGrade": "11"
+   },
+   "emitted": {
+    "finalScore": "79",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "11"
+   },
+   "display": {
+    "finalScore": "79",
+    "pointsToNextGrade": "11"
+   }
+  },
+  "B7-12": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B7-13": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B7-14": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B7-15": {
+   "exact": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   },
+   "emitted": {
+    "finalScore": "72",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "3"
+   },
+   "display": {
+    "finalScore": "72",
+    "pointsToNextGrade": "3"
+   }
+  },
+  "B7-16": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B7-17": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B8-01": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B8-02": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B8-03": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B8-04": {
+   "exact": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  "B8-05": {
+   "exact": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  "B8-06": {
+   "exact": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  }
+ },
+ "settingsOverrides": {
+  "B10-01": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-02": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-07": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-08": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-09": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-10": {
+   "finalScore": "75",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "15"
+  },
+  "B10-11": {
+   "finalScore": "82",
+   "finalGrade": "Advanced",
+   "nextGradeName": "Expert",
+   "pointsToNextGrade": "8"
+  }
+ },
+ "cases": [
+  {
+   "id": "J113-01",
+   "title": "74.4점은 74점 Basic, Advanced까지 1점",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "74.4",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "74.4",
+    "combinedScore": "74.4",
+    "rawTotalBeforeCap": "74.4",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   },
+   "emitted": {
+    "mainExamWeighted": "74.4",
+    "vibeConverted": null,
+    "combinedScore": "74.4",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "74.4",
+    "finalScore": "74",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "1"
+   },
+   "display": {
+    "mainExamWeighted": "74.4",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "74.4",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   }
+  },
+  {
+   "id": "J113-02",
+   "title": "74.5점은 반올림해 75점 Advanced (0.5 이상 올림)",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "74.5",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "74.5",
+    "combinedScore": "74.5",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "mainExamWeighted": "74.5",
+    "vibeConverted": null,
+    "combinedScore": "74.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "mainExamWeighted": "74.5",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  {
+   "id": "J113-03",
+   "title": "74.45점은 소수 첫째 자리에서 한 번만 반올림해 74점 Basic (74.5를 거쳐 75로 두 번 올리지 않는다)",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "74.45",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "74.45",
+    "combinedScore": "74.45",
+    "rawTotalBeforeCap": "74.45",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   },
+   "emitted": {
+    "mainExamWeighted": "74.45",
+    "vibeConverted": null,
+    "combinedScore": "74.45",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "74.45",
+    "finalScore": "74",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "1"
+   },
+   "display": {
+    "mainExamWeighted": "74.4",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "74.4",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   }
+  },
+  {
+   "id": "J113-04",
+   "title": "59.5점은 60점 Basic",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "59.5",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "59.5",
+    "combinedScore": "59.5",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "mainExamWeighted": "59.5",
+    "vibeConverted": null,
+    "combinedScore": "59.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "mainExamWeighted": "59.5",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  },
+  {
+   "id": "J113-05",
+   "title": "59.4점은 59점 무등급, Basic까지 1점",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "59.4",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "59.4",
+    "combinedScore": "59.4",
+    "rawTotalBeforeCap": "59.4",
+    "finalScore": "59",
+    "pointsToNextGrade": "1"
+   },
+   "emitted": {
+    "mainExamWeighted": "59.4",
+    "vibeConverted": null,
+    "combinedScore": "59.4",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "59.4",
+    "finalScore": "59",
+    "finalGrade": "무등급",
+    "nextGradeName": "Basic",
+    "pointsToNextGrade": "1"
+   },
+   "display": {
+    "mainExamWeighted": "59.4",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "59.4",
+    "finalScore": "59",
+    "pointsToNextGrade": "1"
+   }
+  },
+  {
+   "id": "J113-06",
+   "title": "89.5점은 90점 Expert",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "89.5",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "89.5",
+    "combinedScore": "89.5",
+    "rawTotalBeforeCap": "89.5",
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "mainExamWeighted": "89.5",
+    "vibeConverted": null,
+    "combinedScore": "89.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "89.5",
+    "finalScore": "90",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "mainExamWeighted": "89.5",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "89.5",
+    "finalScore": "90",
+    "pointsToNextGrade": null
+   }
+  },
+  {
+   "id": "J113-07",
+   "title": "89.49점은 89점 Advanced, Expert까지 1점",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "89.49",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "89.49",
+    "combinedScore": "89.49",
+    "rawTotalBeforeCap": "89.49",
+    "finalScore": "89",
+    "pointsToNextGrade": "1"
+   },
+   "emitted": {
+    "mainExamWeighted": "89.49",
+    "vibeConverted": null,
+    "combinedScore": "89.49",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "89.49",
+    "finalScore": "89",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "1"
+   },
+   "display": {
+    "mainExamWeighted": "89.4",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "89.4",
+    "finalScore": "89",
+    "pointsToNextGrade": "1"
+   }
+  },
+  {
+   "id": "J113-08",
+   "title": "99.6점 + 가점 5 = 104.6은 상한 100에서 잘려 100점 (반올림 문구 대신 「(최대 100점)」)",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "99.6",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": true,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "99.6",
+    "combinedScore": "99.6",
+    "rawTotalBeforeCap": "104.6",
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "mainExamWeighted": "99.6",
+    "vibeConverted": null,
+    "combinedScore": "99.6",
+    "certBonus": "5",
+    "rawTotalBeforeCap": "104.6",
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "mainExamWeighted": "99.6",
+    "vibeConverted": null,
+    "certBonus": "5.0",
+    "rawTotalBeforeCap": "104.6",
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  {
+   "id": "J113-09",
+   "title": "99.5점은 반올림해 100점이지만 상한에서 잘린 것은 아니다",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "99.5",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "99.5",
+    "combinedScore": "99.5",
+    "rawTotalBeforeCap": "99.5",
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   },
+   "emitted": {
+    "mainExamWeighted": "99.5",
+    "vibeConverted": null,
+    "combinedScore": "99.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "99.5",
+    "finalScore": "100",
+    "finalGrade": "Expert",
+    "nextGradeName": null,
+    "pointsToNextGrade": null
+   },
+   "display": {
+    "mainExamWeighted": "99.5",
+    "vibeConverted": null,
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "99.5",
+    "finalScore": "100",
+    "pointsToNextGrade": null
+   }
+  },
+  {
+   "id": "J113-10",
+   "title": "AA 93.125 × 0.8 = 74.5(바이브 미진행)는 75점 Advanced",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "AA",
+    "mainRaw": "93.125",
+    "vibeStatus": "미진행",
+    "vibeConverted": "0",
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "74.5",
+    "combinedScore": "74.5",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "mainExamWeighted": "74.5",
+    "vibeConverted": "0",
+    "combinedScore": "74.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "mainExamWeighted": "74.5",
+    "vibeConverted": "0.0",
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  {
+   "id": "J113-11",
+   "title": "69.45점 + 가점 5 = 74.45는 74점 Basic",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "Cloud",
+    "mainRaw": "69.45",
+    "vibeStatus": "해당없음",
+    "vibeConverted": null,
+    "hasBonusCert": true,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "69.45",
+    "combinedScore": "69.45",
+    "rawTotalBeforeCap": "74.45",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   },
+   "emitted": {
+    "mainExamWeighted": "69.45",
+    "vibeConverted": null,
+    "combinedScore": "69.45",
+    "certBonus": "5",
+    "rawTotalBeforeCap": "74.45",
+    "finalScore": "74",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "1"
+   },
+   "display": {
+    "mainExamWeighted": "69.4",
+    "vibeConverted": null,
+    "certBonus": "5.0",
+    "rawTotalBeforeCap": "74.4",
+    "finalScore": "74",
+    "pointsToNextGrade": "1"
+   }
+  },
+  {
+   "id": "J113-12",
+   "title": "부동소수점 함정: AA 92.1 × 0.8 + 바이브 0.82 = 74.5는 75점 Advanced. 일반 부동소수점 합은 74.49999…라 Math.round가 74(Basic)를 낸다",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "AA",
+    "mainRaw": "92.1",
+    "vibeStatus": "응시완료",
+    "vibeConverted": "0.82",
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "73.68",
+    "combinedScore": "74.5",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "mainExamWeighted": "73.68",
+    "vibeConverted": "0.82",
+    "combinedScore": "74.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "finalGrade": "Advanced",
+    "nextGradeName": "Expert",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "mainExamWeighted": "73.6",
+    "vibeConverted": "0.8",
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "74.5",
+    "finalScore": "75",
+    "pointsToNextGrade": "15"
+   }
+  },
+  {
+   "id": "J113-13",
+   "title": "부동소수점 함정: AA 73.6 × 0.8 + 바이브 0.62 = 59.5는 60점 Basic. 일반 부동소수점 합은 59.49999…라 Math.round가 59(무등급)를 낸다",
+   "rules": [
+    "S-1",
+    "S-2",
+    "J113"
+   ],
+   "input": {
+    "track": "AA",
+    "mainRaw": "73.6",
+    "vibeStatus": "응시완료",
+    "vibeConverted": "0.62",
+    "hasBonusCert": false,
+    "decimalPlaces": 2
+   },
+   "exact": {
+    "mainExamWeighted": "58.88",
+    "combinedScore": "59.5",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   },
+   "emitted": {
+    "mainExamWeighted": "58.88",
+    "vibeConverted": "0.62",
+    "combinedScore": "59.5",
+    "certBonus": "0",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "finalGrade": "Basic",
+    "nextGradeName": "Advanced",
+    "pointsToNextGrade": "15"
+   },
+   "display": {
+    "mainExamWeighted": "58.8",
+    "vibeConverted": "0.6",
+    "certBonus": "0.0",
+    "rawTotalBeforeCap": "59.5",
+    "finalScore": "60",
+    "pointsToNextGrade": "15"
+   }
+  }
+ ]
+}

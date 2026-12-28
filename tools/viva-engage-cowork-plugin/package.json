@@ -1,0 +1,17 @@
+{
+  "name": "viva-engage-cowork-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Viva Engage plugin for Microsoft 365 Copilot Cowork (MCP server + plugin package)",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "export-tools": "npm --prefix server run export-tools",
+    "validate:plugin": "node scripts/build-plugin.mjs --validate-only",
+    "build:plugin": "npm run export-tools && node scripts/build-plugin.mjs",
+    "test:plugin": "node --test scripts/*.test.mjs",
+    "test": "npm --prefix server test && npm run test:plugin"
+  },
+  "license": "MIT"
+}
+

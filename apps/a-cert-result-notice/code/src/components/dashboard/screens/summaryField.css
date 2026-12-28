@@ -1,0 +1,143 @@
+/* ① 전사 요약 · ② 기술분야별 현황 전용 스타일 (ⓑ 소유). 공통 카드 · 표 · 버튼은 ../dashboard.css(ⓐ) */
+.sf [role="button"] { cursor: pointer; }
+.sf [role="button"]:focus-visible { outline: 2px solid #1f5fd6; outline-offset: 2px; }
+.sf svg [role="button"]:hover { filter: brightness(0.93); }
+.sf-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sf-svg text { font-family: inherit; }
+.sf-gridline { stroke: #eef0f5; stroke-width: 1; }
+.sf-tick { font-size: 11px; fill: #6b7280; }
+.sf-xlabel { font-size: 12px; fill: #374151; font-weight: 600; }
+.sf-val { font-size: 12px; fill: #1c2333; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.sf-seg { font-size: 11px; font-weight: 700; pointer-events: none; }
+.sf-name { font-size: 12px; fill: #374151; }
+.sf-mean { stroke: #1f5fd6; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.sf-mean-label { font-size: 11px; fill: #1f5fd6; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.sf-grade-line { stroke: #9aa3b5; stroke-width: 1; stroke-dasharray: 3 3; }
+.sf-range-label { font-size: 12px; fill: #1c2333; font-weight: 700; }
+.sf-bubble-label { font-size: 11px; fill: #1c2333; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.sf-axis-title { font-size: 11px; fill: #6b7280; font-weight: 600; }
+
+/* 도넛 + 범례 */
+.sf-donut-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.sf-donut { position: relative; flex: none; }
+.sf-donut svg { display: block; width: 100%; height: 100%; }
+.sf-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+.sf-donut-center b { font-size: 24px; font-weight: 800; color: #1a2f6b; letter-spacing: -0.02em; }
+.sf-donut-center span { max-width: 70%; font-size: 12px; color: #6b7280; }
+.sf-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; min-width: 180px; }
+.sf-legend li { display: grid; grid-template-columns: 12px 1fr auto 52px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; font-size: 13px; color: #374151; }
+.sf-legend li[role="button"]:hover { background: #f3f7ff; }
+.sf-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.sf-legend b { text-align: right; color: #1c2333; }
+.sf-legend em { text-align: right; font-style: normal; color: #6b7280; font-size: 12px; }
+
+/* 색 범례(누르지 않음) */
+.sf-keys { margin: 0 0 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #4b5563; }
+.sf-keys li { display: inline-flex; align-items: center; gap: 6px; }
+.sf-keys i.box { width: 12px; height: 12px; border-radius: 3px; }
+.sf-keys i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.sf-keys i.dash { width: 16px; height: 0; border-top: 2px dashed; }
+
+/* 직급 Target 게이지 */
+.sf-gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; margin-bottom: 12px; }
+.sf-gauges .sf-gauge { grid-column: span 2; }
+.sf-gauges .sf-gauge:nth-child(3):last-child { grid-column: 2 / span 2; }
+.sf-gauge { display: flex; flex-direction: column; align-items: center; padding: 4px 2px 6px; border-radius: 10px; text-align: center; }
+.sf-gauge[role="button"]:hover { background: #f3f7ff; }
+.sf-gauge svg { width: 100%; max-width: 124px; }
+.sf-gauge-value { font-size: 17px; font-weight: 800; fill: #1c2333; }
+.sf-gauge b { font-size: 13px; color: #1c2333; }
+.sf-gauge span { font-size: 11px; color: #6b7280; white-space: nowrap; }
+
+/* 표 */
+.sf-table-wrap { overflow-x: auto; }
+.sf-table-wrap.sf-boxed { border: 1px solid #e2e6ef; border-radius: 10px; }
+.sf-boxed .dsh-table thead th { background: #f6f7fb; }
+.dsh-table.sf-rank-table th, .dsh-table.sf-rank-table td { padding: 8px 6px; }
+.dsh-table.sf-rank-table th { font-size: 11px; }
+.dsh-table.sf-field-table { font-size: 12px; }
+.dsh-table.sf-field-table th, .dsh-table.sf-field-table td { padding: 7px 10px; }
+.dsh-table.sf-field-table th { font-size: 11px; }
+.dsh-table.sf-compact { font-size: 12px; }
+.dsh-table.sf-compact th, .dsh-table.sf-compact td { padding: 8px 5px; }
+.dsh-table.sf-compact th { white-space: normal; word-break: keep-all; vertical-align: bottom; }
+.sf-table td.pick, .sf-matrix td.pick { cursor: pointer; }
+.sf-table td.pick:hover { background: #f3f7ff; color: #1f5fd6; }
+.sf-table tfoot td, .sf-table tr.sf-total td { font-weight: 800; background: #f6f7fb; border-top: 1px solid #d9deea; }
+.sf-matrix td.sf-cell { font-weight: 700; text-align: center; border-bottom: 1px solid #fff; }
+.sf-matrix td.sf-cell.pick:hover { filter: brightness(0.95); }
+
+/* 기술분야별 응시율 · 취득률 이중 고리 */
+.sf-rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 8px; }
+.sf-ring { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; text-align: center; }
+.sf-ring[role="button"]:hover { background: #f3f7ff; }
+.sf-ring-top { font-size: 13px; font-weight: 800; }
+.sf-ring-box { position: relative; width: 80px; height: 80px; }
+.sf-ring-box svg { width: 100%; height: 100%; display: block; }
+.sf-ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+.sf-ring strong { margin-top: 4px; font-size: 12px; color: #1c2333; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-ring span { font-size: 11px; color: #6b7280; }
+
+/* ② 등급 분포 가로 누적 */
+.sf-hbars { display: grid; gap: 7px; }
+.sf-hbar-row { display: grid; grid-template-columns: minmax(64px, 120px) 56px 1fr; gap: 10px; align-items: center; }
+.sf-hbar-head .sf-hbar-rate { font-size: 11px; color: #6b7280; font-weight: 600; }
+.sf-hbar-name { font-size: 12px; color: #374151; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-hbar { display: flex; height: 20px; border-radius: 4px; overflow: hidden; background: #f3f4f8; }
+.sf-hbar-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; overflow: hidden; white-space: nowrap; box-shadow: inset -1px 0 0 #fff; }
+.sf-hbar-seg[role="button"]:hover { filter: brightness(0.92); }
+.sf-hbar-rate { font-size: 13px; color: #1f5fd6; text-align: right; }
+.sf-matrix .sf-n { font-size: 11px; font-weight: 500; opacity: 0.85; }
+.dsh-table.sf-matrix th, .dsh-table.sf-matrix td { padding: 8px 6px; }
+.dsh-table.sf-matrix th { white-space: normal; word-break: keep-all; vertical-align: bottom; }
+.dsh-table.sf-matrix td:first-child { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; max-width: 120px; }
+
+/* 지표 정의 (KPI 아래 카드 · 카드 아래 작은 글씨) */
+.sf-metrics { padding: 12px 20px; }
+.sf-metrics-title { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: #1c2333; }
+.sf-defs { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 11.5px; color: #6b7280; line-height: 1.6; }
+.sf-foot-note { margin-top: 4px; font-size: 11.5px; color: #6b7280; }
+.sf-head-wrap .dsh-card-head { flex-wrap: wrap; }
+.sf-head-wrap .dsh-card-actions { align-items: flex-start; }
+
+/* Target 등급 상자 */
+.sf-target-box { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding: 5px 9px; border-radius: 8px; background: #f3f4f8; font-size: 11px; line-height: 1.45; color: #6b7280; white-space: nowrap; }
+
+/* 소형 카드 격자 (성숙도 4열 · 점수 분포 5열). 성숙도는 요청(v2 563행 「화면 폭에 맞춰 3~4열」)대로 좁은 화면에서 3열(J77) */
+.sf-mini-grid { display: grid; gap: 12px; }
+.sf-mini-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sf-mini-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1400px) { .sf-mini-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sf-mini { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 10px 10px 8px; border: 1px solid #dfe3ec; border-radius: 10px; }
+.sf-mini[role="button"]:hover { background: #f8faff; border-color: #c9d8f7; }
+.sf-mini-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; gap: 4px; align-self: stretch; min-height: 18px; }
+.sf-mini-head::before { content: ""; }
+.sf-mini-head strong { min-width: 0; font-size: 13px; color: #1c2333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-mini-head span { justify-self: end; font-size: 11px; color: #6b7280; white-space: nowrap; }
+.sf-mini-sub { font-size: 11px; color: #6b7280; }
+.sf-mini-empty { display: flex; align-items: center; justify-content: center; min-height: 110px; font-size: 12px; color: #9aa3b5; }
+.sf-pill { padding: 2px 10px; border-radius: 999px; background: #e8f0fe; color: #1f5fd6; font-size: 12px; font-weight: 700; }
+
+/* 핵심스킬 레이더 · 막대 */
+.sf-radar { max-width: 300px; }
+.sf-web { stroke: #e3e6ee; stroke-width: 1; fill: none; }
+.sf-axis { font-size: 10px; fill: #6b7280; }
+.sf-vertex { font-size: 11px; font-weight: 800; fill: #1a2f6b; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.sf-skillbars { align-self: stretch; display: grid; gap: 8px; padding: 18px 4px 6px; }
+.sf-skillbar { display: grid; grid-template-columns: minmax(0, 1fr) 1.2fr 34px; gap: 6px; align-items: center; font-size: 11px; color: #374151; }
+.sf-skillbar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-skillbar i { display: block; height: 10px; border-radius: 5px; background: #eef0f5; overflow: hidden; }
+.sf-skillbar em { display: block; height: 100%; background: #1f5fd6; border-radius: 5px; }
+.sf-skillbar b { text-align: right; color: #1a2f6b; }
+
+/* 소형 히스토그램 */
+.sf-hist-val { font-size: 11px; font-weight: 700; fill: #1c2333; }
+/* ① KPI 타일: ⓐ Card 안에 링 · 숫자, 오른쪽 위 [데이터 다운로드], 아래 지표 정의(D60) */
+.sf-kpi { display: flex; flex-direction: column; }
+.sf-kpi .dsh-card-head { margin-bottom: 6px; align-items: center; }
+.sf-kpi .dsh-card-title { font-size: 13px; font-weight: 600; color: #374151; }
+.sf-kpi .dsh-card-body { flex: 1; }
+.sf-kpi .dsh-kpi { border-radius: 8px; }
+.sf-kpi .dsh-card-def { font-size: 11px; }
+.sf-kpi .dsh-card-title, .sf-kpi .dsh-kpi-sub { word-break: keep-all; }
+.sf-kpi .dsh-btn.dsh-dl-btn { font-size: 11px; padding: 3px 7px; }

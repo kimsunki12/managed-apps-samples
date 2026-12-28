@@ -1,0 +1,270 @@
+{
+ "event": "최종면접",
+ "pool_size": 59,
+ "site_count": 13,
+ "total": 2000,
+ "warnings": [
+  "신작 방식: 다음 주 운영계획으로 극장 선정 (좌석x비율)"
+ ],
+ "mode": "운영계획",
+ "choices": {
+  "Q_PLAN_FILTER": "상영극장만",
+  "Q_FEW_SALES": "운영계획으로",
+  "Q_NEW_RANK": "좌석x비율"
+ },
+ "plan_found": true,
+ "plan_sites": 59,
+ "with_sales": 1,
+ "sites": [
+  {
+   "Title": "용산아이파크몰",
+   "SiteCode": "138",
+   "SalesTeam": "서울경기1",
+   "Rank": 1,
+   "DraftQty": 190,
+   "Reason": "서울경기1 우선배정 (운영계획 1위)",
+   "Tickets": 289.0,
+   "Occupancy": 100.0,
+   "PlanShare": 22.0,
+   "Score": 801.9
+  },
+  {
+   "Title": "영등포타임스퀘어",
+   "SiteCode": "136",
+   "SalesTeam": "서울경기1",
+   "Rank": 2,
+   "DraftQty": 170,
+   "Reason": "서울경기1 우선배정 (운영계획 2위)",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 25.7,
+   "Score": 639.93
+  },
+  {
+   "Title": "울산삼산",
+   "SiteCode": "140",
+   "SalesTeam": "영남",
+   "Rank": 3,
+   "DraftQty": 170,
+   "Reason": "영남 우선배정 (운영계획 3위)",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 630.76
+  },
+  {
+   "Title": "서면",
+   "SiteCode": "47",
+   "SalesTeam": "영남",
+   "Rank": 4,
+   "DraftQty": 170,
+   "Reason": "운영계획 4위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 592.8
+  },
+  {
+   "Title": "소풍",
+   "SiteCode": "55",
+   "SalesTeam": "서울경기1",
+   "Rank": 5,
+   "DraftQty": 160,
+   "Reason": "운영계획 5위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 30.0,
+   "Score": 530.4
+  },
+  {
+   "Title": "인천",
+   "SiteCode": "144",
+   "SalesTeam": "서울경기1",
+   "Rank": 6,
+   "DraftQty": 160,
+   "Reason": "운영계획 6위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 514.54
+  },
+  {
+   "Title": "광교",
+   "SiteCode": "9",
+   "SalesTeam": "서울경기2",
+   "Rank": 7,
+   "DraftQty": 140,
+   "Reason": "서울경기2 우선배정 (운영계획 7위)",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 29.0,
+   "Score": 428.62
+  },
+  {
+   "Title": "안산",
+   "SiteCode": "143",
+   "SalesTeam": "서울경기1",
+   "Rank": 8,
+   "DraftQty": 140,
+   "Reason": "운영계획 8위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 418.08
+  },
+  {
+   "Title": "대구",
+   "SiteCode": "33",
+   "SalesTeam": "영남",
+   "Rank": 9,
+   "DraftQty": 140,
+   "Reason": "운영계획 9위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 27.0,
+   "Score": 412.56
+  },
+  {
+   "Title": "센텀시티",
+   "SiteCode": "49",
+   "SalesTeam": "영남",
+   "Rank": 10,
+   "DraftQty": 140,
+   "Reason": "운영계획 10위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 24.0,
+   "Score": 405.36
+  },
+  {
+   "Title": "왕십리",
+   "SiteCode": "137",
+   "SalesTeam": "서울경기2",
+   "Rank": 11,
+   "DraftQty": 140,
+   "Reason": "서울경기2 우선배정 (운영계획 11위)",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 403.52
+  },
+  {
+   "Title": "김해",
+   "SiteCode": "23",
+   "SalesTeam": "영남",
+   "Rank": 12,
+   "DraftQty": 140,
+   "Reason": "운영계획 12위",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 26.0,
+   "Score": 398.06
+  },
+  {
+   "Title": "천안터미널",
+   "SiteCode": "156",
+   "SalesTeam": "충청호남",
+   "Rank": 15,
+   "DraftQty": 140,
+   "Reason": "충청호남 우선배정 (운영계획 15위)",
+   "Tickets": 0.0,
+   "Occupancy": 0.0,
+   "PlanShare": 23.0,
+   "Score": 380.19
+  }
+ ],
+ "ok": true,
+ "questions": {
+  "ask": [
+   "Q_FEW_SALES",
+   "Q_NEW_RANK"
+  ],
+  "auto": [],
+  "detail": [
+   {
+    "key": "Q_FEW_SALES",
+    "current": "운영계획으로",
+    "asked": true,
+    "options": [
+     {
+      "value": "운영계획으로",
+      "mode": "운영계획",
+      "site_count": 13,
+      "total": 2000,
+      "added": [],
+      "removed": []
+     },
+     {
+      "value": "실적대로",
+      "mode": "실적",
+      "site_count": 1,
+      "total": 2000,
+      "added": [],
+      "removed": [
+       "영등포타임스퀘어",
+       "울산삼산",
+       "서면",
+       "소풍",
+       "인천",
+       "광교",
+       "안산",
+       "대구",
+       "센텀시티",
+       "왕십리",
+       "김해",
+       "천안터미널"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "Q_NEW_RANK",
+    "current": "좌석x비율",
+    "asked": true,
+    "options": [
+     {
+      "value": "좌석x비율",
+      "mode": "운영계획",
+      "site_count": 13,
+      "total": 2000,
+      "added": [],
+      "removed": []
+     },
+     {
+      "value": "비율",
+      "mode": "운영계획",
+      "site_count": 13,
+      "total": 2000,
+      "added": [
+       "압구정",
+       "부천",
+       "구로",
+       "거제",
+       "홍대",
+       "연남",
+       "동탄",
+       "목포평화광장",
+       "계양",
+       "마산",
+       "창원더시티"
+      ],
+      "removed": [
+       "용산아이파크몰",
+       "영등포타임스퀘어",
+       "울산삼산",
+       "서면",
+       "인천",
+       "안산",
+       "대구",
+       "센텀시티",
+       "왕십리",
+       "김해",
+       "천안터미널"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "alloc_questions": "{\"v\":1,\"sales\":\"https://x/sales.csv\",\"plan\":\"https://x/plan.csv\",\"choices\":{\"Q_PLAN_FILTER\":\"상영극장만\",\"Q_FEW_SALES\":\"운영계획으로\",\"Q_NEW_RANK\":\"좌석x비율\"},\"ask\":[\"Q_FEW_SALES\",\"Q_NEW_RANK\"],\"auto\":[],\"answered\":{}}"
+}

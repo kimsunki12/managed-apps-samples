@@ -1,0 +1,30 @@
+.bp-panel { margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: #F8FAFC; font-size: 12px; max-height: 42vh; overflow-y: auto; }
+.bp-panel p { margin: 4px 0; line-height: 1.45; }
+.bp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.bp-time { font-variant-numeric: tabular-nums; color: var(--text-sub); }
+.bp-bar { display: block; width: 100%; height: 8px; margin: 2px 0 6px; accent-color: var(--contoso-blue); }
+.bp-current { font-weight: 600; overflow-wrap: anywhere; }
+.bp-hint { color: var(--text-sub); }
+.bp-end.warn { color: #92400E; }
+.bp-failures { margin: 4px 0 6px; padding-left: 16px; color: #B91C1C; }
+.bp-failures li { margin: 2px 0; overflow-wrap: anywhere; }
+.bp-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bp-actions button { height: 30px; padding: 0 10px; font-size: 12px; }
+.bp-actions button:disabled, .bp-start:disabled { opacity: .55; cursor: not-allowed; }
+.bp-start { width: 100%; height: 36px; margin-top: 8px; justify-content: center; }
+.bp-start-all { width: 100%; height: 36px; margin-top: 6px; justify-content: center; }
+.bp-start-all:disabled { opacity: .55; cursor: not-allowed; }
+.bp-all-skips { margin: 4px 0 0; font-size: 12px; line-height: 1.45; }
+.bp-all-progress { margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--contoso-blue); border-radius: 8px; background: #EFF6FF; font-size: 12px; }
+.bp-all-progress p { margin: 4px 0; line-height: 1.45; }
+/* 완료 창(J108): 색으로 결과를 바로 알 수 있게 한다 */
+.bp-done { border-top: 6px solid #15803D; max-width: 560px; }
+.bp-done.warn { border-top-color: #D97706; }
+.bp-done.error { border-top-color: #B91C1C; }
+.bp-done-mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #15803D; color: #fff; font-size: 16px; vertical-align: middle; }
+.bp-done.warn .bp-done-mark { background: #D97706; }
+.bp-done.error .bp-done-mark { background: #B91C1C; }
+.bp-done-fields { margin: 8px 0 4px; padding-left: 18px; max-height: 40vh; overflow-y: auto; font-size: 13px; }
+.bp-done-fields > li { margin: 4px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.bp-done-fields .bp-done-partial, .bp-done-fields .bp-done-stopped { color: #92400E; }
+.bp-done-fields .bp-done-skipped, .bp-done-fields .bp-done-not-started { color: var(--text-sub); }

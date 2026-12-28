@@ -1,0 +1,30 @@
+Title,RuleValue,RuleDesc,RuleGroup
+ELIGIBLE_EVENT_OP,O,"후보 극장의 경품운영 값 (쉼표로 여러 개 지정. 예: O,△)",사이트선정
+REQUIRE_SALES,Y,해당 영화 실적이 있는 극장만 후보로 사용 (Y/N),사이트선정
+SITE_NAME_STRIP,"Fabrikam, ",실적 데이터 극장명 매칭 시 제거할 단어 (쉼표 구분. 공백 포함 가능),사이트선정
+SITE_COUNT_DIVISOR,3.2,사이트 수 n = int(√총수량 / 값),사이트선정
+SALES_TEAM_PRIORITY,"서울경기1:2,서울경기2:2,충청호남:1,영남:1",영업팀별 우선 선정 수 (영업팀:개수),사이트선정
+RANK_PRIMARY,발매수량,전주 실적 정렬 1순위 (발매수량/객석률/좌석수),사이트선정
+RANK_TIEBREAK,객석률,동점 시 2순위 (발매수량/객석률/좌석수),사이트선정
+QTY_FIELDS_전사대상,"MinQty,MaxQuantity",전사대상 이벤트에 쓰는 극장 최소/최대 수량 컬럼,수량배분
+QTY_FIELDS_단독개봉,"MinQtyExclusive,MaxQtyExclusive",단독개봉 이벤트에 쓰는 극장 최소/최대 수량 컬럼,수량배분
+MIN_QTY_전사대상,100,사이트당 최소 수량 (전사 대상),수량배분
+MIN_QTY_단독개봉,150,사이트당 최소 수량 (단독 개봉),수량배분
+MIN_QTY_POLICY,큰값,극장 최소수량과 규칙 최소수량 중 적용값 (큰값/극장우선/규칙우선),수량배분
+WEIGHT_BASIS,발매수량,잔여 수량 비례 배분 기준 (발매수량/객석률/좌석수),수량배분
+ALLOC_UNIT,10,배분 단위,수량배분
+REMAINDER_POLICY,1위가산,배분 후 남는 수량 처리 (1위가산/미배분),수량배분
+SIMILAR_ORDER,"시리즈,감독,출연,장르",유사영화 탐색 순서,유사영화
+SIMILAR_GENRE_TOPN,3,장르 기준 최근 N편,유사영화
+COS_구매인정매출유형,발매,,COS기본값
+COS_구매인정일구분,상영일,,COS기본값
+COS_공휴일구매인정,인정,,COS기본값
+COS_구매인정요일,"일,월,화,수,목,금,토",,COS기본값
+COS_동일회차지급제한,8,,COS기본값
+COS_발권티켓수_최소,1,,COS기본값
+COS_발권티켓수_최대,99,,COS기본값
+COS_무료티켓여부,YES,,COS기본값
+COS_이벤트지급구분,판매번호,,COS기본값
+REQUIRED_배분요청,"MovieTitle,EventType,Quantity,StartDate,EndDate",'배분 요청' 전에 채워져 있어야 하는 Events 컬럼 (쉼표 구분),입력검증
+REQUIRED_COS등록,"PrizeName,PrizeNo,RemainingItem,StartDate,EndDate",'배분안 승인(COS 등록)' 전에 채워져 있어야 하는 Events 컬럼 (쉼표 구분),입력검증
+DEFAULT_EVENT_TYPE,전사대상,메일에 이벤트 유형 단서가 없을 때 넣을 초기값 (전사대상/단독개봉),입력검증

@@ -1,0 +1,3511 @@
+{
+ "정보입력": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Image",
+          "url": "data:image/jpeg;base64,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",
+          "width": "84px",
+          "altText": "와일드 씽"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "정보 입력 대기",
+          "style": "Attention",
+          "appearance": "Filled",
+          "icon": "Edit",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "와일드 씽",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Small"
+         },
+         {
+          "type": "TextBlock",
+          "text": "아트카드 세트 · 2026-10-29 – 11-04 · 1,500개 · 메일 1통",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 메일 수신",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "정보 입력",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Bolder",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "배분 계산",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "배분 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "COS 등록",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "가이드 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "style": "accent",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "TaskListSquareLtr",
+          "size": "Medium",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "입력 후 승인하면 배분을 시작해요",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+         },
+         {
+          "type": "TextBlock",
+          "text": "필수 1개(경품번호)만 넣으면 돼요 · 나머지는 메일에서 채웠어요",
+          "wrap": true,
+          "size": "Small",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "ActionSet",
+          "actions": [
+           {
+            "type": "Action.Submit",
+            "title": "보류",
+            "data": {
+             "action": "hold"
+            }
+           },
+           {
+            "type": "Action.Submit",
+            "title": "승인하고 배분 시작 →",
+            "style": "positive",
+            "data": {
+             "action": "submit"
+            }
+           }
+          ]
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "Edit",
+          "size": "Small",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "실무자 입력",
+          "wrap": true,
+          "weight": "Bolder"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "필수 1개",
+          "style": "Attention",
+          "appearance": "Tint",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "* 표시만 필수",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.Text",
+          "id": "PrizeNo",
+          "label": "경품번호",
+          "placeholder": "예) 251015001",
+          "isRequired": true,
+          "errorMessage": "COS 등록 전 필수"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.Text",
+          "id": "DailyMax",
+          "label": "고객별 일 최대 지급",
+          "placeholder": "숫자",
+          "isRequired": false,
+          "errorMessage": "COS 등록 전 필수"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.Text",
+          "id": "TotalMax",
+          "label": "고객별 최대 지급",
+          "placeholder": "숫자",
+          "isRequired": false,
+          "errorMessage": "COS 등록 전 필수"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.Text",
+          "id": "Club",
+          "label": "인증클럽 / 등급",
+          "placeholder": "해당 없으면 비워두기",
+          "isRequired": false,
+          "errorMessage": "COS 등록 전 필수"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.ChoiceSet",
+          "id": "EventType",
+          "label": "이벤트 유형",
+          "value": "전사대상",
+          "choices": [
+           {
+            "title": "전사대상",
+            "value": "전사대상"
+           },
+           {
+            "title": "단독개봉",
+            "value": "단독개봉"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Input.ChoiceSet",
+          "id": "UntilSoldOut",
+          "label": "소진 시까지",
+          "value": "아니오",
+          "choices": [
+           {
+            "title": "아니오",
+            "value": "아니오"
+           },
+           {
+            "title": "예",
+            "value": "예"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "Mail",
+          "size": "Small",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "메일에서 자동으로 채운 정보",
+          "wrap": true,
+          "weight": "Bolder"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "AI",
+          "style": "Accent",
+          "appearance": "Tint",
+          "fallback": "drop",
+          "icon": "Sparkle"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "FactSet",
+      "spacing": "Small",
+      "facts": [
+       {
+        "title": "경품",
+        "value": "아트카드 세트 · 1,500개"
+       },
+       {
+        "title": "기간",
+        "value": "2026-10-29 – 11-04"
+       },
+       {
+        "title": "이벤트 유형",
+        "value": "전사대상 (AI 판단 · 메일에 단서 없음)"
+       },
+       {
+        "title": "출처",
+        "value": "메일 1통 · 10/6 09:12 수신"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "앱에서 자세히 보기",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ },
+ "배분검수": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Image",
+          "url": "data:image/jpeg;base64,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",
+          "width": "84px",
+          "altText": "와일드 씽"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "배분 검수 대기",
+          "style": "Accent",
+          "appearance": "Filled",
+          "icon": "DataBarVertical",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "와일드 씽",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Small"
+         },
+         {
+          "type": "TextBlock",
+          "text": "A3 포스터 · 2026-10-22 – 10-28 · 2,000개 · 15개 극장",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 메일 수신",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 정보 입력",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 계산",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "배분 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Bolder",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "COS 등록",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "가이드 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "style": "accent",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "TaskListSquareLtr",
+          "size": "Medium",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "배분안을 확인하고 승인해 주세요",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+         },
+         {
+          "type": "TextBlock",
+          "text": "승인하면 COS에 바로 등록돼요",
+          "wrap": true,
+          "size": "Small",
+          "spacing": "None"
+         },
+         {
+          "type": "TextBlock",
+          "text": "⚠️ 창원더시티 0개 배정 — 의도한 게 아니면 앱에서 수정해 주세요",
+          "wrap": true,
+          "size": "Small",
+          "color": "Attention",
+          "weight": "Bolder",
+          "spacing": "Small"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "ActionSet",
+          "actions": [
+           {
+            "type": "Action.ShowCard",
+            "title": "반려",
+            "card": {
+             "type": "AdaptiveCard",
+             "body": [
+              {
+               "type": "Input.Text",
+               "id": "reason",
+               "label": "반려 사유",
+               "isMultiline": true,
+               "isRequired": true,
+               "errorMessage": "사유를 입력해 주세요"
+              }
+             ],
+             "actions": [
+              {
+               "type": "Action.Submit",
+               "title": "반려 보내기",
+               "data": {
+                "action": "reject"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "Action.Submit",
+            "title": "승인하고 COS 등록 →",
+            "style": "positive",
+            "data": {
+             "action": "approve"
+            }
+           }
+          ]
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "DataBarVertical",
+          "size": "Small",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "권역별 배분",
+          "wrap": true,
+          "weight": "Bolder"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "총 2,000개 · 15곳",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "권역 · 눌러서 극장 보기",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "50px",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "극장",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "60px",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "수량",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "45px",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "비율",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.ToggleVisibility",
+       "targetElements": [
+        "r0",
+        "r0o",
+        "r0c"
+       ]
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Icon",
+            "id": "r0c",
+            "name": "ChevronRight",
+            "size": "xSmall",
+            "fallback": "drop"
+           },
+           {
+            "type": "Icon",
+            "id": "r0o",
+            "name": "ChevronDown",
+            "size": "xSmall",
+            "isVisible": false,
+            "fallback": "drop"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "서울경기1",
+            "wrap": true,
+            "weight": "Bolder"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "50px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "5곳",
+            "wrap": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "60px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "870",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "45px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "44%",
+            "wrap": true,
+            "isSubtle": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "id": "r0",
+      "isVisible": false,
+      "style": "emphasis",
+      "roundedCorners": true,
+      "spacing": "Small",
+      "items": [
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "용산아이파크몰",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "330개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "영등포타임스퀘어",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "170개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "인천",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "130개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "파주운정",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "부천",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.ToggleVisibility",
+       "targetElements": [
+        "r1",
+        "r1o",
+        "r1c"
+       ]
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Icon",
+            "id": "r1c",
+            "name": "ChevronRight",
+            "size": "xSmall",
+            "fallback": "drop"
+           },
+           {
+            "type": "Icon",
+            "id": "r1o",
+            "name": "ChevronDown",
+            "size": "xSmall",
+            "isVisible": false,
+            "fallback": "drop"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "서울경기2",
+            "wrap": true,
+            "weight": "Bolder"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "50px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "5곳",
+            "wrap": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "60px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "650",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "45px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "32%",
+            "wrap": true,
+            "isSubtle": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "id": "r1",
+      "isVisible": false,
+      "style": "emphasis",
+      "roundedCorners": true,
+      "spacing": "Small",
+      "items": [
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "의정부",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "140개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "강남",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "130개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "왕십리",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "130개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "고덕강일",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "동탄",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "130개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.ToggleVisibility",
+       "targetElements": [
+        "r2",
+        "r2o",
+        "r2c"
+       ]
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Icon",
+            "id": "r2c",
+            "name": "ChevronRight",
+            "size": "xSmall",
+            "fallback": "drop"
+           },
+           {
+            "type": "Icon",
+            "id": "r2o",
+            "name": "ChevronDown",
+            "size": "xSmall",
+            "isVisible": false,
+            "fallback": "drop"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "영남",
+            "wrap": true,
+            "weight": "Bolder"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Badge",
+            "text": "0개 1곳",
+            "style": "Attention",
+            "appearance": "Tint",
+            "fallback": "drop",
+            "icon": "Warning"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "50px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "3곳",
+            "wrap": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "60px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "240",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "45px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "12%",
+            "wrap": true,
+            "isSubtle": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "id": "r2",
+      "isVisible": false,
+      "style": "emphasis",
+      "roundedCorners": true,
+      "spacing": "Small",
+      "items": [
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "센텀시티",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "울산삼산",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "⚠️ 창원더시티",
+            "wrap": true,
+            "size": "Small",
+            "color": "Attention",
+            "weight": "Bolder"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "0개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Attention",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.ToggleVisibility",
+       "targetElements": [
+        "r3",
+        "r3o",
+        "r3c"
+       ]
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Icon",
+            "id": "r3c",
+            "name": "ChevronRight",
+            "size": "xSmall",
+            "fallback": "drop"
+           },
+           {
+            "type": "Icon",
+            "id": "r3o",
+            "name": "ChevronDown",
+            "size": "xSmall",
+            "isVisible": false,
+            "fallback": "drop"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "충청호남",
+            "wrap": true,
+            "weight": "Bolder"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "50px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "2곳",
+            "wrap": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "60px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "240",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "45px",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "12%",
+            "wrap": true,
+            "isSubtle": true,
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "id": "r3",
+      "isVisible": false,
+      "style": "emphasis",
+      "roundedCorners": true,
+      "spacing": "Small",
+      "items": [
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "천안터미널",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "None",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "천안펜타포트",
+            "wrap": true,
+            "size": "Small",
+            "color": "Default",
+            "weight": "Default"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "120개",
+            "wrap": true,
+            "size": "Small",
+            "horizontalAlignment": "Right",
+            "color": "Default",
+            "weight": "Bolder"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "앱에서 극장별 수정",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ },
+ "COS등록중": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Image",
+          "url": "data:image/jpeg;base64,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",
+          "width": "84px",
+          "altText": "와일드 씽"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "배분 승인됨",
+          "style": "Good",
+          "appearance": "Filled",
+          "icon": "Checkmark",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "와일드 씽",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Small"
+         },
+         {
+          "type": "TextBlock",
+          "text": "A3 포스터 · 2026-10-22 – 10-28 · 2,000개 · 15개 극장",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 메일 수신",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 정보 입력",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 계산",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "COS 등록",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Bolder",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "가이드 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "style": "good",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "CheckmarkCircle",
+          "size": "Medium",
+          "color": "Good",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "COS에 등록하고 있어요",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+         },
+         {
+          "type": "TextBlock",
+          "text": "담당자Z32님이 10/6 14:12 배분안 승인 · 끝나면 이 카드가 결과로 바뀌어요",
+          "wrap": true,
+          "size": "Small",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "ProgressRing",
+          "label": "등록 중",
+          "labelPosition": "After",
+          "size": "Small",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "앱에서 자세히 보기",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ },
+ "COS실패": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Image",
+          "url": "data:image/jpeg;base64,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",
+          "width": "84px",
+          "altText": "와일드 씽"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "COS 등록 실패",
+          "style": "Attention",
+          "appearance": "Filled",
+          "icon": "ErrorCircle",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "와일드 씽",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Small"
+         },
+         {
+          "type": "TextBlock",
+          "text": "A3 포스터 · 2026-10-22 – 10-28 · 2,000개 · 15개 극장",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 메일 수신",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 정보 입력",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 계산",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "COS 등록",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Bolder",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "가이드 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "style": "attention",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "ErrorCircle",
+          "size": "Medium",
+          "color": "Attention",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "COS 등록에 실패했어요",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+         },
+         {
+          "type": "TextBlock",
+          "text": "오류: COS 응답 없음 (HTTP 503 · 타임아웃 30초)\n\n10/6 14:13 · 시도 1회 · 배분안은 승인된 상태로 유지돼요",
+          "wrap": true,
+          "size": "Small",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "ActionSet",
+          "actions": [
+           {
+            "type": "Action.Execute",
+            "title": "COS 등록 재시도",
+            "verb": "cosRetry",
+            "style": "positive",
+            "data": {
+             "eventId": 7
+            }
+           }
+          ]
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "앱에서 자세히 보기",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ },
+ "가이드검수": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Image",
+          "url": "data:image/jpeg;base64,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",
+          "width": "84px",
+          "altText": "군체"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "가이드 검수 대기",
+          "style": "Accent",
+          "appearance": "Filled",
+          "icon": "DocumentPdf",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "군체",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Small"
+         },
+         {
+          "type": "TextBlock",
+          "text": "오리지널 티켓 · 2026-10-15 – 10-21 · 2,500매 · 15개 극장",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 메일 수신",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 정보 입력",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 계산",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ 배분 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Good",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "✓ COS 등록",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 100,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "가이드 검수",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Bolder",
+          "isSubtle": false,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "ProgressBar",
+          "value": 0,
+          "color": "Accent",
+          "fallback": "drop"
+         },
+         {
+          "type": "TextBlock",
+          "text": "완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "weight": "Default",
+          "isSubtle": true,
+          "spacing": "Small"
+         }
+        ],
+        "spacing": "Small"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "style": "accent",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "TaskListSquareLtr",
+          "size": "Medium",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "업무가이드를 확인하고 승인해 주세요",
+          "wrap": true,
+          "weight": "Bolder",
+          "size": "Medium"
+         },
+         {
+          "type": "TextBlock",
+          "text": "COS 등록 완료 · MOCK-162622 · 승인하면 극장 15곳에 배포돼요",
+          "wrap": true,
+          "size": "Small",
+          "spacing": "None"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "ActionSet",
+          "actions": [
+           {
+            "type": "Action.ShowCard",
+            "title": "반려",
+            "card": {
+             "type": "AdaptiveCard",
+             "body": [
+              {
+               "type": "Input.Text",
+               "id": "reason",
+               "label": "반려 사유",
+               "isMultiline": true,
+               "isRequired": true,
+               "errorMessage": "사유를 입력해 주세요"
+              }
+             ],
+             "actions": [
+              {
+               "type": "Action.Submit",
+               "title": "반려 보내기",
+               "data": {
+                "action": "reject"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "Action.Submit",
+            "title": "승인하고 완료 →",
+            "style": "positive",
+            "data": {
+             "action": "approve"
+            }
+           }
+          ]
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "DocumentPdf",
+          "size": "Small",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "업무가이드 미리보기",
+          "wrap": true,
+          "weight": "Bolder"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "1_2026-W42_군체.pdf · 눌러서 열기",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "style": "emphasis",
+      "roundedCorners": true,
+      "spacing": "Small",
+      "selectAction": {
+       "type": "Action.OpenUrl",
+       "url": "https://teams.microsoft.com/l/file/<ID_027>?tenantId=<TENANT_ID>&fileType=pdf&objectUrl=https%3A%2F%2Fcontoso.sharepoint.com%2Fteams%2FCJ_Demo%2FGuideImages%2F1_2026-W42_%25EA%25B5%25B0%25EC%25B2%25B4.pdf&baseUrl=https%3A%2F%2Fcontoso.sharepoint.com%2Fteams%2FCJ_Demo&serviceName=teams&threadId=19%3A<THREAD_ID>%40thread.tacv2&groupId=<ID_028>",
+       "title": "PDF 열기"
+      },
+      "items": [
+       {
+        "type": "Image",
+        "url": "data:image/png;base64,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",
+        "size": "Stretch",
+        "altText": "업무가이드 1페이지 미리보기"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "PDF 전체 보기",
+    "url": "https://teams.microsoft.com/l/file/<ID_027>?tenantId=<TENANT_ID>&fileType=pdf&objectUrl=https%3A%2F%2Fcontoso.sharepoint.com%2Fteams%2FCJ_Demo%2FGuideImages%2F1_2026-W42_%25EA%25B5%25B0%25EC%25B2%25B4.pdf&baseUrl=https%3A%2F%2Fcontoso.sharepoint.com%2Fteams%2FCJ_Demo&serviceName=teams&threadId=19%3A<THREAD_ID>%40thread.tacv2&groupId=<ID_028>"
+   },
+   {
+    "type": "Action.OpenUrl",
+    "title": "앱에서 자세히 보기",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ },
+ "9시요약": {
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "msteams": {
+   "width": "Full"
+  },
+  "body": [
+   {
+    "type": "Container",
+    "bleed": true,
+    "backgroundImage": {
+     "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCACWAcIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDi6KKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFFFABRRRQMKWkpaACiiimMWlpKKAFpaSlpjFpaSlpjFpRSUCmMdS0lFMY6ikpaYxaWkopgLS0lFAx1FJRQAtFFFMBc0UlFAxaKSigBaKSigBaKTNGaAFopM0ZoAWikzRmgBaKTNFAFGiiiuc5gooooAKKKKACiiigAooooAKKKKACiiigAooooASiiigAooooGFLSUUALRRRTAWikpaBi0tJRTGOopKWmAtLSUtMYtLTaWgY6lptLTGLS0lFMYtLSUUwFpaSigYtFJS5oAM0tJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQAtFJRQBSooorA5wooooAKKKKACiiigAooooAKKKKACiiigAooooAKSlpKACiiigYUUUUALRRRQAUtJS0xhS0lLQAtFJS0xi0tJRTGOopKWmMWlptLQA6ikpaYxaKSimA6ikooGLmlpKKAFopKKYC0UlFAC0UmaKBi5ozSUZoAWikzS5oAKKM0ZoAKKTNFAFSiiisDnCiiigAooooAKKKKACiiigAooooAKKKKACiiigApKWigBKKKKACiiigYUtJS0AFFFFMBaKSloGLRSUtMBaWm0tAxaWkopjHUUlFMB1LTaM0DHUtNpaYxaKSigB1FJRQAtFJRTAWikzRmgYtLSZozQAtFJmigBaKSigBaKSigBaKSigCrRRRWJgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFAwooooAWikpaAClpKKYC0UUUDFopKWmAtLTaWgYtLTaWmAtLTaWgYtFJRTGOzRSUUAOoptLmgBaKTNGaAFozSUUxjs0ZpKKAFzRmkooAWikooAWikooAWikooAr0UUVkYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJRRRQAUUUUDCiiigBaKSloAKWkopgLRSUtAxaKSigB1FJRTGOopKKAFopKWmMWikooAWlptLQAtFJRTAWikooGLRSUUALRmkooAXNGaSigBc0ZpKKAFzRSUUARUUUVmZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtJQAUUUUAFFFFAwooooAWikpaACiiimAtFJS0DClpKKAFopKWmAtFJRQMWlptLQAtFJRQAtFJRTAWiiigAooooGFFFFAC0UlFAC0UlFAC0UlFAEdFFFQZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlFLSUAFFFFABRRRQMKKKKAFopKWgAooopgFLSUUDFopKWgApaSigBaKSimAtLSUUDFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAFopKKAG0UUVJAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUUUAFFFFABRRRQMKKKKAFopKKAFooooAKKKKYBS0lFAxaKKKACiiigApaSigBaKSigBaKSimAtFJRQAtFJRQAtFJRQAtFJRQAlFFFSSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUlFFABRRRQAUUUUAFFFFAwooooAKWiigAooooAKKKKYBRRRQMKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==",
+     "fillMode": "Cover"
+    },
+    "items": [
+     {
+      "type": "Badge",
+      "text": "매일 오전 9시",
+      "style": "Accent",
+      "appearance": "Filled",
+      "icon": "WeatherSunny",
+      "fallback": "drop"
+     },
+     {
+      "type": "TextBlock",
+      "text": "오늘의 경품 현황",
+      "wrap": true,
+      "size": "ExtraLarge",
+      "weight": "Bolder",
+      "color": "Light",
+      "spacing": "Small"
+     },
+     {
+      "type": "TextBlock",
+      "text": "10월 6일 (화) · Prize Ops",
+      "wrap": true,
+      "size": "Small",
+      "color": "Light",
+      "spacing": "None"
+     },
+     {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "3",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Warning",
+          "horizontalAlignment": "Center"
+         },
+         {
+          "type": "TextBlock",
+          "text": "처리 대기",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None",
+          "horizontalAlignment": "Center"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "3",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "horizontalAlignment": "Center"
+         },
+         {
+          "type": "TextBlock",
+          "text": "진행 중",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None",
+          "horizontalAlignment": "Center"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "1",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "horizontalAlignment": "Center"
+         },
+         {
+          "type": "TextBlock",
+          "text": "어제 새 메일",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None",
+          "horizontalAlignment": "Center"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "0",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "horizontalAlignment": "Center"
+         },
+         {
+          "type": "TextBlock",
+          "text": "어제 완료",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "spacing": "None",
+          "horizontalAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "Container",
+    "showBorder": true,
+    "roundedCorners": true,
+    "spacing": "Large",
+    "items": [
+     {
+      "type": "ColumnSet",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Icon",
+          "name": "TaskListSquareLtr",
+          "size": "Small",
+          "color": "Accent",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "오늘 처리할 일",
+          "wrap": true,
+          "weight": "Bolder"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "Badge",
+          "text": "3건",
+          "style": "Attention",
+          "appearance": "Tint",
+          "fallback": "drop"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "눌러서 앱으로 이동",
+          "wrap": true,
+          "size": "Small",
+          "isSubtle": true,
+          "horizontalAlignment": "Right"
+         }
+        ],
+        "verticalContentAlignment": "Center"
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.OpenUrl",
+       "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Image",
+            "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABUADwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDiIIpriQRW8TyyHokalifwFSLZXjIzrazlFfYWEZwGzjHTrnjFTaRfW9vDeW9y80S3Mar50ChmXDA4wSMg9+fSr0usae+n7cXJuYoRFBlcBWD7t+Q/BIPIwee9c9j2nOSeiMVkkVN7IwXcVyRxkdR9eRTd1aXiDVYNRli+yxNFEoaR1bH+tc7nIx26AewFZO6lYqMm1qSbqN1R7qN1Fh8xJuo3VHuo3UWDmI91G6o91G6qsZcxJuo3VHuo3UWDmJN1G6o91G6iwcxJuo3VHuo3UWDmI91G6o80Zq7GPMSbqN1R5ozRYOYk3UbqjzRmiwcxJuo3VHmjNFg5iPdRuqPNGaqxjzEm6jdUeaM0WDmJN1G6o80ZosHMSbqN1R5ozRYOYfZW0l7cpbwtCrtnBmmSJeBnlnIUfiavXnh/VLQWm6GKf7ZI0dv9juI7nzHXblR5bNz8y8e9L4Tu7a31QrfT21vbyQyAzXFmlwquEJT5WjfAL7QSFzgmtfxLrVtezWtu15pcmjiYObXS7EI8HChyGeGPlsdj2Gegq7GPMULnwf4itFuWutLmhFsu6QyFVwNrPkZPzDCN0z0x14rBzXqEfivTNX0LXZs21hNOrH7M7RqS32adPlbhnB+Tr0LYHWvK80WEpEmaM1HmjNFh8xJmjNR5ozRYOYZmjNFFUQGaM0UUAGaM0UUAGaM0UUAf/9k=",
+            "width": "32px"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "군체",
+            "wrap": true,
+            "weight": "Bolder"
+           },
+           {
+            "type": "TextBlock",
+            "text": "오리지널 티켓 · 2,500매",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "None"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Badge",
+            "text": "가이드 검수",
+            "style": "Accent",
+            "appearance": "Tint",
+            "fallback": "drop"
+           },
+           {
+            "type": "TextBlock",
+            "text": "10/15 시작 · 6/7단계",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "Small",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.OpenUrl",
+       "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Image",
+            "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABUADwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDiIIpriQRW8Uksh6JGpYn8BUq2V4yM62s5RX2FhGcBs4x0654xUukX0FvDeW9y80S3Mar50ChmXDA4wSMg9+fSr8usWD2G3FybmKERQZXAVg+7fkPwSDyMHnvXquTudrkzFZJFTeyMF3FckcZHUfXkU3dWj4g1WHUZYvssTxRKGkdWx/rXO5yMdugHsBWTupqTa1GmS7qN1RbqN1O4XJd1G6ot1G6i4XI80ZpmaM1ncm4/NGaZmjNFwuPzRmmZozRcLj80ZpmaM0XC5FmjNR7qN1Z3IuSZozUe6jdRcLkmaM1Huo3UXC5JmjNR7qN1FwuR5ozUeaM1nci5JmjNR5ozRcLkmaM1HmjNFwuSZozUeaM0XC5Ppun3epztDZRh2RDI5Z1RUUdWZmICjkck96u3HhzVLaOMywYmku/saW4OXMm1WGMcEEOuCDzT/B2qabpl9O2smd7KeMQz20VuJPPjLBipJkQocqpDDPI/PX1/xXbzaSg0q9Y3P9oCceZYrC8CJHGsflnc+0DywMhsnHPvjci5h3PhzVrbd5lshVYXmLxzxyLsQgN8ysQSCRkZyM9KW38OalcWVveA2MUFwrNCbjULeEuAxUkK7g4ypHTtXf65NoUWjXstvfz3d22nvEgF7pyQAvtZyIo2V85H93ccd65Sy13TYNOtbSTVbh0t0Kok3huzuPLyxZgHeQsRuYn8ego5gucpmjNLdeSLiQWsjyQ7vkeSMIxHuoJA+mTUWadx3JM0ZqPNGaLhcZmjNFFSSGaM0UUAGaM0UUAGaM0UUAf/2Q==",
+            "width": "32px"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "와일드 씽",
+            "wrap": true,
+            "weight": "Bolder"
+           },
+           {
+            "type": "TextBlock",
+            "text": "A3 포스터 · 2,000개",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "None"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Badge",
+            "text": "배분 검수",
+            "style": "Accent",
+            "appearance": "Tint",
+            "fallback": "drop"
+           },
+           {
+            "type": "TextBlock",
+            "text": "10/22 시작 · 4/7단계",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "Small",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Small",
+      "separator": true,
+      "selectAction": {
+       "type": "Action.OpenUrl",
+       "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+      },
+      "items": [
+       {
+        "type": "ColumnSet",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Image",
+            "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABUADwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDiIIpriQRW8Uksh6JGpYn8BUq2V4yM62s5RX2FhGcBs4x0654xUukX0FvDeW9y80S3Mar50ChmXDA4wSMg9+fSr8usWD2G3FybmKERQZXAVg+7fkPwSDyMHnvXquTudrkzFZJFTeyMF3FckcZHUfXkU3dWj4g1WHUZYvssTxRKGkdWx/rXO5yMdugHsBWTupqTa1GmS7qN1RbqN1O4XJd1G6ot1G6i4XI80ZpmaM1ncm4/NGaZmjNFwuPzRmmZozRcLj80ZpmaM0XC5FmjNR7qN1Z3IuSZozUe6jdRcLkmaM1Huo3UXC5JmjNR7qN1FwuR5ozUeaM1nci5JmjNR5ozRcLkmaM1HmjNFwuSZozUeaM0XC5Ppun3epztDZRh2RDI5Z1RUUdWZmICjkck96u3HhzVLaOMywYmku/saW4OXMm1WGMcEEOuCDzT/B2qabpl9O2smd7KeMQz20VuJPPjLBipJkQocqpDDPI/PX1/xXbzaSg0q9Y3P9oCceZYrC8CJHGsflnc+0DywMhsnHPvjci5h3PhzVrbd5lshVYXmLxzxyLsQgN8ysQSCRkZyM9KW38OalcWVveA2MUFwrNCbjULeEuAxUkK7g4ypHTtXf65NoUWjXstvfz3d22nvEgF7pyQAvtZyIo2V85H93ccd65Sy13TYNOtbSTVbh0t0Kok3huzuPLyxZgHeQsRuYn8ego5gucpmjNLdeSLiQWsjyQ7vkeSMIxHuoJA+mTUWadx3JM0ZqPNGaLhcZmjNFFSSGaM0UUAGaM0UUAGaM0UUAf/2Q==",
+            "width": "32px"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "와일드 씽",
+            "wrap": true,
+            "weight": "Bolder"
+           },
+           {
+            "type": "TextBlock",
+            "text": "아트카드 세트 · 1,500개",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "None"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+           {
+            "type": "Badge",
+            "text": "정보 입력",
+            "style": "Attention",
+            "appearance": "Tint",
+            "fallback": "drop"
+           },
+           {
+            "type": "TextBlock",
+            "text": "10/29 시작 · 2/7단계",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "Small",
+            "horizontalAlignment": "Right"
+           }
+          ],
+          "verticalContentAlignment": "Center"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "type": "Action.OpenUrl",
+    "title": "전체 현황 보기",
+    "url": "https://apps.powerapps.com/play/e/<ENV_ID_ORIG>/a/<APP_ID_ORIG>"
+   }
+  ]
+ }
+}

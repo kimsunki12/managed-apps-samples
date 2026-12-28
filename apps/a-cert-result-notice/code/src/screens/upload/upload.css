@@ -1,0 +1,67 @@
+/* ① 자료 올리기 화면 전용. 공통 모양(f-card · f-badge · f-msgbar)은 components/fluent.css, 여기서는 이 화면의 배치만 */
+.up-page { display: flex; flex-direction: column; gap: 16px; }
+.up-page .f-msgbar + .f-msgbar { margin-top: 8px; }
+.up-muted { color: #616161; font-size: 13px; }
+
+.up-card { display: flex; flex-direction: column; gap: 12px; }
+.up-drop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 20px; border: 2px dashed #93C5FD; border-radius: 10px; background: #F8FBFF; text-align: center; transition: background .15s, border-color .15s; }
+.up-drop b { font-size: 17px; color: #1F2937; }
+.up-drop-on { background: #EBF3FC; border-color: #0F6CBD; }
+.up-drop-small { flex-direction: row; justify-content: center; flex-wrap: wrap; padding: 14px 16px; }
+.up-drop-small b { font-size: 15px; }
+
+.up-summary .f-msgbar { font-weight: 600; }
+.f-card.up-round { border-left: 4px solid #C2410C; }
+.up-round .f-card-head h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 18px; }
+.up-round-sub { font-size: 14px; font-weight: 600; color: #C2410C; }
+.f-card.up-unknown { border-left-color: #8A8886; background: #FAFAFA; }
+.up-unknown .up-round-sub { color: #616161; }
+.f-card.up-refused { border-left-color: #B10E1C; }
+.up-unknown .up-name, .up-refused .up-name { width: 34%; }
+
+.up-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.up-table th { text-align: left; font-weight: 600; color: #424242; background: #FAFAFA; border-bottom: 1px solid #E0E0E0; padding: 8px 10px; }
+.up-table td { border-bottom: 1px solid #F0F0F0; padding: 8px 10px; vertical-align: top; }
+.up-table .f-badge { margin-left: 0; }
+.up-matrix td:not(:nth-child(2)), .up-matrix th:not(:nth-child(2)) { text-align: center; }
+.up-matrix .up-pick { width: 44px; }
+.up-matrix .up-pick input { width: 18px; height: 18px; cursor: pointer; }
+.up-matrix .up-pick input:disabled { cursor: not-allowed; }
+.up-pick-all { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 0; }
+.up-pick-all .btn-link { border: 0; background: none; color: #0F6CBD; font-size: 13px; font-weight: 600; cursor: pointer; padding: 2px 0; margin-left: 0; }
+.up-pick-all .btn-link:disabled { color: #A0A0A0; cursor: not-allowed; }
+.up-name { word-break: break-all; }
+.up-reason { color: #424242; }
+.up-x-cell { width: 36px; text-align: right; }
+.up-x { border: 0; background: none; color: #616161; font-size: 14px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+.up-x:hover { background: #F0F0F0; color: #B10E1C; }
+.up-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.up-common { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; font-size: 13px; color: #424242; }
+.up-common-item { white-space: nowrap; }
+.up-common-item .f-badge { margin-left: 4px; }
+
+.up-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.up-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.up-progress { display: flex; flex-direction: column; gap: 8px; }
+.up-bar { height: 8px; border-radius: 999px; background: #E0E0E0; overflow: hidden; }
+.up-bar-fill { height: 100%; background: #0F6CBD; transition: width .2s; }
+.up-result { display: flex; flex-direction: column; gap: 10px; }
+.up-details > summary { cursor: pointer; color: #0F548C; font-size: 14px; padding: 4px 0; }
+.up-details ul { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+.up-sort { border-top: 1px solid #F0F0F0; padding-top: 8px; }
+
+.up-rounds { display: flex; flex-direction: column; gap: 14px; }
+.up-rounds-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.up-rounds-head h2 { margin: 0 0 2px; font-size: 18px; }
+.up-rounds-head p { margin: 0; }
+.up-rounds-refresh { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+/* 볼 회차 고르기(J99). 고른 회차만 읽는다 */
+.up-round-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.up-start { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.up-start .btn-primary { font-size: 15px; padding: 10px 18px; }
+.up-round .f-msgbar { margin-top: 10px; }
+
+.up-advanced { background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 8px; padding: 10px 16px; }
+.up-advanced > summary { cursor: pointer; font-weight: 600; color: #424242; padding: 4px 0; }
+.up-advanced[open] > summary { margin-bottom: 8px; }

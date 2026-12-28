@@ -1,0 +1,80 @@
+{
+  "description": "점수 규칙 명세(docs/점수_규칙_명세.md)의 규칙 S-9(운영 기준표 설정 호환)를 검사하는 Python 전용 사례다. 앱에는 소수 자릿수 설정이 없다. 기대값은 규칙을 손으로 적용해 만들었고 어느 구현의 출력도 복사하지 않았다. 이 파일은 동결이라 고치지 않는다.",
+  "format": {
+    "숫자": "모든 숫자는 소수를 그대로 보존하는 문자열이다. 비교는 숫자로 한다.",
+    "id": "B10-<번호>",
+    "rules": "이 사례가 고정하는 규칙 번호(명세 2절).",
+    "settings": "운영 기준표 Settings 시트의 값. rounding(rounding) · decimalPlaces(decimal_places) · missingVibeContribution(missing_vibe_contribution, 생략하면 0). 나머지 설정은 기본 운영 기준(연도 · 가점 5 · 상한 100 · 스킬 강점 75 · 보완 50)을 쓴다",
+    "input": "score_cases.json의 input과 같은 모양(track · mainRaw · vibeStatus · vibeConverted · hasBonusCert). vibeConverted는 후보가 갖게 되는 바이브 점수이며 입력 파일에 넣는 값이 아니다(바이브 대상이 미진행이거나 행이 없으면 missingVibeContribution)",
+    "expect": "rejected가 있으면 그 오류 코드로 중단하고 다른 값은 없다. 없으면 후보의 값(소수는 settings.decimalPlaces 자리, finalScore · pointsToNextGrade · mainExamWeighted · vibeConverted · combinedScore · finalGrade · nextGradeName 중 적은 것만 검사)",
+    "호환": "rounding은 ROUND_HALF_UP과 ROUND_DOWN만 받는다. 어느 쪽이든 내보내는 값은 같다(버림). ROUND_HALF_UP은 예전 기준표를 그대로 쓰게 하려는 호환 값이며 판정에는 쓰이지 않는다. 그 밖의 값은 UNSUPPORTED_ROUNDING"
+  },
+  "cases": [
+    {
+      "id": "B10-01", "title": "예전 기준표의 ROUND_HALF_UP도 받는다. 그래도 74.995점은 74.99로 내보내고 Basic이다", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"}
+    },
+    {
+      "id": "B10-02", "title": "ROUND_DOWN도 받고 결과는 ROUND_HALF_UP과 같다", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_DOWN", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74.99", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.01"}
+    },
+    {
+      "id": "B10-03", "title": "ROUND_UP은 받지 않는다", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_UP", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"rejected": "UNSUPPORTED_ROUNDING"}
+    },
+    {
+      "id": "B10-04", "title": "ROUND_CEILING은 받지 않는다", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_CEILING", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"rejected": "UNSUPPORTED_ROUNDING"}
+    },
+    {
+      "id": "B10-05", "title": "ROUND_HALF_EVEN은 받지 않는다", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_EVEN", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"rejected": "UNSUPPORTED_ROUNDING"}
+    },
+    {
+      "id": "B10-06", "title": "소문자와 하이픈으로 쓴 half-up은 받지 않는다", "rules": ["S-9"],
+      "settings": {"rounding": "half-up", "decimalPlaces": 2},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"rejected": "UNSUPPORTED_ROUNDING"}
+    },
+    {
+      "id": "B10-07", "title": "소수 3자리면 74.995는 그대로 74.995이고 남은 점수는 0.005", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 3},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74.995", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.005"}
+    },
+    {
+      "id": "B10-08", "title": "소수 4자리면 74.9950이고 남은 점수는 0.0050", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 4},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74.9950", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.0050"}
+    },
+    {
+      "id": "B10-09", "title": "소수 1자리면 74.995는 74.9이고 남은 점수는 0.005를 올린 0.1", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 1},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74.9", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "0.1"}
+    },
+    {
+      "id": "B10-10", "title": "소수 0자리면 74.995는 74이고 남은 점수는 0.005를 올린 1. 등급은 정확한 값으로 정하므로 Basic", "rules": ["S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 0},
+      "input": {"track": "Cloud", "mainRaw": "74.995", "vibeStatus": "해당없음", "vibeConverted": null, "hasBonusCert": false},
+      "expect": {"finalScore": "74", "finalGrade": "Basic", "nextGradeName": "Advanced", "pointsToNextGrade": "1"}
+    },
+    {
+      "id": "B10-11", "title": "미진행 바이브 환산(missing_vibe_contribution)을 10으로 두면 AA 본진단 90점은 72점에 10점을 더해 82점이라 Advanced이고 Expert까지 8점", "rules": ["S-7", "S-9"],
+      "settings": {"rounding": "ROUND_HALF_UP", "decimalPlaces": 2, "missingVibeContribution": "10"},
+      "input": {"track": "AA", "mainRaw": "90", "vibeStatus": "미진행", "vibeConverted": "10", "hasBonusCert": false},
+      "expect": {"mainExamWeighted": "72.00", "vibeConverted": "10", "combinedScore": "82.00", "finalScore": "82.00", "finalGrade": "Advanced", "nextGradeName": "Expert", "pointsToNextGrade": "8.00"}
+    }
+  ]
+}

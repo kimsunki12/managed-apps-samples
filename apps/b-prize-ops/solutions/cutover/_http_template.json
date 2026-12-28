@@ -1,0 +1,124 @@
+{
+ "node": {
+  "id": "builtinFunction-<ID_115>",
+  "name": "Token T1",
+  "type": "builtinFunction",
+  "version": 1,
+  "position": {
+   "x": 882,
+   "y": 300
+  },
+  "data": {
+   "config": {
+    "operationId": "httpaction",
+    "operationName": "httpaction",
+    "displayName": "HTTP",
+    "category": "providers/Microsoft.ProcessSimple/operationGroups/Http",
+    "categoryDisplayName": "HTTP",
+    "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/http.svg",
+    "brandColor": "#709727",
+    "description": "Make an HTTP request to any endpoint.",
+    "parametersSchema": {
+     "type": "object",
+     "required": [
+      "method",
+      "uri"
+     ],
+     "properties": {
+      "method": {
+       "type": "string",
+       "title": "Method",
+       "description": "HTTP method",
+       "enum": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+       ],
+       "default": "GET"
+      },
+      "uri": {
+       "type": "string",
+       "title": "URI",
+       "description": "Request URL"
+      },
+      "headers": {
+       "type": "object",
+       "title": "Headers",
+       "description": "Request headers"
+      },
+      "queries": {
+       "type": "object",
+       "title": "Queries",
+       "description": "Query parameters"
+      },
+      "body": {
+       "title": "Body",
+       "description": "Request body"
+      },
+      "authentication": {
+       "type": "object",
+       "title": "Authentication",
+       "description": "Authentication configuration"
+      }
+     }
+    },
+    "parameters": {
+     "method": "POST",
+     "uri": "https://login.microsoftonline.com/__YOUR_TENANT_ID__/oauth2/v2.0/token",
+     "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+     },
+     "body": "client_id=__BLUEPRINT_APP_ID__&client_secret=__PASTE_CLIENT_SECRET_HERE__&scope=api%3A%2F%2FAzureADTokenExchange%2F.default&grant_type=client_credentials&fmi_path=__AGENT_IDENTITY_ID__"
+    }
+   },
+   "outcomes": [
+    {
+     "id": "default",
+     "label": "Default",
+     "outcomeSchema": {
+      "type": "object",
+      "description": "Function output"
+     }
+    }
+   ],
+   "settings": {
+    "secureInputs": {
+     "isSupported": true,
+     "value": true
+    },
+    "secureOutputs": {
+     "isSupported": true,
+     "value": true
+    }
+   }
+  },
+  "measured": {
+   "width": 240,
+   "height": 66
+  }
+ },
+ "action": {
+  "type": "Http",
+  "inputs": {
+   "method": "POST",
+   "uri": "https://login.microsoftonline.com/__YOUR_TENANT_ID__/oauth2/v2.0/token",
+   "headers": {
+    "Content-Type": "application/x-www-form-urlencoded"
+   },
+   "body": "client_id=__BLUEPRINT_APP_ID__&client_secret=__PASTE_CLIENT_SECRET_HERE__&scope=api%3A%2F%2FAzureADTokenExchange%2F.default&grant_type=client_credentials&fmi_path=__AGENT_IDENTITY_ID__"
+  },
+  "runAfter": {
+   "Create_variables_Init_pageUrl": [
+    "Succeeded"
+   ]
+  },
+  "metadata": {
+   "description": "Token T1",
+   "nodeId": "builtinFunction-<ID_115>"
+  }
+ }
+}

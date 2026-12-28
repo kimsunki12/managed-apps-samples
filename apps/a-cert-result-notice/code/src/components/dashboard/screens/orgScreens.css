@@ -1,0 +1,214 @@
+/* ③ 조직별 현황 · ④ 담당 대시보드 · ⑤ 팀 대시보드 전용 스타일 (ⓒ 소유). 공통 카드 · 표 · 배지는 ../dashboard.css를 쓴다.
+   색은 TO-BE 캡처(인재육성팀 시안) 기준: 등급 색은 ../theme.ts GRADE_COLOR, 핵심스킬 3구간은 강점 초록 · 보완 주황 · 집중 보완 빨강 */
+
+/* ── 화면 머리 줄: 비교 단위 전환(담당 / 팀) ── */
+.org-unitbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(20, 30, 60, 0.06); font-size: 13px; color: #4b5563; }
+.org-unitbar b { color: #1c2333; }
+.org-unitbar .dsh-toggle { height: 32px; }
+.dsh-hero-slot .org-unitbar { display: inline-flex; padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.85); }
+
+/* ── 범례 ── */
+.org-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-size: 12px; color: #4b5563; }
+.org-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.org-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.org-legend i.dash { width: 16px; height: 0; border-top: 2px dashed #4b5563; border-radius: 0; }
+
+/* ── 100% 누적 가로 막대 · 가로 막대 ── */
+.org-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 8px 12px; align-items: center; font-size: 13px; }
+.org-bar-label { text-align: right; color: #1c2333; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.org-bar-end { min-width: 52px; text-align: right; font-weight: 700; color: #1c2333; white-space: nowrap; }
+.org-stack { display: flex; height: 26px; border-radius: 4px; overflow: hidden; background: #f3f4f8; }
+.org-stack button { display: grid; place-items: center; min-width: 0; padding: 0; border: 0; border-right: 2px solid #fff; font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; white-space: nowrap; }
+.org-stack button:last-child { border-right: 0; }
+.org-stack button:hover { filter: brightness(0.94); }
+.org-stack button:focus-visible, .org-pair button:focus-visible, .org-bubble:focus-visible { outline: 2px solid #1f5fd6; outline-offset: 1px; }
+.org-pair { display: flex; flex-direction: column; gap: 3px; }
+.org-pair-row { position: relative; display: flex; align-items: center; height: 12px; }
+.org-pair button { height: 12px; min-width: 2px; padding: 0; border: 0; border-radius: 0 3px 3px 0; cursor: pointer; }
+.org-pair button:hover { filter: brightness(0.94); }
+.org-pair em { position: absolute; top: 50%; transform: translate(6px, -50%); font-style: normal; font-size: 12px; font-weight: 700; color: #374151; white-space: nowrap; }
+.org-bars.no-end { grid-template-columns: max-content minmax(0, 1fr); }
+.org-bars.no-end .org-stack { height: 32px; }
+/* ③ 카드 2: 이름 | 전체인원 대비 취득률 | 누적 막대 (시안 r98) */
+.org-bars.rate-first { grid-template-columns: max-content max-content minmax(0, 1fr); }
+.org-bars-head { margin-bottom: -4px; font-size: 11px; color: #6b7280; text-align: right; }
+.org-rate-link { min-width: 48px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #1f5fd6; text-align: right; white-space: nowrap; cursor: pointer; }
+.org-rate-link:hover { text-decoration: underline; }
+/* ③ 카드 3: 막대 두 줄 묶음 + 25% 세로 눈금선, 오른쪽 끝 % 글자 자리 (시안 r99) */
+/* 막대 끝 값 칸: 가장 긴 「100.0%」(12px 굵게 45px) + 띄움 6px */
+.org-rate-plot { padding-right: 52px; }
+.org-bars.rate-pairs { row-gap: 0; }
+.org-bars.rate-pairs .org-pair { padding: 7px 0; background-image: linear-gradient(to right, #eceef4 1px, transparent 1px); background-size: 25% 100%; border-right: 1px solid #eceef4; }
+.org-bars.rate-pairs .org-axis-ticks { margin-top: 2px; }
+.org-stack-none { align-items: center; justify-content: center; border: 1px dashed #d5dae6; background: #fff; color: #6b7280; font-size: 12px; }
+.org-axis-ticks { position: relative; height: 16px; border-top: 1px solid #e3e6ee; font-size: 11px; color: #9aa3b5; }
+/* 「100%」 눈금은 left:100%라 들어갈 폭이 0 → 앱 공통 overflow-wrap:anywhere로 한 글자씩 세로로 쪼개져 축 밖으로 나갔다 */
+.org-axis-ticks span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+.org-axis-ticks span:first-child { transform: none; }
+.org-axis-ticks span:last-child { transform: translateX(-100%); }
+
+/* ── 카드 아래 지표 정의 (Ⅲ-1 A60) · 카드 머리 버튼 줄 ── */
+.org-defs { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.org-defs-extra { margin-top: 4px; }
+.org-actions-label { align-self: center; font-size: 12px; color: #4b5563; }
+
+/* ── 표: 셀 색 · 클릭 ── */
+.org-table-wrap { overflow: auto; border: 1px solid #e3e6ee; border-radius: 10px; }
+.org-table-wrap .dsh-table th, .org-table-wrap .dsh-table td { padding: 9px 12px; }
+.dsh-table td.org-cell { text-align: center; font-weight: 700; cursor: pointer; }
+.dsh-table td.org-cell:hover { box-shadow: inset 0 0 0 2px #1f5fd6; }
+.dsh-table th.center, .dsh-table td.center { text-align: center; }
+.dsh-table td.org-none { text-align: center; color: #9aa3b5; font-weight: 400; cursor: default; }
+.dsh-table tr.org-total td { background: #f6f7fb; font-weight: 700; }
+.dsh-table tr.org-total td.org-band-2 { color: #1f5fd6; }
+.dsh-table.org-status th, .dsh-table.org-status td { white-space: nowrap; }
+.dsh-table td.org-name { font-weight: 700; }
+/* ③ 표: 조직 이름은 보통 굵기, 총계 · 전체 행만 굵게 (v2 r97 · r100) */
+.dsh-table.org-plain td.org-name { font-weight: 400; }
+.dsh-table.org-plain tr.org-total td.org-name { font-weight: 700; }
+.dsh-table td.org-mix { color: #4b5563; white-space: normal; min-width: 220px; }
+.dsh-table td.link { cursor: pointer; }
+.dsh-table td.link:hover { color: #1f5fd6; text-decoration: underline; }
+.org-band-0 { background: #fde3e6; color: #d64545; }
+.org-band-1 { background: #e6eefc; color: #1e4fbf; }
+.org-band-2 { background: #2f6fe0; color: #fff; }
+.dsh-table th.org-skill-th { min-width: 84px; max-width: 150px; white-space: normal; line-height: 1.35; font-size: 12px; }
+.org-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.org-link:hover { color: #1f5fd6; text-decoration: underline; }
+.org-sub { margin-left: 4px; font-size: 11px; font-weight: 400; color: #6b7280; }
+.org-emp { margin-left: 6px; color: #6b7280; font-weight: 400; }
+.org-assumed { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px dashed #9aa3b5; border-radius: 8px; font-size: 11px; line-height: 18px; color: #4b5563; }
+
+/* 핵심스킬 3구간: soft = 연한 바탕(조직 표), solid = 진한 강점(히트맵 · 칩) */
+.org-lv-strong { background: #e3f5ea; color: #1f8a4c; }
+.org-lv-mid { background: #fdf0d8; color: #b8650a; }
+.org-lv-weak { background: #fde3e6; color: #d64545; }
+.solid .org-lv-strong, .org-chip.org-lv-strong { background: #1f8a4c; color: #fff; }
+/* 히트맵 칸: 칸 전체를 3구간 색으로 (TO-BE r126) */
+.dsh-table td.org-heat { text-align: center; font-weight: 700; border-color: #fff; }
+.dsh-table td.org-heat.org-lv-strong { background: #1f8a4c; color: #fff; }
+.dsh-table td.org-heat.org-none { background: #fafbfd; }
+.org-tabs { flex-wrap: nowrap; }
+.org-tabs button { white-space: nowrap; }
+.org-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.org-chip { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.org-pill { display: inline-block; padding: 2px 9px; border: 1px solid #d5dae6; border-radius: 999px; background: #f3f4f8; color: #4b5563; font-size: 11px; }
+.org-up { color: #1f8a4c; font-weight: 700; }
+.org-down { color: #d64545; font-weight: 700; }
+
+/* ── 버블 · 트리맵 · 도넛 · 게이지 · 레이더 (SVG) ── */
+.org-svg { display: block; width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.org-svg text { fill: #4b5563; }
+.org-svg .grid { stroke: #eceef4; }
+.org-svg .mean { stroke: #374151; stroke-dasharray: 3 3; }
+.org-bubble { cursor: pointer; }
+.org-bubble circle { fill: rgba(169, 198, 245, 0.75); stroke: #1f5fd6; stroke-width: 1.2; }
+.org-bubble:hover circle { fill: rgba(47, 111, 224, 0.45); }
+.org-svg .org-bubble-name { fill: #1c2333; font-size: 12px; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+
+.org-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; }
+.org-donut svg { flex: none; }
+.org-donut path { cursor: pointer; }
+.org-donut path:hover { filter: brightness(0.92); }
+.org-donut-legend { flex: 1 1 190px; min-width: 190px; display: grid; grid-template-columns: 12px minmax(0, 1fr) max-content max-content; gap: 10px 10px; align-items: center; font-size: 13px; }
+.org-donut-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.org-donut-legend button { padding: 0; border: 0; background: none; font: inherit; color: #1c2333; text-align: left; white-space: nowrap; cursor: pointer; }
+.org-donut-legend button:hover { color: #1f5fd6; }
+.org-donut-legend b { text-align: right; }
+.org-donut-legend span { text-align: right; color: #6b7280; }
+
+.org-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.org-gauge { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; border-radius: 8px; }
+.org-gauge:hover { background: #f3f7ff; }
+.org-gauge:disabled { cursor: default; background: none; }
+.org-gauge b { font-size: 13px; color: #1c2333; }
+.org-gauge small { font-size: 11px; color: #6b7280; }
+
+.org-radar .team { fill: rgba(47, 111, 224, 0.22); stroke: #1f5fd6; stroke-width: 2; }
+.org-radar .company { fill: none; stroke: #374151; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.org-radar .ring { fill: none; stroke: #e3e6ee; }
+.org-radar .strong { fill: none; stroke: #9aa3b5; stroke-dasharray: 2 3; }
+.org-radar .web { fill: #f6f7fb; stroke: #e3e6ee; }
+.org-radar circle { fill: #1f5fd6; cursor: pointer; }
+.org-radar .axis-name { fill: #1c2333; font-size: 12px; font-weight: 700; }
+.org-radar .val { fill: #374151; font-size: 11px; font-weight: 700; }
+
+/* 연도별 100% 누적 세로 막대 */
+.org-years { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; font-size: 11px; color: #9aa3b5; }
+.org-years-axis { position: relative; height: 200px; }
+.org-years-axis span { position: absolute; right: 0; transform: translateY(50%); }
+.org-years-plot { position: relative; height: 200px; display: flex; justify-content: space-around; align-items: stretch; border-bottom: 1px solid #e3e6ee; background: repeating-linear-gradient(180deg, #eceef4 0 1px, transparent 1px 50px); }
+.org-years-col { display: flex; flex-direction: column-reverse; width: 70px; }
+.org-years-col button { display: grid; place-items: center; min-height: 0; padding: 0; border: 0; border-top: 2px solid #fff; font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; }
+.org-years-col button:hover { filter: brightness(0.94); }
+.org-years-none { align-self: center; width: 110px; padding: 6px 0; border: 1px dashed #d5dae6; border-radius: 6px; background: #fff; color: #6b7280; text-align: center; }
+.org-years-labels { grid-column: 2; display: flex; justify-content: space-around; padding-top: 6px; color: #6b7280; }
+.org-years-labels span { width: 110px; text-align: center; }
+
+/* ── 고르기 안내 · 도구 줄 · 쪽 넘김 ── */
+.org-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 8px 4px; }
+.org-pick p { margin: 0; color: #4b5563; line-height: 1.6; }
+.org-pick-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.org-pick-list .dsh-btn small { margin-left: 6px; color: #6b7280; font-weight: 400; }
+.org-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.org-tools select, .org-tools input { height: 34px; padding: 0 10px; border: 1px solid #d5dae6; border-radius: 8px; background: #fff; font-size: 13px; color: #1c2333; }
+.org-tools input { width: 140px; }
+.org-pager { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: #6b7280; }
+.org-notaken td { background: #fafbfd; color: #4b5563; white-space: normal !important; }
+.org-kpi-value { font-size: 30px; font-weight: 800; color: #1a2f6b; letter-spacing: -0.02em; line-height: 1.2; }
+.org-kpi-value small { margin-left: 2px; font-size: 13px; font-weight: 600; color: #4b5563; }
+.org-kpi-value em { font-style: normal; font-size: 14px; font-weight: 700; color: #4b5563; margin-left: 2px; }
+
+/* ── ④ · ⑤ 상세 카드 (v2 r107~r125) ── */
+.dsh-kpi .dsh-kpi-value em { margin-left: 6px; font-style: normal; font-size: 14px; font-weight: 700; color: #4b5563; }
+.dsh-kpi .dsh-kpi-value small { margin-left: 1px; font-size: 14px; font-weight: 600; }
+.org-target-box { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border: 1px solid #d5dae6; border-radius: 8px; background: #f6f7fb; font-size: 11px; line-height: 1.45; color: #4b5563; white-space: nowrap; }
+.org-target-box span:first-child { font-weight: 700; color: #1c2333; }
+.org-gauges-fit { margin-bottom: 12px; }
+.org-rank-stacked .dsh-card-head { flex-wrap: wrap; }
+.org-rank-stacked .org-gauges-fit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.org-rank-stacked .org-gauge svg { width: 100%; height: auto; max-width: 110px; }
+.org-rank-stacked .org-gauge small { white-space: normal; word-break: keep-all; text-align: center; }
+/* ⑤ 4칸 카드: 표 머리는 띄어쓰기에서만 줄을 바꿔(「전체인원 / 대비 / 취득률」) 6열이 카드 안에 들어가게, 머리 버튼 줄은 좁으면 [데이터 다운로드]가 다음 줄로 */
+.org-rank-stacked .dsh-card-actions { flex: 0 1 auto; flex-wrap: wrap; }
+.org-rank-stacked .org-table-wrap .dsh-table th, .org-rank-stacked .org-table-wrap .dsh-table td { padding: 7px 6px; font-size: 12px; }
+.org-rank-stacked .org-table-wrap .dsh-table th { white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+.org-team-mix { row-gap: 18px; padding-top: 12px; }
+.org-team-mix .org-stack { height: 40px; }
+.org-prev-none { width: auto; padding: 10px 0; }
+
+/* 핵심스킬 성숙도: 기술분야별 소형 레이더, 한 줄 4개 */
+.org-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.org-mini { display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 4px; border: 1px solid #e3e6ee; border-radius: 10px; background: #fff; }
+.org-mini header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.org-mini header small { font-size: 11px; color: #6b7280; }
+.org-mini-title { font-size: 14px; font-weight: 800; color: #1a2f6b; }
+.org-mini-avg { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 700; color: #1c2333; }
+.org-mini-avg small { font-weight: 400; color: #6b7280; }
+.org-mini-radar { max-width: 300px; margin: 0 auto; }
+.org-mini-radar .axis-name { font-size: 10.5px; }
+.org-mini-axis { cursor: pointer; }
+.org-mini-axis:hover .axis-name { fill: #1f5fd6; }
+/* ⑤ 팀: 레이더 타일 어디를 눌러도 그 기술분야 팀원 명단(J77) */
+.org-mini-click { cursor: pointer; transition: border-color 0.12s, box-shadow 0.12s; }
+.org-mini-click:hover { border-color: #1f5fd6; box-shadow: 0 0 0 2px rgba(31, 95, 214, 0.12); }
+.org-mini-bars { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; }
+.org-mini-bars button { display: grid; grid-template-columns: minmax(0, 1fr) 90px max-content; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.org-mini-bars .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.org-mini-bars .track { position: relative; height: 10px; border-radius: 3px; background: #eceef4; }
+.org-mini-bars .track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: #1f5fd6; }
+.org-mini-bars .track em { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed #374151; }
+@media (max-width: 1100px) { .org-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 구성원 표 */
+.dsh-table.org-members { font-size: 12px; }
+.dsh-table.org-members th, .dsh-table.org-members td { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+.dsh-table.org-members td.org-name { font-weight: 700; }
+
+/* KPI 타일 [데이터 다운로드] · 지표 정의 (D60): 버튼은 오른쪽 위, 정의는 타일 아래 */
+.dsh-kpi.org-kpi { position: relative; flex-direction: column; align-items: stretch; gap: 0; }
+.org-kpi-body { display: flex; align-items: center; gap: 16px; flex: 1; padding-top: 22px; }
+.org-kpi-body .dsh-kpi-text { min-width: 0; }
+.org-kpi-dl { position: absolute; top: 10px; right: 10px; }
+.org-kpi-dl .dsh-btn.dsh-dl-btn { font-size: 11px; padding: 2px 7px; }
+.org-kpi-def { margin-top: 10px; padding-top: 6px; font-size: 11px; }

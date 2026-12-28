@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) { @slot; }
+}
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) { @slot; }
+}
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) { @slot; }
+}
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) { @slot; }
+}
+@custom-variant data-selected {
+  &:where([data-selected="true"]) { @slot; }
+}
+@custom-variant data-disabled {
+  &:where([data-state="disabled"]),
+  &:where([data-disabled]:not([data-disabled="false"])) { @slot; }
+}
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) { @slot; }
+}
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) { @slot; }
+}
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) { @slot; }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+
+/* =====================================================================
+   디자인 토큰 — 두 가지 톤
+   html[data-theme="pro"]  : Jira·Linear 계열 (단정·고밀도, Atlassian 토큰 기반)
+   html[data-theme="soft"] : Notion 계열 (따뜻한 회색·여백·파스텔 태그)
+   페이지 코드는 반드시 아래 의미 토큰(Tailwind 클래스)만 쓴다. hex 직접 사용 금지.
+   ===================================================================== */
+:root, html[data-theme="pro"] {
+  --font-ui: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
+  --ls: -0.006em;
+  --app-bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sunken: #F7F8F9;
+  --hover: rgba(9,30,66,0.06);
+  --selected: #E9F2FF;
+  --selected-fg: #0C66E4;
+  --fg: #172B4D;
+  --fg-subtle: #44546F;
+  --fg-muted: #626F86;
+  --fg-faint: #8590A2;
+  --line: rgba(9,30,66,0.14);
+  --hairline: rgba(9,30,66,0.08);
+  --brand: #0C66E4;
+  --brand-hover: #0055CC;
+  --brand-fg: #FFFFFF;
+  --nav-bg: #F7F8F9;
+  --nav-fg: #44546F;
+  --nav-active-bg: #E9F2FF;
+  --nav-active-fg: #0C66E4;
+
+  --st-todo-bg: rgba(9,30,66,0.06);  --st-todo-fg: #44546F;  --st-todo-dot: #8590A2;
+  --st-doing-bg: #E9F2FF;            --st-doing-fg: #0055CC; --st-doing-dot: #1D7AFC;
+  --st-done-bg: #DCFFF1;             --st-done-fg: #216E4E;  --st-done-dot: #22A06B;
+  --st-late-bg: #FFECEB;             --st-late-fg: #AE2E24;  --st-late-dot: #E2483D;
+  --st-warn-bg: #FFF7D6;             --st-warn-fg: #7F5F01;  --st-warn-dot: #E2B203;
+  --ai-bg: #F8F5FF; --ai-fg: #5E4DB2; --ai-line: #DFD8FD; --ai-strong: #6E5DC6;
+  --org-1: #8270DB; --org-2: #2898BD; --org-3: #E56910;
+  --chart-a: #1D7AFC; --chart-b: #22A06B; --chart-c: #E2483D; --chart-d: #8590A2; --chart-e: #E2B203;
+  --chart-grid: rgba(9,30,66,0.08);
+
+  --fs-caption: 12px; --fs-body: 13px; --fs-strong: 14px; --fs-title: 15px; --fs-page: 22px; --fs-metric: 28px;
+  --fw-head: 600;
+  --row-h: 36px; --ctl-h: 32px; --pad-card: 16px; --gap: 16px; --page-pad: 24px; --nav-w: 232px;
+  --r-tag: 3px; --r-ctl: 6px; --r-card: 8px; --r-panel: 12px;
+  --sh-card: none;
+  --sh-raised: 0 1px 1px rgba(9,30,66,0.25), 0 0 1px rgba(9,30,66,0.31);
+  --sh-overlay: 0 8px 12px rgba(9,30,66,0.15), 0 0 1px rgba(9,30,66,0.31);
+}
+
+html[data-theme="soft"] {
+  --ls: -0.01em;
+  --app-bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sunken: #F7F7F5;
+  --hover: rgba(55,53,47,0.06);
+  --selected: rgba(35,131,226,0.10);
+  --selected-fg: #1F6FBF;
+  --fg: #37352F;
+  --fg-subtle: rgba(55,53,47,0.80);
+  --fg-muted: rgba(55,53,47,0.62);
+  --fg-faint: rgba(55,53,47,0.42);
+  --line: rgba(55,53,47,0.16);
+  --hairline: rgba(55,53,47,0.09);
+  --brand: #2383E2;
+  --brand-hover: #0B6BCB;
+  --brand-fg: #FFFFFF;
+  --nav-bg: #F7F7F5;
+  --nav-fg: rgba(55,53,47,0.80);
+  --nav-active-bg: rgba(55,53,47,0.08);
+  --nav-active-fg: #37352F;
+
+  --st-todo-bg: #E3E2E0;  --st-todo-fg: #32302C;  --st-todo-dot: #9B9A97;
+  --st-doing-bg: #D3E5EF; --st-doing-fg: #183347; --st-doing-dot: #337EA9;
+  --st-done-bg: #DBEDDB;  --st-done-fg: #1C3829;  --st-done-dot: #448361;
+  --st-late-bg: #FFE2DD;  --st-late-fg: #5D1715;  --st-late-dot: #D44C47;
+  --st-warn-bg: #FDECC8;  --st-warn-fg: #402C1B;  --st-warn-dot: #CB912F;
+  --ai-bg: #F6F3F9; --ai-fg: #6940A5; --ai-line: #E8DEEE; --ai-strong: #9065B0;
+  --org-1: #9065B0; --org-2: #337EA9; --org-3: #D9730D;
+  --chart-a: #337EA9; --chart-b: #448361; --chart-c: #D44C47; --chart-d: #9B9A97; --chart-e: #CB912F;
+  --chart-grid: rgba(55,53,47,0.09);
+
+  --fs-caption: 12.5px; --fs-body: 14px; --fs-strong: 15px; --fs-title: 16px; --fs-page: 30px; --fs-metric: 30px;
+  --fw-head: 700;
+  --row-h: 40px; --ctl-h: 32px; --pad-card: 20px; --gap: 20px; --page-pad: 40px; --nav-w: 248px;
+  --r-tag: 4px; --r-ctl: 6px; --r-card: 10px; --r-panel: 12px;
+  --sh-card: 0 1px 2px rgba(15,15,15,0.04);
+  --sh-raised: 0 1px 3px rgba(15,15,15,0.08), 0 0 0 1px rgba(15,15,15,0.06);
+  --sh-overlay: 0 12px 32px rgba(15,15,15,0.12), 0 0 0 1px rgba(15,15,15,0.06);
+}
+
+/* shadcn 기본 토큰을 위 토큰에 연결 (Button·Tabs·Sheet 등이 톤을 따라가도록) */
+:root, html[data-theme] {
+  --background: var(--app-bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-fg);
+  --secondary: var(--sunken);
+  --secondary-foreground: var(--fg);
+  --muted: var(--sunken);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--hover);
+  --accent-foreground: var(--fg);
+  --destructive: var(--st-late-dot);
+  --destructive-foreground: #fff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: var(--r-ctl);
+  --sidebar: var(--nav-bg);
+  --sidebar-foreground: var(--nav-fg);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: var(--nav-active-bg);
+  --sidebar-accent-foreground: var(--nav-active-fg);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-ui);
+
+  /* 글자 크기 — text-caption / text-body / text-strong / text-title / text-page / text-metric */
+  --text-caption: var(--fs-caption);
+  --text-caption--line-height: 1.45;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.55;
+  --text-strong: var(--fs-strong);
+  --text-strong--line-height: 1.5;
+  --text-title: var(--fs-title);
+  --text-title--line-height: 1.4;
+  --text-page: var(--fs-page);
+  --text-page--line-height: 1.25;
+  --text-metric: var(--fs-metric);
+  --text-metric--line-height: 1.1;
+
+  /* 간격·높이 — h-row / h-ctl / p-card / gap-sect / px-page / w-nav */
+  --spacing-row: var(--row-h);
+  --spacing-ctl: var(--ctl-h);
+  --spacing-card: var(--pad-card);
+  --spacing-sect: var(--gap);
+  --spacing-page: var(--page-pad);
+  --spacing-nav: var(--nav-w);
+
+  /* 모서리 — rounded-tag / rounded-ctl / rounded-card / rounded-panel */
+  --radius-tag: var(--r-tag);
+  --radius-ctl: var(--r-ctl);
+  --radius-card: var(--r-card);
+  --radius-panel: var(--r-panel);
+  --radius-sm: calc(var(--r-ctl) - 2px);
+  --radius-md: var(--r-ctl);
+  --radius-lg: var(--r-card);
+  --radius-xl: var(--r-panel);
+
+  /* 그림자 — shadow-card / shadow-raised / shadow-overlay */
+  --shadow-card: var(--sh-card);
+  --shadow-raised: var(--sh-raised);
+  --shadow-overlay: var(--sh-overlay);
+
+  /* 색 — bg-surface, bg-sunken, bg-hover, bg-selected, text-fg, text-fg-muted, border-line, border-hairline ... */
+  --color-app: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-selected-fg: var(--selected-fg);
+  --color-fg: var(--fg);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-hairline: var(--hairline);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-nav: var(--nav-bg);
+  --color-nav-fg: var(--nav-fg);
+  --color-nav-active: var(--nav-active-bg);
+  --color-nav-active-fg: var(--nav-active-fg);
+  --color-st-todo-bg: var(--st-todo-bg);   --color-st-todo-fg: var(--st-todo-fg);   --color-st-todo-dot: var(--st-todo-dot);
+  --color-st-doing-bg: var(--st-doing-bg); --color-st-doing-fg: var(--st-doing-fg); --color-st-doing-dot: var(--st-doing-dot);
+  --color-st-done-bg: var(--st-done-bg);   --color-st-done-fg: var(--st-done-fg);   --color-st-done-dot: var(--st-done-dot);
+  --color-st-late-bg: var(--st-late-bg);   --color-st-late-fg: var(--st-late-fg);   --color-st-late-dot: var(--st-late-dot);
+  --color-st-warn-bg: var(--st-warn-bg);   --color-st-warn-fg: var(--st-warn-fg);   --color-st-warn-dot: var(--st-warn-dot);
+  --color-ai-bg: var(--ai-bg); --color-ai-fg: var(--ai-fg); --color-ai-line: var(--ai-line); --color-ai-strong: var(--ai-strong);
+  --color-org-1: var(--org-1); --color-org-2: var(--org-2); --color-org-3: var(--org-3);
+  --color-chart-a: var(--chart-a); --color-chart-b: var(--chart-b); --color-chart-c: var(--chart-c); --color-chart-d: var(--chart-d); --color-chart-e: var(--chart-e);
+
+  /* shadcn 호환 */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+@layer base {
+  * { @apply border-line outline-ring/50; }
+  html { font-family: var(--font-ui); letter-spacing: var(--ls); -webkit-font-smoothing: antialiased; }
+  body { @apply bg-app text-fg text-body; margin: 0; font-feature-settings: "tnum" 0; }
+  .tabular, td, .num { font-variant-numeric: tabular-nums; }
+  h1, h2, h3, h4 { font-weight: var(--fw-head); }
+  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { border-radius: 9999px; background-color: var(--line); border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* 제목 굵기 — 톤별 600/700 */
+@utility fw-head { font-weight: var(--fw-head); }
+

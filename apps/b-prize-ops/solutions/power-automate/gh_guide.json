@@ -1,0 +1,1554 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline-1": {
+    "api": {
+     "name": "shared_sharepointonline"
+    },
+    "connection": {
+     "connectionReferenceLogicalName": "new_sharedsharepointonline_1b473664"
+    },
+    "runtimeSource": "embedded",
+    "connectionName": "shared-sharepointonl-<CONNECTION_ID_2>"
+   },
+   "shared_onedriveforbusiness": {
+    "api": {
+     "name": "shared_onedriveforbusiness"
+    },
+    "connection": {
+     "connectionReferenceLogicalName": "new_sharedonedriveforbusiness_95097"
+    },
+    "runtimeSource": "embedded",
+    "connectionName": "shared-onedriveforbu-<CONNECTION_ID_3>"
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    }
+   },
+   "triggers": {
+    "trigger_start_2b12a98b_ffd3_43e1_bf58_da217643ff5a": {
+     "type": "OpenApiConnection",
+     "recurrence": {
+      "frequency": "Minute",
+      "interval": 1
+     },
+     "splitOn": "@triggerOutputs()?['body/value']",
+     "conditions": [
+      {
+       "expression": "@equals(triggerOutputs()?['body/Status/Value'],'업무가이드생성중')"
+      }
+     ],
+     "inputs": {
+      "host": {
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+       "connectionName": "shared_sharepointonline-1",
+       "operationId": "GetOnChangedItems"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+       "table": "<ID_087>"
+      },
+      "authentication": "@parameters('$authentication')"
+     },
+     "metadata": {
+      "associatedData": {
+       "graph": {
+        "name": "Fabrikam 업무가이드 생성 v2",
+        "nodes": [
+         {
+          "id": "start-<ID_175>",
+          "name": "항목 또는 파일이 수정될 때",
+          "type": "start",
+          "version": 1,
+          "position": {
+           "x": 250,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "triggerType": "connector",
+            "connector": {
+             "apiName": "shared_sharepointonline",
+             "operationName": "GetOnChangedItems",
+             "connectionName": "shared_sharepointonline-1",
+             "inputs": {
+              "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+              "table": "<ID_087>"
+             },
+             "displayName": "항목 또는 파일이 수정될 때",
+             "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+             "brandColor": "#036C70",
+             "operationType": "OpenApiConnection",
+             "triggerBatchMode": "Batch"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "ifElse-<ID_176>",
+          "name": "업무가이드 생성 대상",
+          "type": "ifElse",
+          "version": 1,
+          "position": {
+           "x": 566,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "conditions": [
+             {
+              "id": "<ID_177>",
+              "name": "If",
+              "expression": "{\n  \"and\": [\n    {\n      \"equals\": [\n        \"@triggerOutputs()?['body/Status/Value']\",\n        \"업무가이드생성중\"\n      ]\n    }\n  ]\n}"
+             }
+            ]
+           },
+           "outcomes": [
+            {
+             "id": "condition:<ID_177>",
+             "label": "If"
+            },
+            {
+             "id": "else",
+             "label": "Else"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 169
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_178>",
+          "name": "설정",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 882,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": {
+              "site": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+              "events": "<ID_087>",
+              "eventsites": "<ID_088>",
+              "activitylog": "<ID_089>",
+              "library": "<ID_179>",
+              "folder": "/GuideImages",
+              "site_prefix": "Fabrikam ",
+              "pay_method": "Quick Menu → 멤버십 → 이벤트 경품 지급 → 해당 프로모션 선택 → 판매/예매번호 선택 → 모바일/지류 티켓 (바코드 리딩) → 지급 가능 여부 확인 후 지급 처리",
+              "dispose_note": "※ 이벤트 종료 후 2주 이내 미수거 시 사이트 자체폐기 가능합니다.",
+              "footer": "본문의 내용은 적합한 권한을 보유한 내부 임직원을 위한 것이며, 비밀정보 등을 포함하고 있을 수 있습니다. 본 정보를 무단으로 열람, 사용, 공개, 배포하는 것은 엄격히 금지됩니다. 귀하가 만일 수신 의도된 임직원이 아닌 경우, 발신인에게 통지하고 원본과 모든 사본을 즉시 삭제하여 주시기 바랍니다."
+             }
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_180>",
+          "name": "극장 조회",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 1198,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "GetItems",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "table": "<ID_088>",
+             "$filter": "EventId eq @{triggerOutputs()?['body/ID']} and FinalQty gt 0",
+             "$orderby": "Title asc",
+             "$top": 500
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_181>",
+          "name": "극장 행",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 1514,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "selectNew",
+            "operationName": "selectNew",
+            "displayName": "Select",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/select.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "from": "@body('극장_조회')?['value']",
+             "select": "@concat('<tr><td>',outputs('설정')?['site_prefix'],replace(replace(replace(string(coalesce(item()?['Title'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td><td class=\"n\">',formatNumber(float(item()?['FinalQty']),'#,##0'),'</td></tr>')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_182>",
+          "name": "수량",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 1830,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "selectNew",
+            "operationName": "selectNew",
+            "displayName": "Select",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/select.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "from": "@body('극장_조회')?['value']",
+             "select": "@float(item()?['FinalQty'])"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_183>",
+          "name": "합계",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 2146,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@xpath(xml(json(concat('{\"r\":{\"q\":',string(body('수량')),'}}'))),'sum(/r/q)')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_184>",
+          "name": "파일명",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 2462,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@{concat(triggerOutputs()?['body/ID'],'_',triggerOutputs()?['body/YearWeek'],'_',replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(triggerOutputs()?['body/MovieTitle'],'\\','_'),'/','_'),':','_'),'*','_'),'?','_'),'\"','_'),'<','_'),'>','_'),'|','_'),'#','_'),'%','_'))}"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_185>",
+          "name": "이미지 가져오기",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 2778,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "GetFileContentByPath",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "path": "@decodeUriComponent(replace(triggerOutputs()?['body/PrizeImageUrl'],outputs('설정')?['site'],''))",
+             "inferContentType": true
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_186>",
+          "name": "이미지 src",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3094,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@if(equals(actions('이미지_가져오기')?['status'],'Succeeded'),concat('data:',actions('이미지_가져오기')?['outputs']?['body']?['$content-type'],';base64,',actions('이미지_가져오기')?['outputs']?['body']?['$content']),string(coalesce(triggerOutputs()?['body/PrizeImageUrl'],'')))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "connector-<ID_185>": [
+              "Succeeded",
+              "Failed",
+              "TimedOut",
+              "Skipped"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_187>",
+          "name": "좌측",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3410,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@concat('<p class=\"greet\">안녕하십니까, ',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'입니다.<br>&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; 현장 이벤트 관련하여 공유 드립니다.</p>',if(empty(string(coalesce(concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt;'),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;영화 : <span>',concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt;'),'</span></p>')),if(empty(string(coalesce(concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;경품 내용 : <span class=\"blue\">',concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),'</span></p>')),if(empty(string(coalesce(if(empty(triggerOutputs()?['body/StartDate']),'',concat(concat(formatDateTime(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)))],')'),'~',concat(formatDateTime(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)))],')'),if(empty(string(coalesce(triggerOutputs()?['body/Shipper'],''))),'',concat('<br>[입고 일정 : ~ ',concat(formatDateTime(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1))],')'),'까지 / ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Shipper'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),']')))),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;증정 기간 : <span>',if(empty(triggerOutputs()?['body/StartDate']),'',concat(concat(formatDateTime(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)))],')'),'~',concat(formatDateTime(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)))],')'),if(empty(string(coalesce(triggerOutputs()?['body/Shipper'],''))),'',concat('<br>[입고 일정 : ~ ',concat(formatDateTime(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1))],')'),'까지 / ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Shipper'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),']')))),'</span></p>')),if(empty(string(coalesce(concat(if(empty(string(coalesce(triggerOutputs()?['body/MaxPerCustomer'],''))),'',concat('1인 ',string(triggerOutputs()?['body/MaxPerCustomer']),'개 ')),if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정 (소진 시 종료)','증정')),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;증정 기준 : <span class=\"strong\">',concat(if(empty(string(coalesce(triggerOutputs()?['body/MaxPerCustomer'],''))),'',concat('1인 ',string(triggerOutputs()?['body/MaxPerCustomer']),'개 ')),if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정 (소진 시 종료)','증정')),'</span></p>')),if(empty(string(coalesce(replace(replace(replace(string(coalesce(triggerOutputs()?['body/CustomerNotice'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;고객 안내 : <span>',replace(replace(replace(string(coalesce(triggerOutputs()?['body/CustomerNotice'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</span></p>')),if(empty(string(coalesce(triggerOutputs()?['body/PrizeImageUrl'],''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;특전이미지</p><img class=\"img\" src=\"',outputs('이미지_src'),'\">')),'<p class=\"note\">※ 경품 (지급/회수 방법)</p><table class=\"pay\"><tr><th>경품<br>지급 방법</th><td colspan=\"2\">',outputs('설정')?['pay_method'],'</td></tr><tr><th>경품<br>(회수/폐기)</th><td>',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'회수'),'☑','☐'),' 배급사 회수',if(empty(string(coalesce(triggerOutputs()?['body/Distributor'],''))),'',concat(' (',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Distributor'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),')')),'</td><td>',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'폐기'),'☑','☐'),' 폐기: 자체 폐기</td></tr><tr><th>담당자</th><td colspan=\"2\" style=\"text-align:center\">',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td></tr></table><p class=\"note\">',outputs('설정')?['dispose_note'],'</p>')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_188>",
+          "name": "우측",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 3726,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@concat('<h3>■ 경품입고수량</h3><table class=\"qty\"><tr><th>극장</th><th>',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</th></tr>',join(body('극장_행'),''),'<tr><th>합계</th><td class=\"n\">',formatNumber(float(outputs('합계')),'#,##0'),'</td></tr></table>')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_189>",
+          "name": "키워드",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4042,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@concat(concat('<td># ',replace(replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),' ',''),'</td>'),concat('<td># ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td>'),concat('<td># ',if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정','증정'),'</td>'),concat('<td># ',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'폐기'),'자체폐기','배급사회수'),'</td>'),concat('<td># ',concat('담당자: ',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),'</td>'))"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "builtinFunction-<ID_190>",
+          "name": "HTML",
+          "type": "builtinFunction",
+          "version": 1,
+          "position": {
+           "x": 4358,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "operationId": "composeNew",
+            "operationName": "composeNew",
+            "displayName": "Compose",
+            "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+            "categoryDisplayName": "Data Operations",
+            "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+            "brandColor": "#8c6cff",
+            "parameters": {
+             "inputs": "@concat('<html><head><meta charset=\"utf-8\"><style>@page{size:A4 landscape;margin:12mm}body{font-family:''Malgun Gothic'',sans-serif;color:#222;font-size:12px}.logo{text-align:right;color:#e71a0f;font-size:22px;font-weight:bold;font-style:italic;margin:0}.bar{border-top:3px solid #e71a0f;margin:2px 0 0}table{border-collapse:collapse}.frame{width:100%;border:1px solid #333}.frame>tbody>tr>td{border:1px solid #333;vertical-align:top}.lbl{width:44px;text-align:center;vertical-align:middle!important;font-size:14px}.greet{font-size:15px;line-height:1.7;margin:8px 0 10px}.b{margin:3px 0 3px 8px;font-size:13px}.blue{color:#1f3fd6;font-weight:bold}.strong{font-weight:bold}.note{color:#1f3fd6;font-style:italic;font-size:11px}.img{margin:4px 0 4px 30px;max-height:230px}.pay{width:96%;margin:4px 0 0 14px;font-size:11px}.pay th,.pay td{border:1px solid #555;padding:3px 5px}.pay th{width:70px;font-weight:normal;text-align:center}.qty{margin:6px 0 0 30px;font-size:13px}.qty th,.qty td{border:1px solid #555;padding:2px 8px}.qty th{background:#d9d9d9;font-weight:normal}.qty td.n{text-align:right}h3{font-size:14px;margin:8px 0 0 8px}.kw td{border:1px solid #333;padding:10px 8px;font-size:12px}.foot{font-size:8px;color:#666;margin-top:6px}</style></head><body><p class=\"logo\">Fabrikam</p><div class=\"bar\"></div><table class=\"frame\"><tr><td class=\"lbl\">내용</td><td style=\"width:55%\">',outputs('좌측'),'</td><td>',outputs('우측'),'</td></tr></table><table class=\"frame kw\"><tr><td class=\"lbl\">키워드</td>',outputs('키워드'),'</tr></table><p class=\"foot\">',outputs('설정')?['footer'],'</p></body></html>')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_191>",
+          "name": "HTML 임시저장",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 4674,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_onedriveforbusiness",
+            "displayName": "비즈니스용 OneDrive",
+            "iconUri": "https://res-1.cdn.office.net/files/fabric-cdn-prod_20251008.001/assets/brand-icons/product/svg/onedrive_48x1.svg",
+            "brandColor": "#0078D4",
+            "operationName": "CreateFile",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_onedriveforbusiness",
+            "parameters": {
+             "folderPath": "/Fabrikam_temp",
+             "name": "@{outputs('파일명')}_@{workflow()?['run']?['name']}.html",
+             "body": "@outputs('HTML')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_192>",
+          "name": "PDF 변환",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 4990,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_onedriveforbusiness",
+            "displayName": "비즈니스용 OneDrive",
+            "iconUri": "https://res-1.cdn.office.net/files/fabric-cdn-prod_20251008.001/assets/brand-icons/product/svg/onedrive_48x1.svg",
+            "brandColor": "#0078D4",
+            "operationName": "ConvertFile",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_onedriveforbusiness",
+            "parameters": {
+             "id": "@body('HTML_임시저장')?['Id']",
+             "type": "PDF"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_193>",
+          "name": "PDF 저장",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 5306,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "CreateFile",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "folderPath": "/GuideImages",
+             "name": "@{outputs('파일명')}.pdf",
+             "body": "@body('PDF_변환')"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_194>",
+          "name": "HTML 삭제",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 5622,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_onedriveforbusiness",
+            "displayName": "비즈니스용 OneDrive",
+            "iconUri": "https://res-1.cdn.office.net/files/fabric-cdn-prod_20251008.001/assets/brand-icons/product/svg/onedrive_48x1.svg",
+            "brandColor": "#0078D4",
+            "operationName": "DeleteFile",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_onedriveforbusiness",
+            "parameters": {
+             "id": "@body('HTML_임시저장')?['Id']"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_195>",
+          "name": "이벤트 갱신",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 5938,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "PatchItem",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "table": "<ID_087>",
+             "id": "@triggerOutputs()?['body/ID']",
+             "item/Title": "@triggerOutputs()?['body/Title']",
+             "item/Status/Value": "업무가이드검수",
+             "item/GuideImageUrl": "@{outputs('설정')?['site']}@{outputs('설정')?['folder']}/@{uriComponent(outputs('파일명'))}.pdf",
+             "item/LastError": ""
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "connector-<ID_194>": [
+              "Succeeded",
+              "Failed"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_196>",
+          "name": "기록",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 6254,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "PostItem",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "table": "<ID_089>",
+             "item/Title": "업무가이드 생성",
+             "item/Actor": "Workflow",
+             "item/EventId": "@triggerOutputs()?['body/ID']",
+             "item/FromStatus": "업무가이드생성중",
+             "item/ToStatus": "업무가이드검수",
+             "item/Detail": "@{outputs('파일명')}.pdf / 극장 @{length(body('극장_조회')?['value'])}곳 / 합계 @{outputs('합계')} / @{outputs('설정')?['site']}@{outputs('설정')?['folder']}/@{uriComponent(outputs('파일명'))}.pdf"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_197>",
+          "name": "오류 표시",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 6570,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "PatchItem",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "table": "<ID_087>",
+             "id": "@triggerOutputs()?['body/ID']",
+             "item/Title": "@triggerOutputs()?['body/Title']",
+             "item/Status/Value": "오류",
+             "item/LastError": "[가이드] @{if(equals(actions('설정')?['status'],'Failed'),concat('설정: ',string(coalesce(actions('설정')?['outputs']?['body']?['message'],actions('설정')?['error']?['message'],'오류'))),if(equals(actions('극장_조회')?['status'],'Failed'),concat('극장 조회: ',string(coalesce(actions('극장_조회')?['outputs']?['body']?['message'],actions('극장_조회')?['error']?['message'],'오류'))),if(equals(actions('극장_행')?['status'],'Failed'),concat('극장 행: ',string(coalesce(actions('극장_행')?['outputs']?['body']?['message'],actions('극장_행')?['error']?['message'],'오류'))),if(equals(actions('수량')?['status'],'Failed'),concat('수량: ',string(coalesce(actions('수량')?['outputs']?['body']?['message'],actions('수량')?['error']?['message'],'오류'))),if(equals(actions('합계')?['status'],'Failed'),concat('합계: ',string(coalesce(actions('합계')?['outputs']?['body']?['message'],actions('합계')?['error']?['message'],'오류'))),if(equals(actions('파일명')?['status'],'Failed'),concat('파일명: ',string(coalesce(actions('파일명')?['outputs']?['body']?['message'],actions('파일명')?['error']?['message'],'오류'))),if(equals(actions('이미지_src')?['status'],'Failed'),concat('이미지 src: ',string(coalesce(actions('이미지_src')?['outputs']?['body']?['message'],actions('이미지_src')?['error']?['message'],'오류'))),if(equals(actions('좌측')?['status'],'Failed'),concat('좌측: ',string(coalesce(actions('좌측')?['outputs']?['body']?['message'],actions('좌측')?['error']?['message'],'오류'))),if(equals(actions('우측')?['status'],'Failed'),concat('우측: ',string(coalesce(actions('우측')?['outputs']?['body']?['message'],actions('우측')?['error']?['message'],'오류'))),if(equals(actions('키워드')?['status'],'Failed'),concat('키워드: ',string(coalesce(actions('키워드')?['outputs']?['body']?['message'],actions('키워드')?['error']?['message'],'오류'))),if(equals(actions('HTML')?['status'],'Failed'),concat('HTML: ',string(coalesce(actions('HTML')?['outputs']?['body']?['message'],actions('HTML')?['error']?['message'],'오류'))),if(equals(actions('HTML_임시저장')?['status'],'Failed'),concat('HTML 임시저장: ',string(coalesce(actions('HTML_임시저장')?['outputs']?['body']?['message'],actions('HTML_임시저장')?['error']?['message'],'오류'))),if(equals(actions('PDF_변환')?['status'],'Failed'),concat('PDF 변환: ',string(coalesce(actions('PDF_변환')?['outputs']?['body']?['message'],actions('PDF_변환')?['error']?['message'],'오류'))),if(equals(actions('PDF_저장')?['status'],'Failed'),concat('PDF 저장: ',string(coalesce(actions('PDF_저장')?['outputs']?['body']?['message'],actions('PDF_저장')?['error']?['message'],'오류'))),if(equals(actions('이벤트_갱신')?['status'],'Failed'),concat('이벤트 갱신: ',string(coalesce(actions('이벤트_갱신')?['outputs']?['body']?['message'],actions('이벤트_갱신')?['error']?['message'],'오류'))),if(equals(actions('기록')?['status'],'Failed'),concat('기록: ',string(coalesce(actions('기록')?['outputs']?['body']?['message'],actions('기록')?['error']?['message'],'오류'))),'알 수 없음'))))))))))))))))}"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ],
+           "settings": {
+            "runAfter": {
+             "connector-<ID_196>": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+             ]
+            }
+           }
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         },
+         {
+          "id": "connector-<ID_198>",
+          "name": "오류 기록",
+          "type": "connector",
+          "version": 1,
+          "position": {
+           "x": 6886,
+           "y": 538
+          },
+          "data": {
+           "config": {
+            "apiName": "shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/sharepointonline/icon.png",
+            "brandColor": "#036C70",
+            "operationName": "PostItem",
+            "operationType": "OpenApiConnection",
+            "connectionName": "shared_sharepointonline-1",
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+             "table": "<ID_089>",
+             "item/Title": "업무가이드 생성",
+             "item/Actor": "Workflow",
+             "item/EventId": "@triggerOutputs()?['body/ID']",
+             "item/FromStatus": "업무가이드생성중",
+             "item/ToStatus": "오류",
+             "item/Detail": "[가이드] @{if(equals(actions('설정')?['status'],'Failed'),concat('설정: ',string(coalesce(actions('설정')?['outputs']?['body']?['message'],actions('설정')?['error']?['message'],'오류'))),if(equals(actions('극장_조회')?['status'],'Failed'),concat('극장 조회: ',string(coalesce(actions('극장_조회')?['outputs']?['body']?['message'],actions('극장_조회')?['error']?['message'],'오류'))),if(equals(actions('극장_행')?['status'],'Failed'),concat('극장 행: ',string(coalesce(actions('극장_행')?['outputs']?['body']?['message'],actions('극장_행')?['error']?['message'],'오류'))),if(equals(actions('수량')?['status'],'Failed'),concat('수량: ',string(coalesce(actions('수량')?['outputs']?['body']?['message'],actions('수량')?['error']?['message'],'오류'))),if(equals(actions('합계')?['status'],'Failed'),concat('합계: ',string(coalesce(actions('합계')?['outputs']?['body']?['message'],actions('합계')?['error']?['message'],'오류'))),if(equals(actions('파일명')?['status'],'Failed'),concat('파일명: ',string(coalesce(actions('파일명')?['outputs']?['body']?['message'],actions('파일명')?['error']?['message'],'오류'))),if(equals(actions('이미지_src')?['status'],'Failed'),concat('이미지 src: ',string(coalesce(actions('이미지_src')?['outputs']?['body']?['message'],actions('이미지_src')?['error']?['message'],'오류'))),if(equals(actions('좌측')?['status'],'Failed'),concat('좌측: ',string(coalesce(actions('좌측')?['outputs']?['body']?['message'],actions('좌측')?['error']?['message'],'오류'))),if(equals(actions('우측')?['status'],'Failed'),concat('우측: ',string(coalesce(actions('우측')?['outputs']?['body']?['message'],actions('우측')?['error']?['message'],'오류'))),if(equals(actions('키워드')?['status'],'Failed'),concat('키워드: ',string(coalesce(actions('키워드')?['outputs']?['body']?['message'],actions('키워드')?['error']?['message'],'오류'))),if(equals(actions('HTML')?['status'],'Failed'),concat('HTML: ',string(coalesce(actions('HTML')?['outputs']?['body']?['message'],actions('HTML')?['error']?['message'],'오류'))),if(equals(actions('HTML_임시저장')?['status'],'Failed'),concat('HTML 임시저장: ',string(coalesce(actions('HTML_임시저장')?['outputs']?['body']?['message'],actions('HTML_임시저장')?['error']?['message'],'오류'))),if(equals(actions('PDF_변환')?['status'],'Failed'),concat('PDF 변환: ',string(coalesce(actions('PDF_변환')?['outputs']?['body']?['message'],actions('PDF_변환')?['error']?['message'],'오류'))),if(equals(actions('PDF_저장')?['status'],'Failed'),concat('PDF 저장: ',string(coalesce(actions('PDF_저장')?['outputs']?['body']?['message'],actions('PDF_저장')?['error']?['message'],'오류'))),if(equals(actions('이벤트_갱신')?['status'],'Failed'),concat('이벤트 갱신: ',string(coalesce(actions('이벤트_갱신')?['outputs']?['body']?['message'],actions('이벤트_갱신')?['error']?['message'],'오류'))),if(equals(actions('기록')?['status'],'Failed'),concat('기록: ',string(coalesce(actions('기록')?['outputs']?['body']?['message'],actions('기록')?['error']?['message'],'오류'))),'알 수 없음'))))))))))))))))}"
+            }
+           },
+           "outcomes": [
+            {
+             "id": "default",
+             "label": "Default"
+            }
+           ]
+          },
+          "measured": {
+           "width": 240,
+           "height": 66
+          }
+         }
+        ],
+        "edges": [
+         {
+          "id": "edge-start-<ID_175>-ifElse-<ID_176>",
+          "source": "start-<ID_175>",
+          "target": "ifElse-<ID_176>"
+         },
+         {
+          "id": "edge-ifElse-<ID_176>-condition:<ID_177>-builtinFunction-<ID_178>",
+          "source": "ifElse-<ID_176>",
+          "target": "builtinFunction-<ID_178>",
+          "sourceHandle": "condition:<ID_177>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_178>-connector-<ID_180>",
+          "source": "builtinFunction-<ID_178>",
+          "target": "connector-<ID_180>"
+         },
+         {
+          "id": "edge-connector-<ID_180>-builtinFunction-<ID_181>",
+          "source": "connector-<ID_180>",
+          "target": "builtinFunction-<ID_181>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_181>-builtinFunction-<ID_182>",
+          "source": "builtinFunction-<ID_181>",
+          "target": "builtinFunction-<ID_182>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_182>-builtinFunction-<ID_183>",
+          "source": "builtinFunction-<ID_182>",
+          "target": "builtinFunction-<ID_183>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_183>-builtinFunction-<ID_184>",
+          "source": "builtinFunction-<ID_183>",
+          "target": "builtinFunction-<ID_184>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_184>-connector-<ID_185>",
+          "source": "builtinFunction-<ID_184>",
+          "target": "connector-<ID_185>"
+         },
+         {
+          "id": "edge-connector-<ID_185>-builtinFunction-<ID_186>",
+          "source": "connector-<ID_185>",
+          "target": "builtinFunction-<ID_186>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_186>-builtinFunction-<ID_187>",
+          "source": "builtinFunction-<ID_186>",
+          "target": "builtinFunction-<ID_187>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_187>-builtinFunction-<ID_188>",
+          "source": "builtinFunction-<ID_187>",
+          "target": "builtinFunction-<ID_188>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_188>-builtinFunction-<ID_189>",
+          "source": "builtinFunction-<ID_188>",
+          "target": "builtinFunction-<ID_189>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_189>-builtinFunction-<ID_190>",
+          "source": "builtinFunction-<ID_189>",
+          "target": "builtinFunction-<ID_190>"
+         },
+         {
+          "id": "edge-builtinFunction-<ID_190>-connector-<ID_191>",
+          "source": "builtinFunction-<ID_190>",
+          "target": "connector-<ID_191>"
+         },
+         {
+          "id": "edge-connector-<ID_191>-connector-<ID_192>",
+          "source": "connector-<ID_191>",
+          "target": "connector-<ID_192>"
+         },
+         {
+          "id": "edge-connector-<ID_192>-connector-<ID_193>",
+          "source": "connector-<ID_192>",
+          "target": "connector-<ID_193>"
+         },
+         {
+          "id": "edge-connector-<ID_193>-connector-<ID_194>",
+          "source": "connector-<ID_193>",
+          "target": "connector-<ID_194>"
+         },
+         {
+          "id": "edge-connector-<ID_194>-connector-<ID_195>",
+          "source": "connector-<ID_194>",
+          "target": "connector-<ID_195>"
+         },
+         {
+          "id": "edge-connector-<ID_195>-connector-<ID_196>",
+          "source": "connector-<ID_195>",
+          "target": "connector-<ID_196>"
+         },
+         {
+          "id": "edge-connector-<ID_196>-connector-<ID_197>",
+          "source": "connector-<ID_196>",
+          "target": "connector-<ID_197>"
+         },
+         {
+          "id": "edge-connector-<ID_197>-connector-<ID_198>",
+          "source": "connector-<ID_197>",
+          "target": "connector-<ID_198>"
+         }
+        ],
+        "connectionReferences": {
+         "shared_sharepointonline-1": {
+          "api": {
+           "name": "shared_sharepointonline"
+          },
+          "connection": {
+           "connectionReferenceLogicalName": "new_sharedsharepointonline_1b473664"
+          },
+          "runtimeSource": "embedded",
+          "connectionName": "shared-sharepointonl-<CONNECTION_ID_2>"
+         },
+         "shared_onedriveforbusiness": {
+          "api": {
+           "name": "shared_onedriveforbusiness"
+          },
+          "connection": {
+           "connectionReferenceLogicalName": "new_sharedonedriveforbusiness_95097"
+          },
+          "runtimeSource": "embedded",
+          "connectionName": "shared-onedriveforbu-<CONNECTION_ID_3>"
+         }
+        }
+       },
+       "nodeActionMapping": {
+        "ifElse-<ID_176>": [
+         "업무가이드_생성_대상"
+        ],
+        "builtinFunction-<ID_178>": [
+         "설정"
+        ],
+        "connector-<ID_180>": [
+         "극장_조회"
+        ],
+        "builtinFunction-<ID_181>": [
+         "극장_행"
+        ],
+        "builtinFunction-<ID_182>": [
+         "수량"
+        ],
+        "builtinFunction-<ID_183>": [
+         "합계"
+        ],
+        "builtinFunction-<ID_184>": [
+         "파일명"
+        ],
+        "connector-<ID_185>": [
+         "이미지_가져오기"
+        ],
+        "builtinFunction-<ID_186>": [
+         "이미지_src"
+        ],
+        "builtinFunction-<ID_187>": [
+         "좌측"
+        ],
+        "builtinFunction-<ID_188>": [
+         "우측"
+        ],
+        "builtinFunction-<ID_189>": [
+         "키워드"
+        ],
+        "builtinFunction-<ID_190>": [
+         "HTML"
+        ],
+        "connector-<ID_191>": [
+         "HTML_임시저장"
+        ],
+        "connector-<ID_192>": [
+         "PDF_변환"
+        ],
+        "connector-<ID_193>": [
+         "PDF_저장"
+        ],
+        "connector-<ID_194>": [
+         "HTML_삭제"
+        ],
+        "connector-<ID_195>": [
+         "이벤트_갱신"
+        ],
+        "connector-<ID_196>": [
+         "기록"
+        ],
+        "connector-<ID_197>": [
+         "오류_표시"
+        ],
+        "connector-<ID_198>": [
+         "오류_기록"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "업무가이드_생성_대상": {
+     "type": "If",
+     "expression": {
+      "and": [
+       {
+        "equals": [
+         "@triggerOutputs()?['body/Status/Value']",
+         "업무가이드생성중"
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "설정": {
+       "type": "Compose",
+       "inputs": {
+        "site": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+        "events": "<ID_087>",
+        "eventsites": "<ID_088>",
+        "activitylog": "<ID_089>",
+        "library": "<ID_179>",
+        "folder": "/GuideImages",
+        "site_prefix": "Fabrikam ",
+        "pay_method": "Quick Menu → 멤버십 → 이벤트 경품 지급 → 해당 프로모션 선택 → 판매/예매번호 선택 → 모바일/지류 티켓 (바코드 리딩) → 지급 가능 여부 확인 후 지급 처리",
+        "dispose_note": "※ 이벤트 종료 후 2주 이내 미수거 시 사이트 자체폐기 가능합니다.",
+        "footer": "본문의 내용은 적합한 권한을 보유한 내부 임직원을 위한 것이며, 비밀정보 등을 포함하고 있을 수 있습니다. 본 정보를 무단으로 열람, 사용, 공개, 배포하는 것은 엄격히 금지됩니다. 귀하가 만일 수신 의도된 임직원이 아닌 경우, 발신인에게 통지하고 원본과 모든 사본을 즉시 삭제하여 주시기 바랍니다."
+       },
+       "metadata": {
+        "description": "설정",
+        "nodeId": "builtinFunction-<ID_178>"
+       }
+      },
+      "극장_조회": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "설정": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "GetItems"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "table": "<ID_088>",
+         "$filter": "EventId eq @{triggerOutputs()?['body/ID']} and FinalQty gt 0",
+         "$orderby": "Title asc",
+         "$top": 500
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "극장 조회",
+        "nodeId": "connector-<ID_180>"
+       }
+      },
+      "극장_행": {
+       "type": "Select",
+       "runAfter": {
+        "극장_조회": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "from": "@body('극장_조회')?['value']",
+        "select": "@concat('<tr><td>',outputs('설정')?['site_prefix'],replace(replace(replace(string(coalesce(item()?['Title'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td><td class=\"n\">',formatNumber(float(item()?['FinalQty']),'#,##0'),'</td></tr>')"
+       },
+       "metadata": {
+        "description": "극장 행",
+        "nodeId": "builtinFunction-<ID_181>"
+       }
+      },
+      "수량": {
+       "type": "Select",
+       "runAfter": {
+        "극장_행": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "from": "@body('극장_조회')?['value']",
+        "select": "@float(item()?['FinalQty'])"
+       },
+       "metadata": {
+        "description": "수량",
+        "nodeId": "builtinFunction-<ID_182>"
+       }
+      },
+      "합계": {
+       "type": "Compose",
+       "runAfter": {
+        "수량": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@xpath(xml(json(concat('{\"r\":{\"q\":',string(body('수량')),'}}'))),'sum(/r/q)')",
+       "metadata": {
+        "description": "합계",
+        "nodeId": "builtinFunction-<ID_183>"
+       }
+      },
+      "파일명": {
+       "type": "Compose",
+       "runAfter": {
+        "합계": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@{concat(triggerOutputs()?['body/ID'],'_',triggerOutputs()?['body/YearWeek'],'_',replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(triggerOutputs()?['body/MovieTitle'],'\\','_'),'/','_'),':','_'),'*','_'),'?','_'),'\"','_'),'<','_'),'>','_'),'|','_'),'#','_'),'%','_'))}",
+       "metadata": {
+        "description": "파일명",
+        "nodeId": "builtinFunction-<ID_184>"
+       }
+      },
+      "이미지_가져오기": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "파일명": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "GetFileContentByPath"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "path": "@decodeUriComponent(replace(triggerOutputs()?['body/PrizeImageUrl'],outputs('설정')?['site'],''))",
+         "inferContentType": true
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "이미지 가져오기",
+        "nodeId": "connector-<ID_185>"
+       }
+      },
+      "이미지_src": {
+       "type": "Compose",
+       "runAfter": {
+        "이미지_가져오기": [
+         "Succeeded",
+         "Failed",
+         "TimedOut",
+         "Skipped"
+        ]
+       },
+       "inputs": "@if(equals(actions('이미지_가져오기')?['status'],'Succeeded'),concat('data:',actions('이미지_가져오기')?['outputs']?['body']?['$content-type'],';base64,',actions('이미지_가져오기')?['outputs']?['body']?['$content']),string(coalesce(triggerOutputs()?['body/PrizeImageUrl'],'')))",
+       "metadata": {
+        "description": "이미지 src",
+        "nodeId": "builtinFunction-<ID_186>"
+       }
+      },
+      "좌측": {
+       "type": "Compose",
+       "runAfter": {
+        "이미지_src": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@concat('<p class=\"greet\">안녕하십니까, ',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'입니다.<br>&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; 현장 이벤트 관련하여 공유 드립니다.</p>',if(empty(string(coalesce(concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt;'),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;영화 : <span>',concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt;'),'</span></p>')),if(empty(string(coalesce(concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;경품 내용 : <span class=\"blue\">',concat('&lt;',replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'&gt; ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),'</span></p>')),if(empty(string(coalesce(if(empty(triggerOutputs()?['body/StartDate']),'',concat(concat(formatDateTime(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)))],')'),'~',concat(formatDateTime(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)))],')'),if(empty(string(coalesce(triggerOutputs()?['body/Shipper'],''))),'',concat('<br>[입고 일정 : ~ ',concat(formatDateTime(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1))],')'),'까지 / ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Shipper'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),']')))),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;증정 기간 : <span>',if(empty(triggerOutputs()?['body/StartDate']),'',concat(concat(formatDateTime(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)))],')'),'~',concat(formatDateTime(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(if(empty(triggerOutputs()?['body/EndDate']),'',substring(string(triggerOutputs()?['body/EndDate']),0,10)))],')'),if(empty(string(coalesce(triggerOutputs()?['body/Shipper'],''))),'',concat('<br>[입고 일정 : ~ ',concat(formatDateTime(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1),'M/d'),'(',split('일,월,화,수,목,금,토',',')[dayOfWeek(addDays(if(empty(triggerOutputs()?['body/StartDate']),'',substring(string(triggerOutputs()?['body/StartDate']),0,10)),-1))],')'),'까지 / ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Shipper'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),']')))),'</span></p>')),if(empty(string(coalesce(concat(if(empty(string(coalesce(triggerOutputs()?['body/MaxPerCustomer'],''))),'',concat('1인 ',string(triggerOutputs()?['body/MaxPerCustomer']),'개 ')),if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정 (소진 시 종료)','증정')),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;증정 기준 : <span class=\"strong\">',concat(if(empty(string(coalesce(triggerOutputs()?['body/MaxPerCustomer'],''))),'',concat('1인 ',string(triggerOutputs()?['body/MaxPerCustomer']),'개 ')),if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정 (소진 시 종료)','증정')),'</span></p>')),if(empty(string(coalesce(replace(replace(replace(string(coalesce(triggerOutputs()?['body/CustomerNotice'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;고객 안내 : <span>',replace(replace(replace(string(coalesce(triggerOutputs()?['body/CustomerNotice'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</span></p>')),if(empty(string(coalesce(triggerOutputs()?['body/PrizeImageUrl'],''))),'',concat('<p class=\"b\">■&nbsp;&nbsp;특전이미지</p><img class=\"img\" src=\"',outputs('이미지_src'),'\">')),'<p class=\"note\">※ 경품 (지급/회수 방법)</p><table class=\"pay\"><tr><th>경품<br>지급 방법</th><td colspan=\"2\">',outputs('설정')?['pay_method'],'</td></tr><tr><th>경품<br>(회수/폐기)</th><td>',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'회수'),'☑','☐'),' 배급사 회수',if(empty(string(coalesce(triggerOutputs()?['body/Distributor'],''))),'',concat(' (',replace(replace(replace(string(coalesce(triggerOutputs()?['body/Distributor'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),')')),'</td><td>',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'폐기'),'☑','☐'),' 폐기: 자체 폐기</td></tr><tr><th>담당자</th><td colspan=\"2\" style=\"text-align:center\">',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td></tr></table><p class=\"note\">',outputs('설정')?['dispose_note'],'</p>')",
+       "metadata": {
+        "description": "좌측",
+        "nodeId": "builtinFunction-<ID_187>"
+       }
+      },
+      "우측": {
+       "type": "Compose",
+       "runAfter": {
+        "좌측": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@concat('<h3>■ 경품입고수량</h3><table class=\"qty\"><tr><th>극장</th><th>',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</th></tr>',join(body('극장_행'),''),'<tr><th>합계</th><td class=\"n\">',formatNumber(float(outputs('합계')),'#,##0'),'</td></tr></table>')",
+       "metadata": {
+        "description": "우측",
+        "nodeId": "builtinFunction-<ID_188>"
+       }
+      },
+      "키워드": {
+       "type": "Compose",
+       "runAfter": {
+        "우측": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@concat(concat('<td># ',replace(replace(replace(replace(string(coalesce(triggerOutputs()?['body/MovieTitle'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),' ',''),'</td>'),concat('<td># ',replace(replace(replace(string(coalesce(triggerOutputs()?['body/PrizeName'],'')),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</td>'),concat('<td># ',if(equals(triggerOutputs()?['body/UntilExhausted'],true),'선착순 증정','증정'),'</td>'),concat('<td># ',if(equals(triggerOutputs()?['body/RemainingItem/Value'],'폐기'),'자체폐기','배급사회수'),'</td>'),concat('<td># ',concat('담당자: ',replace(replace(replace(string(coalesce(coalesce(triggerOutputs()?['body/Assignee/DisplayName'],'담당자'),'')),'&','&amp;'),'<','&lt;'),'>','&gt;')),'</td>'))",
+       "metadata": {
+        "description": "키워드",
+        "nodeId": "builtinFunction-<ID_189>"
+       }
+      },
+      "HTML": {
+       "type": "Compose",
+       "runAfter": {
+        "키워드": [
+         "Succeeded"
+        ]
+       },
+       "inputs": "@concat('<html><head><meta charset=\"utf-8\"><style>@page{size:A4 landscape;margin:12mm}body{font-family:''Malgun Gothic'',sans-serif;color:#222;font-size:12px}.logo{text-align:right;color:#e71a0f;font-size:22px;font-weight:bold;font-style:italic;margin:0}.bar{border-top:3px solid #e71a0f;margin:2px 0 0}table{border-collapse:collapse}.frame{width:100%;border:1px solid #333}.frame>tbody>tr>td{border:1px solid #333;vertical-align:top}.lbl{width:44px;text-align:center;vertical-align:middle!important;font-size:14px}.greet{font-size:15px;line-height:1.7;margin:8px 0 10px}.b{margin:3px 0 3px 8px;font-size:13px}.blue{color:#1f3fd6;font-weight:bold}.strong{font-weight:bold}.note{color:#1f3fd6;font-style:italic;font-size:11px}.img{margin:4px 0 4px 30px;max-height:230px}.pay{width:96%;margin:4px 0 0 14px;font-size:11px}.pay th,.pay td{border:1px solid #555;padding:3px 5px}.pay th{width:70px;font-weight:normal;text-align:center}.qty{margin:6px 0 0 30px;font-size:13px}.qty th,.qty td{border:1px solid #555;padding:2px 8px}.qty th{background:#d9d9d9;font-weight:normal}.qty td.n{text-align:right}h3{font-size:14px;margin:8px 0 0 8px}.kw td{border:1px solid #333;padding:10px 8px;font-size:12px}.foot{font-size:8px;color:#666;margin-top:6px}</style></head><body><p class=\"logo\">Fabrikam</p><div class=\"bar\"></div><table class=\"frame\"><tr><td class=\"lbl\">내용</td><td style=\"width:55%\">',outputs('좌측'),'</td><td>',outputs('우측'),'</td></tr></table><table class=\"frame kw\"><tr><td class=\"lbl\">키워드</td>',outputs('키워드'),'</tr></table><p class=\"foot\">',outputs('설정')?['footer'],'</p></body></html>')",
+       "metadata": {
+        "description": "HTML",
+        "nodeId": "builtinFunction-<ID_190>"
+       }
+      },
+      "HTML_임시저장": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "HTML": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+         "connectionName": "shared_onedriveforbusiness",
+         "operationId": "CreateFile"
+        },
+        "parameters": {
+         "folderPath": "/Fabrikam_temp",
+         "name": "@{outputs('파일명')}_@{workflow()?['run']?['name']}.html",
+         "body": "@outputs('HTML')"
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "HTML 임시저장",
+        "nodeId": "connector-<ID_191>"
+       }
+      },
+      "PDF_변환": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "HTML_임시저장": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+         "connectionName": "shared_onedriveforbusiness",
+         "operationId": "ConvertFile"
+        },
+        "parameters": {
+         "id": "@body('HTML_임시저장')?['Id']",
+         "type": "PDF"
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "PDF 변환",
+        "nodeId": "connector-<ID_192>"
+       }
+      },
+      "PDF_저장": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "PDF_변환": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "CreateFile"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "folderPath": "/GuideImages",
+         "name": "@{outputs('파일명')}.pdf",
+         "body": "@body('PDF_변환')"
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "PDF 저장",
+        "nodeId": "connector-<ID_193>"
+       }
+      },
+      "HTML_삭제": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "PDF_저장": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+         "connectionName": "shared_onedriveforbusiness",
+         "operationId": "DeleteFile"
+        },
+        "parameters": {
+         "id": "@body('HTML_임시저장')?['Id']"
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "HTML 삭제",
+        "nodeId": "connector-<ID_194>"
+       }
+      },
+      "이벤트_갱신": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "HTML_삭제": [
+         "Succeeded",
+         "Failed"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "PatchItem"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "table": "<ID_087>",
+         "id": "@triggerOutputs()?['body/ID']",
+         "item": {
+          "Title": "@triggerOutputs()?['body/Title']",
+          "Status": {
+           "Value": "업무가이드검수"
+          },
+          "GuideImageUrl": "@{outputs('설정')?['site']}@{outputs('설정')?['folder']}/@{uriComponent(outputs('파일명'))}.pdf",
+          "LastError": ""
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "이벤트 갱신",
+        "nodeId": "connector-<ID_195>"
+       }
+      },
+      "기록": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "이벤트_갱신": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "PostItem"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "table": "<ID_089>",
+         "item": {
+          "Title": "업무가이드 생성",
+          "Actor": "Workflow",
+          "EventId": "@triggerOutputs()?['body/ID']",
+          "FromStatus": "업무가이드생성중",
+          "ToStatus": "업무가이드검수",
+          "Detail": "@{outputs('파일명')}.pdf / 극장 @{length(body('극장_조회')?['value'])}곳 / 합계 @{outputs('합계')} / @{outputs('설정')?['site']}@{outputs('설정')?['folder']}/@{uriComponent(outputs('파일명'))}.pdf"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "기록",
+        "nodeId": "connector-<ID_196>"
+       }
+      },
+      "오류_표시": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "기록": [
+         "Failed",
+         "TimedOut",
+         "Skipped"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "PatchItem"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "table": "<ID_087>",
+         "id": "@triggerOutputs()?['body/ID']",
+         "item": {
+          "Title": "@triggerOutputs()?['body/Title']",
+          "Status": {
+           "Value": "오류"
+          },
+          "LastError": "[가이드] @{if(equals(actions('설정')?['status'],'Failed'),concat('설정: ',string(coalesce(actions('설정')?['outputs']?['body']?['message'],actions('설정')?['error']?['message'],'오류'))),if(equals(actions('극장_조회')?['status'],'Failed'),concat('극장 조회: ',string(coalesce(actions('극장_조회')?['outputs']?['body']?['message'],actions('극장_조회')?['error']?['message'],'오류'))),if(equals(actions('극장_행')?['status'],'Failed'),concat('극장 행: ',string(coalesce(actions('극장_행')?['outputs']?['body']?['message'],actions('극장_행')?['error']?['message'],'오류'))),if(equals(actions('수량')?['status'],'Failed'),concat('수량: ',string(coalesce(actions('수량')?['outputs']?['body']?['message'],actions('수량')?['error']?['message'],'오류'))),if(equals(actions('합계')?['status'],'Failed'),concat('합계: ',string(coalesce(actions('합계')?['outputs']?['body']?['message'],actions('합계')?['error']?['message'],'오류'))),if(equals(actions('파일명')?['status'],'Failed'),concat('파일명: ',string(coalesce(actions('파일명')?['outputs']?['body']?['message'],actions('파일명')?['error']?['message'],'오류'))),if(equals(actions('이미지_src')?['status'],'Failed'),concat('이미지 src: ',string(coalesce(actions('이미지_src')?['outputs']?['body']?['message'],actions('이미지_src')?['error']?['message'],'오류'))),if(equals(actions('좌측')?['status'],'Failed'),concat('좌측: ',string(coalesce(actions('좌측')?['outputs']?['body']?['message'],actions('좌측')?['error']?['message'],'오류'))),if(equals(actions('우측')?['status'],'Failed'),concat('우측: ',string(coalesce(actions('우측')?['outputs']?['body']?['message'],actions('우측')?['error']?['message'],'오류'))),if(equals(actions('키워드')?['status'],'Failed'),concat('키워드: ',string(coalesce(actions('키워드')?['outputs']?['body']?['message'],actions('키워드')?['error']?['message'],'오류'))),if(equals(actions('HTML')?['status'],'Failed'),concat('HTML: ',string(coalesce(actions('HTML')?['outputs']?['body']?['message'],actions('HTML')?['error']?['message'],'오류'))),if(equals(actions('HTML_임시저장')?['status'],'Failed'),concat('HTML 임시저장: ',string(coalesce(actions('HTML_임시저장')?['outputs']?['body']?['message'],actions('HTML_임시저장')?['error']?['message'],'오류'))),if(equals(actions('PDF_변환')?['status'],'Failed'),concat('PDF 변환: ',string(coalesce(actions('PDF_변환')?['outputs']?['body']?['message'],actions('PDF_변환')?['error']?['message'],'오류'))),if(equals(actions('PDF_저장')?['status'],'Failed'),concat('PDF 저장: ',string(coalesce(actions('PDF_저장')?['outputs']?['body']?['message'],actions('PDF_저장')?['error']?['message'],'오류'))),if(equals(actions('이벤트_갱신')?['status'],'Failed'),concat('이벤트 갱신: ',string(coalesce(actions('이벤트_갱신')?['outputs']?['body']?['message'],actions('이벤트_갱신')?['error']?['message'],'오류'))),if(equals(actions('기록')?['status'],'Failed'),concat('기록: ',string(coalesce(actions('기록')?['outputs']?['body']?['message'],actions('기록')?['error']?['message'],'오류'))),'알 수 없음'))))))))))))))))}"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "오류 표시",
+        "nodeId": "connector-<ID_197>"
+       }
+      },
+      "오류_기록": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "오류_표시": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+         "connectionName": "shared_sharepointonline-1",
+         "operationId": "PostItem"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com/teams/Contoso_Demo",
+         "table": "<ID_089>",
+         "item": {
+          "Title": "업무가이드 생성",
+          "Actor": "Workflow",
+          "EventId": "@triggerOutputs()?['body/ID']",
+          "FromStatus": "업무가이드생성중",
+          "ToStatus": "오류",
+          "Detail": "[가이드] @{if(equals(actions('설정')?['status'],'Failed'),concat('설정: ',string(coalesce(actions('설정')?['outputs']?['body']?['message'],actions('설정')?['error']?['message'],'오류'))),if(equals(actions('극장_조회')?['status'],'Failed'),concat('극장 조회: ',string(coalesce(actions('극장_조회')?['outputs']?['body']?['message'],actions('극장_조회')?['error']?['message'],'오류'))),if(equals(actions('극장_행')?['status'],'Failed'),concat('극장 행: ',string(coalesce(actions('극장_행')?['outputs']?['body']?['message'],actions('극장_행')?['error']?['message'],'오류'))),if(equals(actions('수량')?['status'],'Failed'),concat('수량: ',string(coalesce(actions('수량')?['outputs']?['body']?['message'],actions('수량')?['error']?['message'],'오류'))),if(equals(actions('합계')?['status'],'Failed'),concat('합계: ',string(coalesce(actions('합계')?['outputs']?['body']?['message'],actions('합계')?['error']?['message'],'오류'))),if(equals(actions('파일명')?['status'],'Failed'),concat('파일명: ',string(coalesce(actions('파일명')?['outputs']?['body']?['message'],actions('파일명')?['error']?['message'],'오류'))),if(equals(actions('이미지_src')?['status'],'Failed'),concat('이미지 src: ',string(coalesce(actions('이미지_src')?['outputs']?['body']?['message'],actions('이미지_src')?['error']?['message'],'오류'))),if(equals(actions('좌측')?['status'],'Failed'),concat('좌측: ',string(coalesce(actions('좌측')?['outputs']?['body']?['message'],actions('좌측')?['error']?['message'],'오류'))),if(equals(actions('우측')?['status'],'Failed'),concat('우측: ',string(coalesce(actions('우측')?['outputs']?['body']?['message'],actions('우측')?['error']?['message'],'오류'))),if(equals(actions('키워드')?['status'],'Failed'),concat('키워드: ',string(coalesce(actions('키워드')?['outputs']?['body']?['message'],actions('키워드')?['error']?['message'],'오류'))),if(equals(actions('HTML')?['status'],'Failed'),concat('HTML: ',string(coalesce(actions('HTML')?['outputs']?['body']?['message'],actions('HTML')?['error']?['message'],'오류'))),if(equals(actions('HTML_임시저장')?['status'],'Failed'),concat('HTML 임시저장: ',string(coalesce(actions('HTML_임시저장')?['outputs']?['body']?['message'],actions('HTML_임시저장')?['error']?['message'],'오류'))),if(equals(actions('PDF_변환')?['status'],'Failed'),concat('PDF 변환: ',string(coalesce(actions('PDF_변환')?['outputs']?['body']?['message'],actions('PDF_변환')?['error']?['message'],'오류'))),if(equals(actions('PDF_저장')?['status'],'Failed'),concat('PDF 저장: ',string(coalesce(actions('PDF_저장')?['outputs']?['body']?['message'],actions('PDF_저장')?['error']?['message'],'오류'))),if(equals(actions('이벤트_갱신')?['status'],'Failed'),concat('이벤트 갱신: ',string(coalesce(actions('이벤트_갱신')?['outputs']?['body']?['message'],actions('이벤트_갱신')?['error']?['message'],'오류'))),if(equals(actions('기록')?['status'],'Failed'),concat('기록: ',string(coalesce(actions('기록')?['outputs']?['body']?['message'],actions('기록')?['error']?['message'],'오류'))),'알 수 없음'))))))))))))))))}"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       },
+       "metadata": {
+        "description": "오류 기록",
+        "nodeId": "connector-<ID_198>"
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     },
+     "metadata": {
+      "description": "업무가이드 생성 대상",
+      "nodeId": "ifElse-<ID_176>"
+     }
+    }
+   }
+  }
+ },
+ "schemaVersion": "1.0.0.0"
+}

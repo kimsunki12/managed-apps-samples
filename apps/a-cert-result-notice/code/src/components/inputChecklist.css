@@ -1,0 +1,11 @@
+/* 업로드할 파일 안내 */
+.ic-wrap h2 { margin:0 0 10px; font-size:16px; }
+.ic-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+.ic-file { border:1px solid #e6e8ee; border-radius:8px; padding:10px 12px; font-size:12px; background:#fff; }
+.ic-file h3 { margin:0 0 6px; font-size:13px; display:flex; gap:6px; align-items:center; }
+.ic-file h3 span { background:#1f3f8f; color:#fff; border-radius:4px; padding:0 6px; font-size:11px; }
+.ic-file dl { display:grid; grid-template-columns:56px 1fr; gap:2px 6px; margin:0 0 6px; }
+.ic-file dt { color:#667085; } .ic-file dd { margin:0; }
+.ic-cols { margin:4px 0 6px; padding-left:16px; }
+.ic-notes { margin:0; padding-left:16px; color:#667085; }
+.ic-fixed { margin:10px 0 0; font-size:12px; color:#52514e; }

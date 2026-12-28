@@ -1,0 +1,29 @@
+/* Fluent 2 모양의 공통 조각. 브랜드 색은 Contoso 주황, 글자 대비는 4.5:1 이상 */
+.f-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 7px; margin-left: 6px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; vertical-align: middle; border: 1px solid transparent; }
+.f-badge.f-neutral { background: #F0F0F0; color: #424242; border-color: #D1D1D1; }
+.f-badge.f-brand { background: #C2410C; color: #FFFFFF; }
+.f-badge.f-info { background: #EBF3FC; color: #0F548C; border-color: #B4D6FA; }
+.f-badge.f-success { background: #F1FAF1; color: #0E700E; border-color: #9FD89F; }
+.f-badge.f-warning { background: #FFF9F5; color: #8A3707; border-color: #FDCFB4; }
+.f-badge.f-danger { background: #FDF3F4; color: #B10E1C; border-color: #EEACB2; }
+
+.f-card { background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 0 2px rgba(0, 0, 0, .08); padding: 16px 20px; }
+.f-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.f-card-head h2 { margin: 0; font-size: 16px; }
+.f-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.f-msgbar { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border-radius: 4px; border: 1px solid; font-size: 14px; line-height: 1.5; }
+.f-msgbar b { margin-right: 6px; }
+.f-msgbar-body { flex: 1; }
+.f-msgbar-action { flex: none; }
+.f-msgbar.f-info { background: #F5F5F5; border-color: #E0E0E0; color: #242424; }
+.f-msgbar.f-success { background: #F1FAF1; border-color: #9FD89F; color: #0E4F0E; }
+.f-msgbar.f-warning { background: #FFF9F5; border-color: #FDCFB4; color: #6A2A05; }
+.f-msgbar.f-error { background: #FDF3F4; border-color: #EEACB2; color: #8E0B17; }
+
+.f-toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; align-items: center; gap: 12px; max-width: 420px; padding: 12px 16px; border-radius: 8px; background: #FFFFFF; color: #242424; box-shadow: 0 8px 16px rgba(0, 0, 0, .14), 0 0 2px rgba(0, 0, 0, .12); border-left: 4px solid #0E700E; }
+.f-toast.f-error { border-left-color: #B10E1C; }
+.f-toast.f-warning { border-left-color: #BC4B09; }
+.f-toast.f-info { border-left-color: #0F6CBD; }
+.f-toast-close { border: 0; background: none; font-size: 18px; cursor: pointer; color: #616161; }
+@media print { .f-toast { display: none; } }

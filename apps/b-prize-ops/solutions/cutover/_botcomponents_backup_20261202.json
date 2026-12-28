@@ -1,0 +1,155 @@
+[
+ {
+  "@odata.etag": "W/\"3750259\"",
+  "modifiedon": "2026-12-01T07:16:56Z",
+  "data": null,
+  "botcomponentid": "<ID_043>",
+  "name": "./scripts/allocate.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.allocatepy_JmSz0"
+ },
+ {
+  "@odata.etag": "W/\"3750251\"",
+  "modifiedon": "2026-12-01T07:16:54Z",
+  "data": null,
+  "botcomponentid": "<ID_047>",
+  "name": "./scripts/sp_items.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_jBFtg"
+ },
+ {
+  "@odata.etag": "W/\"3750238\"",
+  "modifiedon": "2026-12-01T07:16:46Z",
+  "data": null,
+  "botcomponentid": "<ID_053>",
+  "name": "./SKILL.md",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_GLXmy"
+ },
+ {
+  "@odata.etag": "W/\"3415420\"",
+  "modifiedon": "2026-10-16T02:09:14Z",
+  "data": "kind: InlineAgentSkill\r\ncontent: <!-- bic:bundle=cr75a_fabrikam_9t8aWJ.file.fabrikamallocationzip_hxRe_ -->\r\nauthoringSource: Upload",
+  "botcomponentid": "<ID_045>",
+  "name": "fabrikam-allocation",
+  "componenttype": 9,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-allocation_aDu"
+ },
+ {
+  "@odata.etag": "W/\"3750264\"",
+  "modifiedon": "2026-12-01T07:16:57Z",
+  "data": null,
+  "botcomponentid": "<ID_093>",
+  "name": "./scripts/pick_files.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.pickfilespy_pO91S"
+ },
+ {
+  "@odata.etag": "W/\"3751813\"",
+  "modifiedon": "2026-12-02T03:25:04Z",
+  "data": null,
+  "botcomponentid": "<ID_094>",
+  "name": "./scripts/cos_site_no.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.cossitenopy_EpjwE"
+ },
+ {
+  "@odata.etag": "W/\"3750247\"",
+  "modifiedon": "2026-12-01T07:16:53Z",
+  "data": null,
+  "botcomponentid": "<ID_095>",
+  "name": "./scripts/intake_dept.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.intakedeptpy_pIeA0"
+ },
+ {
+  "@odata.etag": "W/\"3750272\"",
+  "modifiedon": "2026-12-01T07:16:59Z",
+  "data": null,
+  "botcomponentid": "<ID_057>",
+  "name": "./scripts/sp_items.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_NQbFx"
+ },
+ {
+  "@odata.etag": "W/\"3415429\"",
+  "modifiedon": "2026-10-16T02:09:16Z",
+  "data": "kind: InlineAgentSkill\r\ncontent: <!-- bic:bundle=cr75a_fabrikam_9t8aWJ.file.fabrikamcosregisterzip_cwbDM -->\r\nauthoringSource: Upload",
+  "botcomponentid": "<ID_060>",
+  "name": "fabrikam-cos-register",
+  "componenttype": 9,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-cos-register_4e2"
+ },
+ {
+  "@odata.etag": "W/\"3415945\"",
+  "modifiedon": "2026-10-16T03:41:30Z",
+  "data": "kind: McpTool\r\ntoolPermissionMode:\r\n  kind: AlwaysApprove\r\n\r\nauthMode: Invoker\r\nconnectionReference: cr75a_fabrikam_9t8aWJ.cr.shared_workiqsharepoint.<ID_082>\r\nconnectorId: /providers/Microsoft.PowerApps/apis/shared_workiqsharepoint\r\noperationId: mcp_SharePointRemoteServer",
+  "botcomponentid": "<ID_062>",
+  "name": "SharePoint — SharePoint MCP",
+  "componenttype": 9,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.tool.SharePoint-SharePointMCP_iHB"
+ },
+ {
+  "@odata.etag": "W/\"3751817\"",
+  "modifiedon": "2026-12-02T03:25:05Z",
+  "data": null,
+  "botcomponentid": "<ID_064>",
+  "name": "./scripts/sp_items.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.spitemspy_BRFOU"
+ },
+ {
+  "@odata.etag": "W/\"3750255\"",
+  "modifiedon": "2026-12-01T07:16:55Z",
+  "data": null,
+  "botcomponentid": "<ID_067>",
+  "name": "./SKILL.md",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_cqZZn"
+ },
+ {
+  "@odata.etag": "W/\"3750268\"",
+  "modifiedon": "2026-12-01T07:16:58Z",
+  "data": null,
+  "botcomponentid": "<ID_070>",
+  "name": "./scripts/run_allocation.py",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.runallocationpy_5fxgo"
+ },
+ {
+  "@odata.etag": "W/\"3751800\"",
+  "modifiedon": "2026-12-02T03:24:56Z",
+  "data": null,
+  "botcomponentid": "<ID_073>",
+  "name": "./SKILL.md",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.skillmd_bVzoU"
+ },
+ {
+  "@odata.etag": "W/\"3750243\"",
+  "modifiedon": "2026-12-01T07:16:52Z",
+  "data": null,
+  "botcomponentid": "<ID_076>",
+  "name": "./references/fields.md",
+  "componenttype": 14,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.file.fieldsmd_7F028"
+ },
+ {
+  "@odata.etag": "W/\"3750284\"",
+  "modifiedon": "2026-12-01T07:17:02Z",
+  "data": "kind: InlineAgentSkill\r\ncontent: <!-- bic:bundle=cr75a_fabrikam_9t8aWJ.file.fabrikammailintakezip_UdbFy -->\r\nauthoringSource: Upload",
+  "botcomponentid": "<ID_049>",
+  "name": "fabrikam-mail-intake",
+  "componenttype": 9,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.skill.fabrikam-mail-intake_lPv"
+ },
+ {
+  "@odata.etag": "W/\"3751794\"",
+  "modifiedon": "2026-12-02T03:22:25Z",
+  "data": "kind: WorkflowTool\r\nworkflowId: <ID_079>\r\ntoolInputs:\r\n  - name: text\r\n    displayName: Payload\r\n    description: COS 등록용 이벤트 JSON 문자열\r\n\r\ntoolOutputs:\r\n  - name: text\r\n    displayName: ok\r\n\r\n  - name: text_1\r\n    displayName: eventno\r\n\r\n  - name: text_2\r\n    displayName: message\r\n\r\nconnectionProperties:\r\n  $kind: ConnectionProperties\r\n  diagnostics:\r\n  mode: Invoker",
+  "botcomponentid": "<ID_081>",
+  "name": "cos_register_event",
+  "componenttype": 9,
+  "schemaname": "cr75a_fabrikam_9t8aWJ.tool.COS____05"
+ }
+]

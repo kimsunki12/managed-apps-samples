@@ -1,0 +1,38 @@
+{
+  "note": "직급 Target 등급 규칙의 공통 사례. 처리(process_inputs.py의 target_grade · target_achieved)와 앱(certRules.ts의 rankGroupOf · targetGrade · targetAchieved)이 같은 답을 내야 한다. backend/test_target_grade.py와 tests/targetGrade.test.ts가 읽는다. leader는 인사 자료 「리더여부」 칸의 원래 표기이고 빈 문자열은 값이 없는 것이다. 전각 글자처럼 두 쪽의 정규화가 달라지는 표기는 넣지 않는다.",
+  "targetCases": [
+    { "name": "Specialist · 리더여부 없음", "rank": "Specialist", "leader": "", "target": "Basic" },
+    { "name": "Specialist · 리더 아님", "rank": "Specialist", "leader": "N", "target": "Basic" },
+    { "name": "Specialist · 리더", "rank": "Specialist", "leader": "Y", "target": "Advanced" },
+    { "name": "Specialist · 소문자 y", "rank": "Specialist", "leader": "y", "target": "Advanced" },
+    { "name": "Specialist · 공백이 붙은 Y", "rank": "Specialist", "leader": " Y ", "target": "Advanced" },
+    { "name": "Specialist · Y·N이 아닌 표기(예)", "rank": "Specialist", "leader": "예", "target": "Basic" },
+    { "name": "Specialist · YES", "rank": "Specialist", "leader": "YES", "target": "Basic" },
+    { "name": "Professional · 리더여부 없음", "rank": "Professional", "leader": "", "target": "Advanced" },
+    { "name": "Professional · 리더 아님", "rank": "Professional", "leader": "N", "target": "Advanced" },
+    { "name": "소문자 professional", "rank": "professional", "leader": "N", "target": "Advanced" },
+    { "name": "공백이 붙은 Professional", "rank": " Professional ", "leader": "N", "target": "Advanced" },
+    { "name": "Senior Professional", "rank": "Senior Professional", "leader": "", "target": "Advanced" },
+    { "name": "내부 코드 KGP", "rank": "KGP", "leader": "N", "target": "Advanced" },
+    { "name": "소문자 · 공백이 붙은 내부 코드 kgp", "rank": " kgp ", "leader": "", "target": "Advanced" },
+    { "name": "내부 코드 KGS", "rank": "KGS", "leader": "N", "target": "Basic" },
+    { "name": "내부 코드 KGJ", "rank": "KGJ", "leader": "N", "target": "Basic" },
+    { "name": "내부 코드 KGA", "rank": "KGA", "leader": "N", "target": "Basic" },
+    { "name": "Jr.Specialist", "rank": "Jr.Specialist", "leader": "", "target": "Basic" },
+    { "name": "Associate", "rank": "Associate", "leader": "", "target": "Basic" },
+    { "name": "표에 없는 직급", "rank": "Fellow", "leader": "", "target": "Basic" },
+    { "name": "직급 칸이 빔", "rank": "", "leader": "", "target": "Basic" },
+    { "name": "KGP · 리더", "rank": "KGP", "leader": "Y", "target": "Advanced" },
+    { "name": "KGS · 리더", "rank": "KGS", "leader": "Y", "target": "Advanced" }
+  ],
+  "achievedCases": [
+    { "grade": "무등급", "target": "Basic", "achieved": false },
+    { "grade": "Basic", "target": "Basic", "achieved": true },
+    { "grade": "Advanced", "target": "Basic", "achieved": true },
+    { "grade": "Expert", "target": "Basic", "achieved": true },
+    { "grade": "무등급", "target": "Advanced", "achieved": false },
+    { "grade": "Basic", "target": "Advanced", "achieved": false },
+    { "grade": "Advanced", "target": "Advanced", "achieved": true },
+    { "grade": "Expert", "target": "Advanced", "achieved": true }
+  ]
+}

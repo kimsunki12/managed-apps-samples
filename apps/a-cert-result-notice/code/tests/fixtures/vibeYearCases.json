@@ -1,0 +1,86 @@
+{
+  "note": "연도별 바이브코딩 켜고 끄기(결정기록 J73, Contoso 11/9: 올해만 바이브 대상자도 비대상과 같게, 내년에는 원래 로직) 공용 사례. tests/vibeYear.test.ts(TS)와 backend/test_vibe_year.py(Python)가 함께 읽는다. 사람과 점수는 모두 가상 값이다. processing 사례의 입력은 목업 생성기(backend/generate_mock_inputs.py, 가상 10명)로 만들고 rules가 있으면 규칙 파일(contoso-rules.json)로 넣는다. 사람별 기대값의 키는 목업 생성기의 가상 번호다.",
+  "offYears": [2026],
+  "years": [
+    { "year": 2025, "vibeEnabled": true },
+    { "year": 2026, "vibeEnabled": false },
+    { "year": 2027, "vibeEnabled": true },
+    { "year": 2030, "vibeEnabled": true }
+  ],
+  "fields": [
+    { "field": "SW(WEB)", "year": 2026, "isVibe": false },
+    { "field": "SW(APP)", "year": 2026, "isVibe": false },
+    { "field": "AA", "year": 2026, "isVibe": false },
+    { "field": "SW개발", "year": 2026, "isVibe": false },
+    { "field": "SW(BA)", "year": 2026, "isVibe": false },
+    { "field": "Cloud", "year": 2026, "isVibe": false },
+    { "field": "SW(WEB)", "year": 2027, "isVibe": true },
+    { "field": "SW(APP)", "year": 2027, "isVibe": true },
+    { "field": "AA", "year": 2027, "isVibe": true },
+    { "field": "SW개발", "year": 2027, "isVibe": true },
+    { "field": "SW(BA)", "year": 2027, "isVibe": false },
+    { "field": "Cloud", "year": 2027, "isVibe": false }
+  ],
+  "scores": [
+    { "id": "WEB-2026", "field": "SW(WEB)", "year": 2026, "mainRaw": 80, "vibe": 15, "bonusCert": false, "isVibe": false, "mainWeighted": 80, "vibePoints": 0, "finalScore": 80, "grade": "Advanced" },
+    { "id": "WEB-2027", "field": "SW(WEB)", "year": 2027, "mainRaw": 80, "vibe": 15, "bonusCert": false, "isVibe": true, "mainWeighted": 64, "vibePoints": 15, "finalScore": 79, "grade": "Advanced" },
+    { "id": "APP-2026", "field": "SW(APP)", "year": 2026, "mainRaw": 59, "vibe": 20, "bonusCert": false, "isVibe": false, "mainWeighted": 59, "vibePoints": 0, "finalScore": 59, "grade": "무등급" },
+    { "id": "APP-2027", "field": "SW(APP)", "year": 2027, "mainRaw": 59, "vibe": 20, "bonusCert": false, "isVibe": true, "mainWeighted": 47.2, "vibePoints": 20, "finalScore": 67, "grade": "Basic" },
+    { "id": "AA-2026", "field": "AA", "year": 2026, "mainRaw": 70, "vibe": null, "bonusCert": true, "isVibe": false, "mainWeighted": 70, "vibePoints": 0, "finalScore": 75, "grade": "Advanced" },
+    { "id": "AA-2027", "field": "AA", "year": 2027, "mainRaw": 70, "vibe": null, "bonusCert": true, "isVibe": true, "mainWeighted": 56, "vibePoints": 0, "finalScore": 61, "grade": "Basic" },
+    { "id": "BA-2027", "field": "SW(BA)", "year": 2027, "mainRaw": 80, "vibe": 15, "bonusCert": false, "isVibe": false, "mainWeighted": 80, "vibePoints": 0, "finalScore": 80, "grade": "Advanced" },
+    { "id": "Cloud-2026", "field": "Cloud", "year": 2026, "mainRaw": 80, "vibe": null, "bonusCert": false, "isVibe": false, "mainWeighted": 80, "vibePoints": 0, "finalScore": 80, "grade": "Advanced" }
+  ],
+  "processing": [
+    {
+      "id": "criteria-2026",
+      "description": "2026년, 규칙 파일 없음: 운영 기준표에 SW개발 · AA 바이브 대상 · 가중치 0.8이 남아 있어도 모두 본진단 100%, 바이브 없음",
+      "year": 2026, "rules": null,
+      "expect": {
+        "ok": true, "vibeTracks": [],
+        "warnings": { "VIBE_OFF_YEAR": 2, "VIBE_ROW_IGNORED": 4 },
+        "people": {
+          "90000002": { "isVibeTrack": false, "mainExamWeighted": 85, "vibeStatus": "해당없음", "finalScore": 90, "finalGrade": "Expert" },
+          "90000003": { "isVibeTrack": false, "mainExamWeighted": 75, "vibeStatus": "해당없음", "finalScore": 75, "finalGrade": "Advanced" },
+          "90000006": { "isVibeTrack": false, "mainExamWeighted": 50, "vibeStatus": "해당없음", "finalScore": 50, "finalGrade": "무등급" },
+          "90000008": { "isVibeTrack": false, "mainExamWeighted": 75, "vibeStatus": "해당없음", "finalScore": 75, "finalGrade": "Advanced" },
+          "90000001": { "isVibeTrack": false, "mainExamWeighted": 50, "vibeStatus": "해당없음", "finalScore": 55, "finalGrade": "무등급" }
+        }
+      }
+    },
+    {
+      "id": "stale-rules-2026",
+      "description": "2026년, Contoso가 저장한 규칙에 바이브 가중치 0.8(SW개발 · AA)과 비대상 0.8(Cloud, J66 때의 SW(BA) 0.8 같은 값)이 남아 있어도 멈추지 않고 모두 본진단 100%",
+      "year": 2026, "rules": { "rulesVersion": 3, "gradeCuts": { "Expert": 90, "Advanced": 75, "Basic": 60 }, "weights": { "SW개발": 0.8, "AA": 0.8, "Cloud": 0.8 }, "certificateBonus": 5, "scoreCap": 100, "retentionYears": 2 },
+      "expect": {
+        "ok": true, "vibeTracks": [],
+        "warnings": { "VIBE_OFF_YEAR": 3, "VIBE_ROW_IGNORED": 4 },
+        "people": {
+          "90000002": { "isVibeTrack": false, "mainExamWeighted": 85, "vibeStatus": "해당없음", "finalScore": 90, "finalGrade": "Expert" },
+          "90000003": { "isVibeTrack": false, "mainExamWeighted": 75, "vibeStatus": "해당없음", "finalScore": 75, "finalGrade": "Advanced" },
+          "90000004": { "isVibeTrack": false, "mainExamWeighted": 95, "vibeStatus": "해당없음", "finalScore": 100, "finalGrade": "Expert" }
+        }
+      }
+    },
+    {
+      "id": "stale-rules-2027",
+      "description": "2027년(바이브 반영)에는 같은 규칙이 지금처럼 멈춘다: 비대상 Cloud가 0.8이라 NON_VIBE_WEIGHT_REDUCED",
+      "year": 2027, "rules": { "rulesVersion": 3, "gradeCuts": { "Expert": 90, "Advanced": 75, "Basic": 60 }, "weights": { "SW개발": 0.8, "AA": 0.8, "Cloud": 0.8 }, "certificateBonus": 5, "scoreCap": 100, "retentionYears": 2 },
+      "expect": { "ok": false, "code": "NON_VIBE_WEIGHT_REDUCED" }
+    },
+    {
+      "id": "rules-2027",
+      "description": "2027년, 바른 규칙(SW개발 · AA 0.8, Cloud 1): 바이브를 반영한다",
+      "year": 2027, "rules": { "rulesVersion": 4, "gradeCuts": { "Expert": 90, "Advanced": 75, "Basic": 60 }, "weights": { "SW개발": 0.8, "AA": 0.8, "Cloud": 1 }, "certificateBonus": 5, "scoreCap": 100, "retentionYears": 2 },
+      "expect": {
+        "ok": true, "vibeTracks": ["AA", "SW개발"],
+        "warnings": {},
+        "people": {
+          "90000002": { "isVibeTrack": true, "mainExamWeighted": 68, "vibeStatus": "응시완료", "finalScore": 93, "finalGrade": "Expert" },
+          "90000003": { "isVibeTrack": true, "mainExamWeighted": 60, "vibeStatus": "미진행", "finalScore": 60, "finalGrade": "Basic" },
+          "90000008": { "isVibeTrack": true, "mainExamWeighted": 60, "vibeStatus": "응시완료", "finalScore": 76, "finalGrade": "Advanced" }
+        }
+      }
+    }
+  ]
+}

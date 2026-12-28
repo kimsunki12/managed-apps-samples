@@ -1,0 +1,134 @@
+{
+ "event": "호프",
+ "pool_size": 8,
+ "site_count": 6,
+ "total": 1000,
+ "warnings": [
+  "다음 주 미상영 극장 13곳 제외: 용산아이파크몰, 의정부, 왕십리, 센텀시티, 강릉 외 8곳",
+  "최소수량 충족 위해 사이트 수를 6개로 축소"
+ ],
+ "mode": "실적",
+ "choices": {
+  "Q_PLAN_FILTER": "상영극장만",
+  "Q_FEW_SALES": "운영계획으로",
+  "Q_NEW_RANK": "좌석x비율"
+ },
+ "plan_found": true,
+ "plan_sites": 20,
+ "with_sales": 21,
+ "sites": [
+  {
+   "Title": "서면",
+   "SiteCode": "47",
+   "SalesTeam": "영남",
+   "Rank": 1,
+   "DraftQty": 180,
+   "Reason": "영남 우선배정 (전체 1위)",
+   "Tickets": 64.0,
+   "Occupancy": 0.9,
+   "PlanShare": 3.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "영등포타임스퀘어",
+   "SiteCode": "136",
+   "SalesTeam": "서울경기1",
+   "Rank": 2,
+   "DraftQty": 170,
+   "Reason": "서울경기1 우선배정 (전체 2위)",
+   "Tickets": 52.0,
+   "Occupancy": 1.81,
+   "PlanShare": 5.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "대전터미널",
+   "SiteCode": "41",
+   "SalesTeam": "충청호남",
+   "Rank": 3,
+   "DraftQty": 170,
+   "Reason": "충청호남 우선배정 (전체 3위)",
+   "Tickets": 52.0,
+   "Occupancy": 1.61,
+   "PlanShare": 6.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "부천",
+   "SiteCode": "53",
+   "SalesTeam": "서울경기1",
+   "Rank": 4,
+   "DraftQty": 160,
+   "Reason": "서울경기1 우선배정 (전체 4위)",
+   "Tickets": 48.0,
+   "Occupancy": 4.34,
+   "PlanShare": 5.0,
+   "Score": 0.0
+  },
+  {
+   "Title": "평택",
+   "SiteCode": "14",
+   "SalesTeam": "서울경기2",
+   "Rank": 6,
+   "DraftQty": 160,
+   "Reason": "서울경기2 우선배정 (전체 6위)",
+   "Tickets": 37.0,
+   "Occupancy": 2.78,
+   "PlanShare": 2.4,
+   "Score": 0.0
+  },
+  {
+   "Title": "고덕강일",
+   "SiteCode": "96",
+   "SalesTeam": "서울경기2",
+   "Rank": 7,
+   "DraftQty": 160,
+   "Reason": "서울경기2 우선배정 (전체 7위)",
+   "Tickets": 31.0,
+   "Occupancy": 1.88,
+   "PlanShare": 1.0,
+   "Score": 0.0
+  }
+ ],
+ "ok": true,
+ "questions": {
+  "ask": [
+   "Q_PLAN_FILTER"
+  ],
+  "auto": [],
+  "detail": [
+   {
+    "key": "Q_PLAN_FILTER",
+    "current": "상영극장만",
+    "asked": true,
+    "options": [
+     {
+      "value": "상영극장만",
+      "mode": "실적",
+      "site_count": 6,
+      "total": 1000,
+      "added": [],
+      "removed": []
+     },
+     {
+      "value": "실적대로",
+      "mode": "실적",
+      "site_count": 6,
+      "total": 1000,
+      "added": [
+       "용산아이파크몰",
+       "의정부",
+       "왕십리"
+      ],
+      "removed": [
+       "부천",
+       "평택",
+       "고덕강일"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "alloc_questions": "{\"v\":1,\"sales\":\"https://x/sales.csv\",\"plan\":\"https://x/plan.csv\",\"choices\":{\"Q_PLAN_FILTER\":\"상영극장만\",\"Q_FEW_SALES\":\"운영계획으로\",\"Q_NEW_RANK\":\"좌석x비율\"},\"ask\":[\"Q_PLAN_FILTER\"],\"auto\":[],\"answered\":{}}"
+}

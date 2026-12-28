@@ -1,0 +1,52 @@
+{
+  "batchKey": "2030-1",
+  "classification": "fictional-demo-only",
+  "scenarios": [
+    {
+      "id": "normal",
+      "label": "정상",
+      "file": "contoso-2030-normal.zip",
+      "uploadInstructions": "압축을 풀어 Word 3개와 Excel 8개를 함께 업로드합니다. ZIP 자체는 원본 입력 파일이 아닙니다.",
+      "expectedScores": [
+        55,
+        93,
+        60,
+        100,
+        100,
+        52,
+        60,
+        76,
+        90,
+        75
+      ],
+      "expectedError": null
+    },
+    {
+      "id": "changed",
+      "label": "점수변경",
+      "file": "contoso-2030-changed.zip",
+      "uploadInstructions": "압축을 풀어 Word 3개와 Excel 8개를 함께 업로드합니다. ZIP 자체는 원본 입력 파일이 아닙니다.",
+      "expectedScores": [
+        80,
+        93,
+        60,
+        100,
+        100,
+        52,
+        60,
+        76,
+        90,
+        75
+      ],
+      "expectedError": null
+    },
+    {
+      "id": "invalid",
+      "label": "매칭오류",
+      "file": "contoso-2030-invalid.zip",
+      "uploadInstructions": "압축을 풀어 Word 3개와 Excel 8개를 함께 업로드합니다. ZIP 자체는 원본 입력 파일이 아닙니다.",
+      "expectedScores": null,
+      "expectedError": "UNMATCHED_EMPLOYEE_EMAIL"
+    }
+  ]
+}

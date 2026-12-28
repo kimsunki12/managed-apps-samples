@@ -1,0 +1,21 @@
+.sb-wrap { margin-bottom: 16px; }
+.sb-wrap code { font-size: 12px; }
+.sb-counts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.sb-toggle { margin-left: auto; font-size: 13px; color: #475569; }
+.sb-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sb-pill.ok { color: #166534; background: #f0fdf4; }
+.sb-pill.part { color: #92400e; background: #fffbeb; }
+.sb-pill.err { color: #991b1b; background: #fef2f2; }
+.sb-pill.none { color: #475569; background: #f1f5f9; }
+.sb-muted { color: #64748b; font-size: 13px; }
+.sb-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sb-table th, .sb-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.sb-table th { color: #475569; font-weight: 600; background: #f8fafc; }
+.sb-slots { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+.sb-slots > li { margin: 4px 0; }
+.sb-slots ul { list-style: none; margin: 2px 0 0 18px; padding: 0; }
+.sb-file { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+.sb-error { display: block; color: #991b1b; font-size: 12px; }
+.sb-common { margin-top: 14px; }
+.sb-common h3 { font-size: 14px; margin: 0 0 4px; }
+.sb-common > summary { cursor: pointer; font-weight: 600; font-size: 14px; }

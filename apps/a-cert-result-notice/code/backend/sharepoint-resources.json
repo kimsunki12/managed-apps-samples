@@ -1,0 +1,56 @@
+{
+  "version": "contoso-storage-v1",
+  "siteUrl": "https://contoso.sharepoint.com/sites/Contoso_Demo",
+  "resources": [
+    {
+      "title": "CONTOSO_Files",
+      "id": "<LIST_ID_CONTOSO_Files>",
+      "rootFolder": "/sites/Contoso_Demo/CONTOSO"
+    },
+    {
+      "title": "CONTOSO_Batches",
+      "id": "<LIST_ID_CONTOSO_Batches>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Batches"
+    },
+    {
+      "title": "CONTOSO_Runs",
+      "id": "<LIST_ID_CONTOSO_Runs>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Runs"
+    },
+    {
+      "title": "CONTOSO_Candidates",
+      "id": "<LIST_ID_CONTOSO_Candidates>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Candidates"
+    },
+    {
+      "title": "CONTOSO_QuestionBank",
+      "id": "<LIST_ID_CONTOSO_QuestionBank>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_QuestionBank"
+    },
+    {
+      "title": "CONTOSO_Responses",
+      "id": "<LIST_ID_CONTOSO_Responses>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Responses"
+    },
+    {
+      "title": "CONTOSO_Results",
+      "id": "<LIST_ID_CONTOSO_Results>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Results"
+    },
+    {
+      "title": "CONTOSO_SkillResults",
+      "id": "<LIST_ID_CONTOSO_SkillResults>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_SkillResults"
+    },
+    {
+      "title": "CONTOSO_Diagnostics",
+      "id": "<LIST_ID_CONTOSO_Diagnostics>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_Diagnostics"
+    },
+    {
+      "title": "CONTOSO_ValidationLogs",
+      "id": "<LIST_ID_CONTOSO_ValidationLogs>",
+      "rootFolder": "/sites/Contoso_Demo/Lists/CONTOSO_ValidationLogs"
+    }
+  ]
+}

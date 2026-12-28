@@ -1,0 +1,736 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeSharePoint"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeOutlook"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365_sender": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cto_HRNoticeSender"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "HR 결과안내 사이트 (cto_HRNoticeSite)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeSite"
+          }
+        },
+        "HR 결과안내 목록 (cto_HRNoticeList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeList"
+          }
+        },
+        "HR 결과안내 대상자 목록 (cto_HRRecipientList)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRRecipientList"
+          }
+        },
+        "HR 결과안내 발송 사서함 (cto_HRNoticeSenderMailbox)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cto_HRNoticeSenderMailbox"
+          }
+        }
+      },
+      "triggers": {
+        "반송_메일_도착": {
+          "type": "OpenApiConnection",
+          "description": "발송 사서함(환경 변수 cto_HRNoticeSenderMailbox)의 받은 편지함에 새 메일이 오면 1통마다 실행. 반송(배달 실패) 메일이 아니면 바로 끝냄",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 1
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365_sender",
+              "operationId": "SharedMailboxOnNewEmailV2"
+            },
+            "parameters": {
+              "mailboxAddress": "@parameters('HR 결과안내 발송 사서함 (cto_HRNoticeSenderMailbox)')",
+              "folderId": "Inbox"
+            }
+          }
+        }
+      },
+      "actions": {
+        "검색_기간_일": {
+          "type": "Compose",
+          "description": "반송 메일을 받은 시각에서 이 일수 안에 발송완료된 행만 반송 대상으로 본다",
+          "runAfter": {},
+          "inputs": 7
+        },
+        "시각_오차_분": {
+          "type": "Compose",
+          "description": "발송 시각 기록(SentAt)이 반송 메일 수신 시각보다 이 분수까지 늦어도 같은 발송으로 본다",
+          "runAfter": {
+            "검색_기간_일": [
+              "Succeeded"
+            ]
+          },
+          "inputs": 10
+        },
+        "본문_최대_글자": {
+          "type": "Compose",
+          "description": "반송 메일 본문에서 주소를 찾을 앞쪽 글자 수",
+          "runAfter": {
+            "시각_오차_분": [
+              "Succeeded"
+            ]
+          },
+          "inputs": 20000
+        },
+        "수신_정보": {
+          "type": "Compose",
+          "description": "메일 1통의 제목·보낸 사람·받는 사람·본문을 소문자로 정리해 둔다(원래 제목은 subjectRaw)",
+          "runAfter": {
+            "본문_최대_글자": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "subject": "@toLower(coalesce(triggerOutputs()?['body/subject'], ''))",
+            "subjectRaw": "@coalesce(triggerOutputs()?['body/subject'], '')",
+            "preview": "@coalesce(triggerOutputs()?['body/bodyPreview'], '')",
+            "from": "@toLower(coalesce(triggerOutputs()?['body/from'], ''))",
+            "to": "@toLower(string(coalesce(triggerOutputs()?['body/toRecipients'], triggerOutputs()?['body/to'], '')))",
+            "receivedAt": "@coalesce(triggerOutputs()?['body/receivedDateTime'], utcNow())",
+            "body": "@toLower(coalesce(triggerOutputs()?['body/body'], triggerOutputs()?['body/bodyPreview'], ''))"
+          }
+        },
+        "실패_제목_단어": {
+          "type": "Compose",
+          "description": "제목에 이 말이 있으면 배달 실패 메일로 본다(소문자). 라이브에서 실제 반송 메일 제목을 보고 보태거나 고친다",
+          "runAfter": {
+            "수신_정보": [
+              "Succeeded"
+            ]
+          },
+          "inputs": [
+            "undeliverable",
+            "undelivered mail",
+            "delivery status notification",
+            "delivery failure",
+            "delivery has failed",
+            "mail delivery failed",
+            "mail delivery failure",
+            "returned mail",
+            "returned to sender",
+            "failure notice",
+            "could not be delivered",
+            "couldn't be delivered",
+            "not delivered",
+            "배달할 수 없",
+            "전달할 수 없",
+            "배달 실패",
+            "전달 실패",
+            "배달 불가"
+          ]
+        },
+        "시스템_발신_조각": {
+          "type": "Compose",
+          "description": "보낸 사람 주소에 이 조각이 있으면 메일 시스템이 보낸 메일로 본다(소문자)",
+          "runAfter": {
+            "실패_제목_단어": [
+              "Succeeded"
+            ]
+          },
+          "inputs": [
+            "postmaster@",
+            "mailer-daemon@",
+            "microsoftexchange"
+          ]
+        },
+        "지연_제목_단어": {
+          "type": "Compose",
+          "description": "제목에 이 말이 있으면 아직 배달 중인 지연 알림이라 반송으로 보지 않는다(소문자)",
+          "runAfter": {
+            "시스템_발신_조각": [
+              "Succeeded"
+            ]
+          },
+          "inputs": [
+            "(delay)",
+            "delayed:",
+            "delayed mail",
+            "delivery delayed",
+            "has been delayed",
+            "warning: message",
+            "배달 지연",
+            "전달 지연",
+            "지연됨"
+          ]
+        },
+        "실패_제목_찾기": {
+          "type": "Query",
+          "runAfter": {
+            "지연_제목_단어": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('실패_제목_단어')",
+            "where": "@contains(outputs('수신_정보')?['subject'], item())"
+          }
+        },
+        "시스템_발신_찾기": {
+          "type": "Query",
+          "runAfter": {
+            "실패_제목_찾기": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('시스템_발신_조각')",
+            "where": "@contains(outputs('수신_정보')?['from'], item())"
+          }
+        },
+        "지연_제목_찾기": {
+          "type": "Query",
+          "runAfter": {
+            "시스템_발신_찾기": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('지연_제목_단어')",
+            "where": "@contains(outputs('수신_정보')?['subject'], item())"
+          }
+        },
+        "반송_확인": {
+          "type": "If",
+          "description": "제목이 배달 실패 같거나 보낸 곳이 메일 시스템이고, 지연 알림이 아니면 반송 메일로 본다. 아니면 아무것도 하지 않고 끝낸다",
+          "runAfter": {
+            "지연_제목_찾기": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@or(greater(length(body('실패_제목_찾기')), 0), greater(length(body('시스템_발신_찾기')), 0))",
+                  true
+                ]
+              },
+              {
+                "equals": [
+                  "@length(body('지연_제목_찾기'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "일반_메일_종료": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          }
+        },
+        "본문_정리_1": {
+          "type": "Compose",
+          "description": "본문 앞쪽만 남기고 끝에 빈칸을 붙인 뒤 줄바꿈·탭·붙지 않는 공백(NBSP)을 빈칸으로 바꾼다",
+          "runAfter": {
+            "반송_확인": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@replace(replace(replace(replace(concat(if(greater(length(outputs('수신_정보')?['body']), outputs('본문_최대_글자')), substring(outputs('수신_정보')?['body'], 0, outputs('본문_최대_글자')), outputs('수신_정보')?['body']), ' '), decodeUriComponent('%0D'), ' '), decodeUriComponent('%0A'), ' '), decodeUriComponent('%09'), ' '), decodeUriComponent('%C2%A0'), ' ')"
+        },
+        "본문_정리_2": {
+          "type": "Compose",
+          "description": "주소를 감싸는 기호(HTML 꺾쇠·따옴표·괄호)를 빈칸으로 바꾼다",
+          "runAfter": {
+            "본문_정리_1": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@replace(replace(replace(replace(replace(replace(replace(replace(outputs('본문_정리_1'), '<', ' '), '>', ' '), '\"', ' '), '''', ' '), '(', ' '), ')', ' '), '[', ' '), ']', ' ')"
+        },
+        "본문_정리_3": {
+          "type": "Compose",
+          "description": "주소 앞뒤에 붙는 구분 기호를 빈칸으로 바꾼다. HTML 기호(&lt; 등)는 세미콜론이 빈칸이 되면서 같이 풀린다",
+          "runAfter": {
+            "본문_정리_2": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@replace(replace(replace(replace(replace(replace(replace(replace(outputs('본문_정리_2'), '{', ' '), '}', ' '), ';', ' '), ',', ' '), ':', ' '), '=', ' '), '/', ' '), decodeUriComponent('%5C'), ' ')"
+        },
+        "본문_정리_4": {
+          "type": "Compose",
+          "description": "남은 기호와 문장 끝 마침표(마침표+빈칸)를 빈칸으로 바꾼다",
+          "runAfter": {
+            "본문_정리_3": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@replace(replace(replace(replace(replace(replace(replace(outputs('본문_정리_3'), '|', ' '), '*', ' '), '!', ' '), '?', ' '), '#', ' '), '`', ' '), '. ', ' ')"
+        },
+        "토큰_나누기": {
+          "type": "Compose",
+          "runAfter": {
+            "본문_정리_4": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@split(outputs('본문_정리_4'), ' ')"
+        },
+        "주소_토큰": {
+          "type": "Query",
+          "description": "@가 들어 있는 조각만 남긴다",
+          "runAfter": {
+            "토큰_나누기": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('토큰_나누기')",
+            "where": "@contains(item(), '@')"
+          }
+        },
+        "주소_다듬기": {
+          "type": "Select",
+          "description": "주소 뒤에 한글 조사나 특수문자가 붙어 있으면 잘라낸다. URI 인코딩하면 영문·숫자·-._~ 와 @, + 말고는 %로 바뀌므로 첫 % 앞까지만 취한다",
+          "runAfter": {
+            "주소_토큰": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('주소_토큰')",
+            "select": "@first(split(replace(replace(uriComponent(item()), '%40', '@'), '%2B', '+'), '%'))"
+          }
+        },
+        "제외_주소": {
+          "type": "Compose",
+          "description": "반송된 주소가 아닌 것: 이 반송 메일의 보낸 사람, 발송 사서함. 받는 사람은 넣지 않는다: 반송 메일의 받는 사람이 실패한 주소 자체일 수 있다",
+          "runAfter": {
+            "주소_다듬기": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@split(concat(outputs('수신_정보')?['from'], ';', toLower(parameters('HR 결과안내 발송 사서함 (cto_HRNoticeSenderMailbox)'))), ';')"
+        },
+        "주소_모양": {
+          "type": "Query",
+          "description": "주소 모양만 남긴다: @가 하나, @ 앞이 비지 않음, 도메인에 점이 있고 점으로 시작하지 않음, 점·하이픈으로 끝나지 않음",
+          "runAfter": {
+            "제외_주소": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('주소_다듬기')",
+            "where": "@and(equals(length(split(item(), '@')), 2), and(greater(length(first(split(item(), '@'))), 0), and(contains(last(split(item(), '@')), '.'), and(not(startsWith(last(split(item(), '@')), '.')), and(not(endsWith(item(), '.')), not(endsWith(item(), '-')))))))"
+          }
+        },
+        "후보_주소": {
+          "type": "Query",
+          "description": "제외 대상(이 반송 메일의 보낸 주소, 발송 사서함, 메일 시스템 주소, Exchange 메시지 ID 꼴 …@…prod.outlook.com, 그림 파일 식별자 cid:그림.png@…)이 아닌 것. 받는 사람은 제외하지 않는다(반송 메일의 받는 사람이 실패한 주소 자체일 수 있다). 반송 안내문은 반송된 주소를 맨 앞에 쓰므로 첫 번째를 쓴다",
+          "runAfter": {
+            "주소_모양": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('주소_모양')",
+            "where": "@and(not(contains(outputs('제외_주소'), item())), and(not(startsWith(item(), 'postmaster@')), and(not(startsWith(item(), 'mailer-daemon@')), and(not(startsWith(item(), 'microsoftexchange')), and(not(contains(item(), '.prod.outlook.com')), not(or(contains(item(), '.png@'), or(contains(item(), '.jpg@'), or(contains(item(), '.jpeg@'), or(contains(item(), '.gif@'), or(contains(item(), '.bmp@'), contains(item(), '.svg@'))))))))))))"
+          }
+        },
+        "실패_주소": {
+          "type": "Compose",
+          "description": "반송된 받는 주소. 찾지 못하면 빈 값",
+          "runAfter": {
+            "후보_주소": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@if(greater(length(body('후보_주소')), 0), first(body('후보_주소')), '')"
+        },
+        "대상자_조회": {
+          "type": "OpenApiConnection",
+          "description": "이 주소의 대상자 행을 최근 발송 순으로 읽는다(RecipientEmail은 인덱스 열)",
+          "runAfter": {
+            "실패_주소": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 대상자 목록 (cto_HRRecipientList)')",
+              "$filter": "RecipientEmail eq '@{if(empty(outputs('실패_주소')), '-', outputs('실패_주소'))}'",
+              "$orderby": "SentAt desc",
+              "$top": 20
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          }
+        },
+        "조회실패_종료": {
+          "type": "Terminate",
+          "description": "대상자 목록을 읽지 못하면 반송을 기록할 수도 알릴 수도 없다. 아무 일도 없었던 것처럼 끝내지 않고 실행 기록에 실패로 남긴다",
+          "runAfter": {
+            "대상자_조회": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "RecipientLookupFailed",
+              "message": "대상자 목록을 읽지 못해 반송 메일을 처리하지 못했습니다. 반송 메일은 발송 사서함 받은 편지함에 그대로 있습니다. 앱의 발송 현황에서 이 대상자의 상태를 직접 확인하세요."
+            }
+          }
+        },
+        "기간_내_행": {
+          "type": "Query",
+          "description": "받는 주소가 같고, 반송 메일을 받기 전 검색 기간 안에 발송한 행(발송 시각이 수신 시각보다 시각 오차보다 더 늦은 행은 뺀다)",
+          "runAfter": {
+            "대상자_조회": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('대상자_조회')?['value']",
+            "where": "@and(equals(toLower(coalesce(item()?['RecipientEmail'], '')), outputs('실패_주소')), and(greaterOrEquals(ticks(if(empty(item()?['SentAt']), '1900-01-01T00:00:00Z', item()?['SentAt'])), ticks(addDays(outputs('수신_정보')?['receivedAt'], sub(0, outputs('검색_기간_일'))))), lessOrEquals(ticks(if(empty(item()?['SentAt']), '1900-01-01T00:00:00Z', item()?['SentAt'])), ticks(addMinutes(outputs('수신_정보')?['receivedAt'], outputs('시각_오차_분'))))))"
+          }
+        },
+        "발송완료_행": {
+          "type": "Query",
+          "description": "반송으로 바꿀 수 있는 행은 발송완료뿐이다. 최근 발송 순으로 왔으므로 첫 행이 가장 최근 발송",
+          "runAfter": {
+            "기간_내_행": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('기간_내_행')",
+            "where": "@equals(item()?['SendStatus']?['Value'], '발송완료')"
+          }
+        },
+        "이미_반송_행": {
+          "type": "Query",
+          "description": "이미 반송으로 기록한 행(오류 + 오류 내용이 '반송:'으로 시작). 같은 사람에게 간 같은 발송의 반송이 또 오면 아무것도 하지 않기 위한 확인",
+          "runAfter": {
+            "발송완료_행": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('기간_내_행')",
+            "where": "@and(equals(item()?['SendStatus']?['Value'], '오류'), startsWith(coalesce(item()?['ErrorMessage'], ''), '반송:'))"
+          }
+        },
+        "같은_반송_행": {
+          "type": "Query",
+          "description": "바로 이 반송 메일(수신 시각까지 같음)로 이미 기록한 행. 같은 메일이 두 번 처리돼도 발송완료 행이 둘 있는 사람에게 중복 반영하지 않기 위한 확인",
+          "runAfter": {
+            "이미_반송_행": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('이미_반송_행')",
+            "where": "@contains(coalesce(item()?['ErrorMessage'], ''), concat('(수신 ', outputs('수신_정보')?['receivedAt'], ')'))"
+          }
+        },
+        "판정": {
+          "type": "Compose",
+          "description": "주소없음 · 이미반송(할 일 없음) · 반송기록(발송완료 행을 오류로 바꿈) · 대상없음",
+          "runAfter": {
+            "같은_반송_행": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@if(empty(outputs('실패_주소')), '주소없음', if(greater(length(body('같은_반송_행')), 0), '이미반송', if(greater(length(body('발송완료_행')), 0), '반송기록', if(greater(length(body('이미_반송_행')), 0), '이미반송', '대상없음'))))"
+        },
+        "반송_사유": {
+          "type": "Compose",
+          "description": "대상자 행 오류 내용(ErrorMessage). 반드시 '반송: '으로 시작한다(앱이 이 머리말로 반송을 알아본다). 뒤에 반송 메일 제목, 본문 미리보기(사유), 수신 시각이 붙는다",
+          "runAfter": {
+            "판정": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@concat('반송: ', if(greater(length(outputs('수신_정보')?['subjectRaw']), 120), substring(outputs('수신_정보')?['subjectRaw'], 0, 120), outputs('수신_정보')?['subjectRaw']), if(empty(outputs('수신_정보')?['preview']), '', concat(' — ', if(greater(length(outputs('수신_정보')?['preview']), 200), substring(outputs('수신_정보')?['preview'], 0, 200), outputs('수신_정보')?['preview']))), ' (수신 ', outputs('수신_정보')?['receivedAt'], ')')"
+        },
+        "알림_안내_조회": {
+          "type": "OpenApiConnection",
+          "description": "알림을 받을 담당자 = 가장 최근에 발송한 안내의 TestRecipient",
+          "runAfter": {
+            "반송_사유": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+              "table": "@parameters('HR 결과안내 목록 (cto_HRNoticeList)')",
+              "$filter": "NoticeStatus eq '발송중' or NoticeStatus eq '발송종료' or NoticeStatus eq '중단'",
+              "$orderby": "Modified desc",
+              "$top": 1
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          }
+        },
+        "알림_수신자": {
+          "type": "Compose",
+          "runAfter": {
+            "알림_안내_조회": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@if(greater(length(body('알림_안내_조회')?['value']), 0), trim(coalesce(first(body('알림_안내_조회')?['value'])?['TestRecipient'], '')), '')"
+        },
+        "기록_확인": {
+          "type": "If",
+          "description": "발송완료 행을 찾았으면 오류 + '반송: …'으로 바꾼다. 행이 그사이 바뀌었으면(ETag 불일치) 쓰기가 실패하고 담당자에게 실패 알림을 보낸다. 담당자 조회가 실패해도 기록은 하도록 앞 동작의 모든 결과에서 이어진다",
+          "runAfter": {
+            "알림_수신자": [
+              "Succeeded",
+              "Failed",
+              "Skipped",
+              "TimedOut"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('판정')",
+                  "반송기록"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "반송_기록": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "@parameters('HR 결과안내 사이트 (cto_HRNoticeSite)')",
+                  "parameters/method": "POST",
+                  "parameters/uri": "_api/web/lists(guid'@{parameters('HR 결과안내 대상자 목록 (cto_HRRecipientList)')}')/items(@{first(body('발송완료_행'))?['ID']})",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=nometadata",
+                    "Content-Type": "application/json;odata=nometadata",
+                    "X-HTTP-Method": "MERGE",
+                    "IF-MATCH": "@{first(body('발송완료_행'))?['@odata.etag']}"
+                  },
+                  "parameters/body": "@{string(addProperty(addProperty(json('{}'), 'SendStatus', '오류'), 'ErrorMessage', outputs('반송_사유')))}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "runAfter": {}
+            },
+            "기록실패_알림_확인": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(outputs('알림_수신자'))",
+                      false
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "기록실패_알림": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "emailMessage/To": "@outputs('알림_수신자')",
+                      "emailMessage/Subject": "[반송 기록 실패] 대상자 행을 오류로 바꾸지 못했습니다",
+                      "emailMessage/Body": "@concat('<p>반송 메일을 받아 ', outputs('실패_주소'), ' 대상자 행을 오류로 바꾸려 했지만 실패했습니다. 그사이 행이 바뀌었거나 SharePoint 오류일 수 있습니다.</p><p>앱의 발송 현황에서 이 대상자의 상태를 직접 확인하세요. 반송 메일은 발송 사서함 받은 편지함에 그대로 있습니다.</p><p>실행 기록: ', concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name']), '</p>')",
+                      "emailMessage/Importance": "High"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_office365"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "반송_기록": [
+                  "Failed",
+                  "TimedOut"
+                ]
+              }
+            },
+            "기록실패_종료": {
+              "type": "Terminate",
+              "description": "기록이 실패한 실행은 알림 메일을 보냈더라도(보내지 못했더라도) 실행 기록에 실패로 남긴다",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "RecordFailed",
+                  "message": "반송 메일의 대상자 행을 오류로 바꾸지 못했습니다(SharePoint 쓰기 실패 또는 행이 그사이 바뀜). 앱의 발송 현황에서 이 대상자의 상태를 직접 확인하세요. 알림 수신자가 있으면 알림 메일을 보냈습니다."
+                }
+              },
+              "runAfter": {
+                "기록실패_알림_확인": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "알림_확인": {
+          "type": "If",
+          "description": "반송된 주소를 못 읽었거나 대상자 행을 못 찾았으면 담당자에게 알림 메일을 정확히 1통 보낸다. 이미 반송으로 기록된 건은 보내지 않는다",
+          "runAfter": {
+            "기록_확인": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@outputs('판정')",
+                  "주소없음"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('판정')",
+                  "대상없음"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "알림_수신자_확인": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(outputs('알림_수신자'))",
+                      false
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "미발견_알림": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "emailMessage/To": "@outputs('알림_수신자')",
+                      "emailMessage/Subject": "@if(empty(outputs('실패_주소')), '[반송 확인 필요] 받는 주소를 읽지 못했습니다', '[반송 확인 필요] 대상자 행을 찾지 못했습니다')",
+                      "emailMessage/Body": "@concat('<p>발송 사서함에 반송 메일이 왔지만 ', if(empty(outputs('실패_주소')), '반송된 받는 주소를 읽지 못했습니다.', concat('최근 ', outputs('검색_기간_일'), '일 안에 발송완료된 대상자 행에서 ', outputs('실패_주소'), ' 을(를) 찾지 못했습니다.')), '</p><p>반송 메일 제목: ', replace(replace(replace(outputs('수신_정보')?['subjectRaw'], '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '<br>수신 시각: ', outputs('수신_정보')?['receivedAt'], '</p><p>발송 사서함의 받은 편지함에서 이 반송 메일을 열어 받는 주소와 사유를 확인하세요. 대상자 행은 바뀌지 않았습니다.</p><p>실행 기록: ', concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name']), '</p>')",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_office365"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {
+                  "알림_수신자_없음_종료": {
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed",
+                      "runError": {
+                        "code": "TestRecipientEmpty",
+                        "message": "알림을 받을 담당자를 찾지 못했습니다. 발송 중·발송종료·중단 상태인 결과안내가 없거나 그 TestRecipient(테스트 수신자)가 비어 있습니다. 반송 메일은 발송 사서함 받은 편지함에서 직접 확인하세요."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      },
+      "description": "발송 사서함 받은 편지함에 반송(배달 실패) 메일이 오면 받는 주소를 읽어, 최근 7일 안에 발송완료된 대상자 행을 찾아 상태를 오류로, 오류 내용을 '반송: …'으로 바꿈. 같은 반송이 또 와도 한 번만 반영하고, 대상자 행을 못 찾으면 최근 발송한 안내의 TestRecipient에게 알림 메일을 1통 보냄. 반송이 아닌 메일(사람 회신·지연 알림 등)은 무시함."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

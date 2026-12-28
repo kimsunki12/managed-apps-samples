@@ -1,0 +1,43 @@
+{
+  "version": "0.0",
+  "appId": "<APP_ID>",
+  "appDisplayName": "Contoso 기술인증제 결과 통보",
+  "environmentId": "<ENV_ID>",
+  "description": "Contoso 2026 기술인증제 시험 결과 개인별 통보 및 운영 Agent",
+  "repoType": "native",
+  "cloud": "public",
+  "buildPath": "./dist",
+  "buildCommand": "npm run build",
+  "buildEntryPoint": "index.html",
+  "repositoryId": "<REPO_ID>",
+  "connectionReferences": {
+    "<CONNECTION_ID_SHAREPOINT>": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "dataSources": [
+        "sharepointonline"
+      ],
+      "dataSets": {}
+    },
+    "<CONNECTION_ID_FLOWMANAGEMENT>": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_flowmanagement",
+      "displayName": "Power Automate Management",
+      "dataSources": [
+        "flowmanagement"
+      ],
+      "authenticationType": "firstParty",
+      "dataSets": {}
+    },
+    "<CONNECTION_ID_AGENTS>": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_agentnode",
+      "displayName": "Agents",
+      "dataSources": [
+        "agentnode"
+      ],
+      "dataSets": {}
+    }
+  },
+  "appSettings": {
+    "showHeader": true
+  }
+}

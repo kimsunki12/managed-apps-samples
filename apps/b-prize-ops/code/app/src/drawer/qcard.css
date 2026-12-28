@@ -1,0 +1,34 @@
+.qc{margin:0 0 14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.05)}
+.qc-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.qc-sub{color:var(--mute);font-size:12px;margin:4px 0 4px;line-height:1.5}
+.qc-item{border-top:1px solid var(--bd);margin-top:12px;padding-top:12px}
+.qc-t{font-size:13px;font-weight:700;color:var(--tx);line-height:1.5}
+.qc-x{color:var(--sub);font-size:12px;margin:2px 0 10px;line-height:1.5}
+.qc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.qc-opt{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd2);background:rgba(0,0,0,.18)}
+.qc-opt.cur{border-color:rgba(94,231,255,.45)}
+.qc-opt .nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--tx)}
+.qc-opt .hint{color:var(--mute);font-size:11.5px;line-height:1.5}
+.qc-opt .qc-num{color:var(--sub);font-size:12px;white-space:nowrap}
+.qc-opt .qc-num b{color:var(--tx)}
+.qc-opt .chg{color:var(--sub);font-size:11.5px;line-height:1.5}
+.qc-opt .chg .up{color:#7fd8a6;font-weight:700}
+.qc-opt .chg .dn{color:#ff6b75;font-weight:700}
+.qc-opt .btn{align-self:flex-start;margin-top:auto}
+.qc-keep{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--sub);font-size:12px;cursor:pointer}
+.qc-keep.dis{opacity:.55;cursor:default}
+.qc-keep small{color:var(--mute)}
+.qc-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,45,61,.4);background:rgba(255,45,61,.08);font-size:12px}
+.qc-ask span{flex:1;min-width:180px}
+.qc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--sub);font-size:12px}
+.qc-row span{flex:1;min-width:180px}
+.qc-wait{color:var(--mute);font-size:12px;padding:6px 0}
+.qc-auto{margin:0 0 14px;color:var(--mute);font-size:12px}
+.qc-auto summary{cursor:pointer}
+.qc-auto ul{margin:6px 0 0;padding-left:18px;line-height:1.7}
+.qc-auto b{color:var(--sub)}
+.qn{margin-top:6px}
+.qc.qc-none{border-color:rgba(255,45,61,.4);background:rgba(255,45,61,.05)}
+.qc-none .qc-opts{margin-top:10px}
+.qc-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.qc-opt .qc-btns .btn{margin-top:0}

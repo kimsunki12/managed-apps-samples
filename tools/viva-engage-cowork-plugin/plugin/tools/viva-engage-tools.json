@@ -1,0 +1,627 @@
+{
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Viva Engage",
+      "description": "Search Viva Engage for conversations (messages and threads), people, communities, and topics visible to the signed-in user. Use for questions like 'find posts about X', 'who talks about Y', or 'which community covers Z'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Search keywords."
+          },
+          "types": {
+            "description": "Result types to include. Defaults to all.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "messages",
+                "threads",
+                "users",
+                "communities",
+                "topics"
+              ]
+            }
+          },
+          "page": {
+            "description": "1-based results page (default 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "page_size": {
+            "description": "Results per type per page (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Search Viva Engage",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_home_feed",
+      "title": "Get home feed",
+      "description": "Get recent conversations from the signed-in user's Viva Engage feed (communities and people they follow). Returns thread starter messages, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of items to return (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Home Feed",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_inbox_posts",
+      "title": "Get inbox posts",
+      "description": "Get posts from the signed-in user's Viva Engage inbox. filter='all' returns messages sent to the user (mentions, replies, direct messages); filter='direct_messages' returns private messages only. filter='unread' is not available through the public API.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "description": "Inbox filter (default 'all').",
+            "type": "string",
+            "enum": [
+              "all",
+              "direct_messages",
+              "unread"
+            ]
+          },
+          "limit": {
+            "description": "Maximum number of items to return (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Inbox Posts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_conversation_by_id",
+      "title": "Get conversation",
+      "description": "Get a Viva Engage conversation (thread) by its thread ID: the starter post and replies in chronological order, including reply targets (replied_to_id) and attachments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Thread ID (the ID of the conversation's first message)."
+          },
+          "limit": {
+            "description": "Maximum messages to return (1-20, default 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Conversation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_communities",
+      "title": "Get communities",
+      "description": "List Viva Engage communities. scope='mine' returns communities the user belongs to; scope='company_wide' lists communities across the network. Each community includes its privacy setting. scope='favorites' and sensitivity labels are not available through the public API.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "description": "Which communities to list (default 'mine').",
+            "type": "string",
+            "enum": [
+              "mine",
+              "favorites",
+              "company_wide"
+            ]
+          },
+          "limit": {
+            "description": "Maximum communities to return (1-100, default 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "user_id": {
+            "description": "For scope='mine': list another user's communities instead of your own.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Communities",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_community_posts",
+      "title": "Get community posts",
+      "description": "Get recent conversations in a Viva Engage community, newest first, with reply counts. Set unanswered_only=true to return only conversations with no replies (useful for finding open questions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "community_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Community (group) ID, as returned by get_communities or search."
+          },
+          "unanswered_only": {
+            "description": "Only return conversations with zero replies.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Maximum number of items to return (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "community_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Community Posts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_user_profile",
+      "title": "Get user profile",
+      "description": "Get a Viva Engage user's profile (name, email, job title, department, location). Provide user_id or email; omit both for the signed-in user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "description": "Viva Engage user ID.",
+            "type": "string"
+          },
+          "email": {
+            "description": "User email address.",
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get User Profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_user_posts",
+      "title": "Get user posts",
+      "description": "Get messages posted by a Viva Engage user, newest first. Omit user_id for the signed-in user's own posts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "description": "Viva Engage user ID. Defaults to the signed-in user.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of items to return (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get User Posts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_user_participated_threads",
+      "title": "Get participated threads",
+      "description": "Get conversations the signed-in user has posted or replied in, most recent first, with the user's latest message in each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of items to return (1-20, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "older_than": {
+            "description": "Pagination cursor. Pass the `next_older_than` value from a previous response to get older items.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Participated Threads",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_message_body_formatting_guidelines",
+      "title": "Get message formatting guidelines",
+      "description": "Get guidelines for formatting Viva Engage message bodies (plain text vs. rich text, links, mentions, length). Call this before composing a post or reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get Formatting Guidelines",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "download_attachment",
+      "title": "Download attachment",
+      "description": "Download a file attached to a Viva Engage message in chunks (base64). Default chunk 1 MB, max 4 MB. Repeat with next_offset while has_more is true. Files stored in SharePoint may not be downloadable; web_url is returned instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Thread ID containing the message with the attachment."
+          },
+          "attachment_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Attachment ID from the message's attachments list."
+          },
+          "offset": {
+            "description": "Byte offset to start from (default 0).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "chunk_size": {
+            "description": "Chunk size in bytes (default 1048576, max 4194304).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4194304
+          }
+        },
+        "required": [
+          "thread_id",
+          "attachment_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Download Attachment",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_conversation",
+      "title": "Create conversation",
+      "description": "Publish a new Viva Engage conversation AS THE SIGNED-IN USER. Visible to other people immediately. Supported conversation_type values: 'community_post' (post in a community, or All Company if community_id is omitted, or a private message if direct_to_user_ids is set) and 'announcement' (requires title; body may be HTML). Other dogfood types (storyline_post, question, article, poll, praise, scheduled, draft, share) are not available through the public API. Confirm the content and destination with the user before calling. Call get_message_body_formatting_guidelines first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "conversation_type": {
+            "type": "string",
+            "enum": [
+              "community_post",
+              "announcement",
+              "storyline_post",
+              "question",
+              "article",
+              "poll",
+              "praise",
+              "scheduled",
+              "draft",
+              "share"
+            ],
+            "description": "Type of conversation to create."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Message body. Plain text, or HTML when conversation_type='announcement' or is_rich_text=true."
+          },
+          "title": {
+            "description": "Title (required for announcements).",
+            "type": "string"
+          },
+          "community_id": {
+            "description": "Target community ID. Omit to post to All Company.",
+            "type": "string"
+          },
+          "direct_to_user_ids": {
+            "description": "Send as a private message to these user IDs instead of a community.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attachment_ids": {
+            "description": "Attachment IDs returned by upload_attachment (e.g. 'uploaded_file:123' or 'link:https://...').",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "link_url": {
+            "description": "URL to attach as a link preview.",
+            "type": "string",
+            "format": "uri"
+          },
+          "is_rich_text": {
+            "description": "Treat body as HTML (always true for announcements).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "conversation_type",
+          "body"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Post to Viva Engage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "reply_in_thread",
+      "title": "Reply in thread",
+      "description": "Post a reply in a Viva Engage conversation AS THE SIGNED-IN USER. Set replied_to_id to the thread starter to reply to the conversation, or to a specific reply's message ID for a nested reply. Supports attachments from upload_attachment and link previews. Confirm the text with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "replied_to_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the message being replied to (thread starter or a reply)."
+          },
+          "thread_id": {
+            "description": "Thread ID (informational; inferred from replied_to_id).",
+            "type": "string"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Reply text."
+          },
+          "attachment_ids": {
+            "description": "Attachment IDs returned by upload_attachment.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "link_url": {
+            "description": "URL to attach as a link preview.",
+            "type": "string",
+            "format": "uri"
+          },
+          "is_rich_text": {
+            "description": "Treat body as HTML.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "replied_to_id",
+          "body"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Reply on Viva Engage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "upload_attachment",
+      "title": "Upload attachment",
+      "description": "Upload a file (max 4 MB) to Viva Engage AS THE SIGNED-IN USER, or register a URL as a link preview, and return an attachment_id to pass to create_conversation or reply_in_thread. Provide either `file` (with file_name) or `url`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "contentEncoding": "base64",
+            "description": "The file to upload from the user's workspace (max 4 MB).",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "File name including extension (required with `file`).",
+            "type": "string"
+          },
+          "url": {
+            "description": "A web URL to attach as a link preview instead of a file.",
+            "type": "string",
+            "format": "uri"
+          },
+          "target": {
+            "description": "Where the file will be posted (default 'community' if community_id is set, else 'all_company').",
+            "type": "string",
+            "enum": [
+              "community",
+              "all_company",
+              "direct_message"
+            ]
+          },
+          "community_id": {
+            "description": "Community ID the file will be posted to (required when target='community').",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Upload to Viva Engage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "add_message_reaction",
+      "title": "Add message reaction",
+      "description": "React to a Viva Engage message AS THE SIGNED-IN USER. Only 'like' is available through the public API. Set remove=true to undo the like.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the message to react to."
+          },
+          "reaction": {
+            "description": "Reaction type (default 'like'). Only 'like' is supported.",
+            "type": "string",
+            "enum": [
+              "like",
+              "love",
+              "celebrate",
+              "thank",
+              "laugh",
+              "sad",
+              "support"
+            ]
+          },
+          "remove": {
+            "description": "Remove the reaction instead of adding it.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "React on Viva Engage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
